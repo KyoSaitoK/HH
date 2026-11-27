@@ -1,486 +1,1280 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Trắc Nghiệm Kinh Tế Chính Trị Mác - Lênin</title>
-    <style>
-        :root {
-            --primary-color: #1e3a8a;
-            --secondary-color: #3b82f6;
-            --background-color: #f3f4f6;
-            --text-color: #1f2937;
-            --card-bg: #ffffff;
-            --success-color: #10b981;
-            --error-color: #ef4444;
-            --warning-color: #f59e0b;
-        }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập Trắc Nghiệm Kinh Tế Chính Trị Mác - Lênin (239 Câu)</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-light: #eff6ff;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --warning: #d97706;
+      --warning-bg: #fef3c7;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 12px;
+    }
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    }
 
-        body {
-            background-color: var(--background-color);
-            color: var(--text-color);
-            line-height: 1.6;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            padding: 20px;
-        }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 40px;
+    }
 
-        .quiz-container {
-            background-color: var(--card-bg);
-            border-radius: 12px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
-            width: 100%;
-            max-width: 800px;
-            padding: 40px;
-            position: relative;
-            overflow: hidden;
-        }
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      padding: 20px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
 
-        .header {
-            text-align: center;
-            margin-bottom: 30px;
-            border-bottom: 2px solid #e5e7eb;
-            padding-bottom: 20px;
-        }
+    .header-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
 
-        .header h1 {
-            color: var(--primary-color);
-            font-size: 24px;
-            margin-bottom: 10px;
-        }
+    .header-title h1 {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
 
-        .progress-bar {
-            width: 100%;
-            height: 8px;
-            background-color: #e5e7eb;
-            border-radius: 4px;
-            margin-bottom: 20px;
-        }
+    .header-title p {
+      font-size: 0.9rem;
+      opacity: 0.9;
+    }
 
-        .progress {
-            height: 100%;
-            background-color: var(--secondary-color);
-            border-radius: 4px;
-            width: 0%;
-            transition: width 0.3s ease;
-        }
+    .timer-badge {
+      background: rgba(255, 255, 255, 0.18);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .question-meta {
-            display: flex;
-            justify-content: space-between;
-            font-size: 15px;
-            color: #6b7280;
-            margin-bottom: 15px;
-            font-weight: 600;
-        }
-        
-        .timer {
-            color: var(--error-color);
-            font-weight: bold;
-            background: #fee2e2;
-            padding: 4px 10px;
-            border-radius: 6px;
-        }
+    .container {
+      max-width: 1200px;
+      margin: 20px auto;
+      padding: 0 16px;
+    }
 
-        .question-text {
-            font-size: 18px;
-            font-weight: 600;
-            margin-bottom: 25px;
-            color: #111827;
-        }
+    .control-bar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
 
-        .options-container {
-            display: flex;
-            flex-direction: column;
-            gap: 15px;
-        }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
 
-        .option-btn {
-            background-color: #f9fafb;
-            border: 2px solid #e5e7eb;
-            border-radius: 8px;
-            padding: 15px 20px;
-            font-size: 16px;
-            cursor: pointer;
-            text-align: left;
-            transition: all 0.2s ease;
-            color: var(--text-color);
-        }
+    select, button {
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
 
-        .option-btn:hover {
-            background-color: #f3f4f6;
-            border-color: #d1d5db;
-        }
+    select {
+      background: #fff;
+      color: var(--text);
+      font-weight: 500;
+    }
 
-        /* Chế độ chọn (chưa biết đúng sai) */
-        .option-btn.selected {
-            background-color: #eff6ff;
-            border-color: var(--secondary-color);
-            box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2);
-        }
+    .checkbox-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      user-select: none;
+      background: #f8fafc;
+      padding: 7px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
 
-        .controls {
-            margin-top: 30px;
-            display: flex;
-            justify-content: flex-end;
-        }
+    .btn {
+      font-weight: 600;
+      border: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
 
-        .next-btn {
-            background-color: var(--primary-color);
-            color: white;
-            border: none;
-            border-radius: 8px;
-            padding: 12px 25px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            display: none;
-        }
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
 
-        .next-btn:hover {
-            background-color: #1e40af;
-        }
+    .btn-primary:hover {
+      background: var(--primary-hover);
+    }
 
-        .result-container {
-            text-align: center;
-            display: none;
-        }
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
 
-        .result-container h2 {
-            color: var(--primary-color);
-            font-size: 28px;
-            margin-bottom: 15px;
-        }
+    .btn-success:hover {
+      background: #15803d;
+    }
 
-        .score-display {
-            font-size: 48px;
-            font-weight: bold;
-            color: var(--secondary-color);
-            margin: 20px 0;
-        }
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
 
-        .action-buttons {
-            display: flex;
-            gap: 15px;
-            justify-content: center;
-            margin-top: 25px;
-            flex-wrap: wrap;
-        }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
 
-        .btn {
-            border: none;
-            border-radius: 8px;
-            padding: 12px 25px;
-            font-size: 16px;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            color: white;
-        }
+    .btn-outline {
+      background: #fff;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
 
-        .restart-btn { background-color: var(--success-color); }
-        .restart-btn:hover { background-color: #059669; }
-        
-        .review-btn { background-color: var(--warning-color); }
-        .review-btn:hover { background-color: #d97706; }
+    .btn-outline:hover:not(:disabled) {
+      background: #f8fafc;
+      border-color: #cbd5e1;
+    }
 
-        .review-container {
-            margin-top: 30px;
-            text-align: left;
-            display: none;
-            max-height: 400px;
-            overflow-y: auto;
-            padding-right: 10px;
-        }
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
 
-        .review-item {
-            background: #f9fafb;
-            padding: 15px;
-            border-radius: 8px;
-            margin-bottom: 15px;
-            border-left: 4px solid var(--error-color);
-        }
+    .main-grid {
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 20px;
+      align-items: start;
+    }
 
-        .review-question {
-            font-weight: bold;
-            margin-bottom: 10px;
-            color: #111827;
-        }
+    @media (max-width: 900px) {
+      .main-grid {
+        grid-template-columns: 1fr;
+      }
+    }
 
-        .review-wrong {
-            color: var(--error-color);
-            margin-bottom: 5px;
-            font-size: 15px;
-        }
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+    }
 
-        .review-correct {
-            color: var(--success-color);
-            font-weight: bold;
-            font-size: 15px;
-        }
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      flex-wrap: wrap;
+      gap: 8px;
+    }
 
-        /* Tùy chỉnh thanh cuộn cho khu vực review */
-        .review-container::-webkit-scrollbar { width: 6px; }
-        .review-container::-webkit-scrollbar-track { background: #f1f1f1; border-radius: 4px; }
-        .review-container::-webkit-scrollbar-thumb { background: #c1c1c1; border-radius: 4px; }
-        .review-container::-webkit-scrollbar-thumb:hover { background: #a8a8a8; }
+    .q-badge {
+      background: var(--primary-light);
+      color: var(--primary);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+    }
 
-        @media (max-width: 600px) {
-            .quiz-container { padding: 20px; }
-            .question-text { font-size: 16px; }
-            .score-display { font-size: 36px; }
-        }
-    </style>
+    .q-source {
+      font-size: 0.82rem;
+      color: var(--muted);
+      background: #f8fafc;
+      padding: 4px 10px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+    }
+
+    .question-text {
+      font-size: 1.12rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+      color: #1e293b;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 14px 16px;
+      border: 2px solid var(--border);
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      background: #fff;
+    }
+
+    .option-item:hover:not(.locked) {
+      border-color: #93c5fd;
+      background: #f8fafc;
+    }
+
+    .option-item.selected {
+      border-color: var(--primary);
+      background: var(--primary-light);
+    }
+
+    .option-item.correct {
+      border-color: var(--success) !important;
+      background: var(--success-bg) !important;
+      color: #14532d;
+    }
+
+    .option-item.wrong {
+      border-color: var(--danger) !important;
+      background: var(--danger-bg) !important;
+      color: #7f1d1d;
+    }
+
+    .option-letter {
+      width: 30px;
+      height: 30px;
+      min-width: 30px;
+      border-radius: 50%;
+      background: #f1f5f9;
+      color: var(--text);
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .option-item.selected .option-letter {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .option-item.correct .option-letter {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .option-item.wrong .option-letter {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .option-text {
+      flex: 1;
+      padding-top: 3px;
+      font-size: 0.98rem;
+    }
+
+    .feedback-banner {
+      margin-top: 16px;
+      padding: 12px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      display: none;
+    }
+
+    .feedback-banner.show {
+      display: block;
+    }
+
+    .feedback-banner.ok {
+      background: var(--success-bg);
+      color: #166534;
+      border: 1px solid #86efac;
+    }
+
+    .feedback-banner.err {
+      background: var(--danger-bg);
+      color: #991b1b;
+      border: 1px solid #fca5a5;
+    }
+
+    .nav-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 24px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    /* Sidebar Navigator */
+    .sidebar-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .sidebar-header h3 {
+      font-size: 1rem;
+    }
+
+    .legend {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 12px;
+    }
+
+    .legend span {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 3px;
+      display: inline-block;
+    }
+
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+      gap: 6px;
+      max-height: 420px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .nav-btn {
+      padding: 7px 0;
+      text-align: center;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border-radius: 6px;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+
+    .nav-btn.current {
+      outline: 2px solid var(--primary);
+      outline-offset: 1px;
+    }
+
+    .nav-btn.answered {
+      background: var(--primary-light);
+      border-color: #93c5fd;
+      color: var(--primary);
+    }
+
+    .nav-btn.correct {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .nav-btn.wrong {
+      background: var(--danger);
+      border-color: var(--danger);
+      color: #fff;
+    }
+
+    /* Result Modal / Section */
+    .result-panel {
+      display: none;
+      margin-bottom: 20px;
+      border-top: 5px solid var(--primary);
+    }
+
+    .result-panel.show {
+      display: block;
+    }
+
+    .result-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 20px;
+    }
+
+    .score-circle {
+      background: var(--primary-light);
+      border: 3px solid var(--primary);
+      border-radius: 14px;
+      padding: 14px 24px;
+      text-align: center;
+    }
+
+    .score-circle .score-val {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary);
+      line-height: 1.1;
+    }
+
+    .score-circle .score-label {
+      font-size: 0.85rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      flex: 1;
+    }
+
+    .stat-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .stat-box .num {
+      font-size: 1.35rem;
+      font-weight: 700;
+    }
+
+    .stat-box .lbl {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .rank-banner {
+      padding: 12px 16px;
+      border-radius: 8px;
+      background: #f8fafc;
+      border-left: 4px solid var(--primary);
+      margin-bottom: 16px;
+      font-size: 0.96rem;
+    }
+
+    .wrong-review-list {
+      margin-top: 20px;
+      display: none;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wrong-review-list.show {
+      display: flex;
+    }
+
+    .wrong-card {
+      border: 1px solid #fecaca;
+      background: #fffafa;
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .wrong-card h4 {
+      font-size: 1rem;
+      margin-bottom: 10px;
+      color: #1e293b;
+    }
+
+    .wrong-detail {
+      font-size: 0.92rem;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .tag-user-wrong {
+      color: var(--danger);
+      font-weight: 600;
+    }
+
+    .tag-correct-ans {
+      color: var(--success);
+      font-weight: 600;
+    }
+  </style>
 </head>
 <body>
+  <header>
+    <div class="header-inner">
+      <div class="header-title">
+        <h1>Ôn Tập Kinh Tế Chính Trị Mác – Lênin</h1>
+        <p>Ngân hàng tổng hợp 239 câu trắc nghiệm (160 câu tài liệu + 79 câu bổ sung từ playlist)</p>
+      </div>
+      <div class="timer-badge">
+        <span>⏱️ Thời gian:</span>
+        <span id="timerDisplay">00:00</span>
+      </div>
+    </div>
+  </header>
 
-    <div class="quiz-container" id="quiz-screen">
-        <div class="header">
-            <h1>Bài Thi: Kinh Tế Chính Trị Mác - Lênin</h1>
-        </div>
-        
-        <div class="progress-bar">
-            <div class="progress" id="progress"></div>
-        </div>
+  <div class="container">
+    <!-- Thanh điều khiển -->
+    <div class="control-bar">
+      <div class="control-group">
+        <select id="deckSelect" title="Chọn phạm vi câu hỏi">
+          <option value="all">Tất cả (239 câu)</option>
+          <option value="pdf">Phần 1: Tài liệu gốc (Câu 1 – 160)</option>
+          <option value="playlist">Phần 2: Bổ sung Playlist (Câu 161 – 239)</option>
+          <option value="random40">Đề thi thử ngẫu nhiên (40 câu)</option>
+        </select>
 
+        <label class="checkbox-label">
+          <input type="checkbox" id="instantCheck" checked />
+          Chấm ngay khi chọn
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleQ" />
+          Trộn câu hỏi
+        </label>
+
+        <label class="checkbox-label">
+          <input type="checkbox" id="shuffleOpt" />
+          Trộn đáp án
+        </label>
+      </div>
+
+      <div class="control-group">
+        <button class="btn btn-outline" id="btnReset">🔄 Làm mới bài</button>
+        <button class="btn btn-success" id="btnSubmit">📊 Nộp bài & Đánh giá</button>
+      </div>
+    </div>
+
+    <!-- Bảng đánh giá kết quả & Xem lại câu sai -->
+    <div class="card result-panel" id="resultPanel">
+      <div class="result-header">
+        <div class="score-circle">
+          <div class="score-val" id="scoreVal">0.0</div>
+          <div class="score-label">ĐIỂM (THANG 10)</div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="num" style="color: var(--success)" id="statCorrect">0</div>
+            <div class="lbl">Số câu đúng</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" style="color: var(--danger)" id="statWrong">0</div>
+            <div class="lbl">Số câu sai</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" style="color: var(--warning)" id="statUnanswered">0</div>
+            <div class="lbl">Chưa trả lời</div>
+          </div>
+          <div class="stat-box">
+            <div class="num" style="color: var(--primary)" id="statPercent">0%</div>
+            <div class="lbl">Tỷ lệ chính xác</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rank-banner" id="rankBanner"></div>
+
+      <div class="control-group">
+        <button class="btn btn-danger" id="btnToggleWrongList">❌ Xem lại các câu sai (0)</button>
+        <button class="btn btn-primary" id="btnRetryWrong">🔁 Luyện lại riêng các câu sai</button>
+        <button class="btn btn-outline" id="btnCloseResult">Ẩn bảng kết quả</button>
+      </div>
+
+      <div class="wrong-review-list" id="wrongReviewList"></div>
+    </div>
+
+    <!-- Khu vực làm bài chính -->
+    <div class="main-grid">
+      <div class="card">
         <div class="question-meta">
-            <span id="question-number">Câu 1 / 66</span>
-            <span class="timer" id="timer">Thời gian: 90:00</span>
+          <span class="q-badge" id="qProgress">Câu 1 / 239</span>
+          <span class="q-source" id="qSourceTag">Mã gốc: Câu 1 (Tài liệu)</span>
         </div>
 
-        <div class="question-text" id="question-text">
-            Đang tải câu hỏi...
-        </div>
+        <div class="question-text" id="questionText">Đang tải câu hỏi...</div>
 
-        <div class="options-container" id="options-container">
-        </div>
+        <div class="options-list" id="optionsList"></div>
 
-        <div class="controls">
-            <button class="next-btn" id="next-btn" onclick="nextQuestion()">Câu Tiếp Theo ➔</button>
+        <div class="feedback-banner" id="feedbackBanner"></div>
+
+        <div class="nav-footer">
+          <button class="btn btn-outline" id="btnPrev">⬅️ Tua lại câu trước</button>
+          <span style="font-size: 0.85rem; color: var(--muted)">Phím tắt: A/B/C/D chọn đáp án • ←/→ chuyển câu</span>
+          <button class="btn btn-primary" id="btnNext">Câu tiếp theo ➡️</button>
         </div>
+      </div>
+
+      <!-- Bảng điều hướng số câu -->
+      <div class="card">
+        <div class="sidebar-header">
+          <h3>Danh sách câu hỏi</h3>
+          <span style="font-size: 0.85rem; color: var(--muted)" id="answeredCount">Đã làm: 0/239</span>
+        </div>
+        <div class="legend">
+          <span><i class="dot" style="background: var(--primary-light); border: 1px solid #93c5fd"></i> Đã chọn</span>
+          <span><i class="dot" style="background: var(--success)"></i> Đúng</span>
+          <span><i class="dot" style="background: var(--danger)"></i> Sai</span>
+        </div>
+        <div class="nav-grid" id="navGrid"></div>
+      </div>
     </div>
+  </div>
 
-    <div class="quiz-container result-container" id="result-screen">
-        <h2>Hoàn Thành Bài Thi!</h2>
-        <p>Bạn đã hoàn thành tất cả các câu hỏi hoặc đã hết thời gian.</p>
-        <div class="score-display" id="final-score">0 / 66</div>
-        <p id="feedback-message">Cố gắng ôn tập thêm nhé!</p>
-        
-        <div class="action-buttons">
-            <button class="btn restart-btn" onclick="initQuiz()">Làm Lại Bài Thi</button>
-            <button class="btn review-btn" id="toggle-review-btn" onclick="toggleReview()">Xem Lại Câu Sai</button>
-        </div>
+  <script>
+    // Dữ liệu 239 câu hỏi: id (1-160: Tài liệu, 161-239: Playlist), q (câu hỏi), o (4 đáp án A,B,C,D), a (chỉ số đáp án đúng 0..3)
+    const RAW_QUESTIONS = [
+      {id:1,q:"Thuật ngữ 'kinh tế - chính trị' được sử dụng lần đầu vào năm nào?",o:["Năm 1615.","Năm 1776.","Năm 1848.","Năm 1867."],a:0},
+      {id:2,q:"Ai là người đầu tiên đưa ra khái niệm 'kinh tế - chính trị'?",o:["Adam Smith.","Antoine Montchretien.","David Ricardo.","Francois Quesnay."],a:1},
+      {id:3,q:"Học thuyết kinh tế nào của C.Mác được coi là hòn đá tảng?",o:["Học thuyết giá trị lao động.","Học thuyết tái sản xuất tư bản xã hội.","Học thuyết giá trị thặng dư.","Học thuyết tích lũy tư bản."],a:2},
+      {id:4,q:"Kinh tế - chính trị Mác - Lênin đã kế thừa và phát triển trực tiếp những thành tựu của:",o:["Chủ nghĩa trọng thương.","Chủ nghĩa trọng nông.","Kinh tế chính trị tiểu tư sản.","Kinh tế chính trị cổ điển Anh."],a:3},
+      {id:5,q:"Đối tượng nghiên cứu của kinh tế - chính trị Mác - Lênin là:",o:["Quan hệ sản xuất trong mối quan hệ tác động qua lại với lực lượng sản xuất và kiến trúc thượng tầng.","Lực lượng sản xuất và trình độ khoa học kỹ thuật.","Các hoạt động sản xuất và phân phối của cải vật chất thuần túy.","Kiến trúc thượng tầng và các chính sách kinh tế của Nhà nước."],a:0},
+      {id:6,q:"Để nghiên cứu kinh tế - chính trị Mác - Lênin có thể sử dụng nhiều phương pháp, phương pháp nào quan trọng nhất?",o:["Phân tích và tổng hợp.","Trừu tượng hoá khoa học.","Điều tra thống kê xã hội học.","Mô hình hóa toán học."],a:1},
+      {id:7,q:"Chức năng nhận thức của kinh tế chính trị là nhằm:",o:["Phát hiện bản chất của các hiện tượng và quá trình kinh tế.","Sự tác động giữa quan hệ sản xuất với lực lượng sản xuất và kiến trúc thượng tầng.","Tìm ra các quy luật kinh tế.","Cả A, B, C đều đúng."],a:3},
+      {id:8,q:"Hoạt động nào của con người được coi là cơ bản nhất và là cơ sở của đời sống xã hội?",o:["Hoạt động sản xuất của cải vật chất.","Hoạt động nghiên cứu khoa học.","Hoạt động quản lý chính trị - xã hội.","Hoạt động giao lưu văn hóa, tinh thần."],a:0},
+      {id:9,q:"'Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì, mà là ở chỗ chúng sản xuất bằng cách nào, với những tư liệu lao động nào'. Câu nói trên là của ai?",o:["Ph.Ăngghen.","V.I.Lênin.","C.Mác.","A.Smith."],a:2},
+      {id:10,q:"Các phương thức sản xuất nối tiếp nhau trong lịch sử theo trình tự nào?",o:["Cộng sản nguyên thuỷ - phong kiến - chiếm hữu nô lệ - tư bản - chủ nghĩa cộng sản.","Cộng sản nguyên thuỷ - chiếm hữu nô lệ - phong kiến - tư bản - chủ nghĩa cộng sản.","Chiếm hữu nô lệ - cộng sản nguyên thuỷ - phong kiến - tư bản - chủ nghĩa cộng sản.","Cộng sản nguyên thuỷ - chiếm hữu nô lệ - tư bản - phong kiến - chủ nghĩa cộng sản."],a:1},
+      {id:11,q:"Khi nghiên cứu phương thức sản xuất TBCN, C.Mác bắt đầu từ:",o:["Sản xuất hàng hoá giản đơn và hàng hoá.","Quá trình lưu thông tiền tệ và tư bản.","Sự ra đời của máy móc đại công nghiệp.","Quá trình tích lũy nguyên thủy tư bản."],a:0},
+      {id:12,q:"Sản xuất hàng hoá xuất hiện dựa trên:",o:["Sự phát triển của phân công lao động cá biệt và chế độ công hữu.","Nhu cầu tiêu dùng tự cấp tự túc của các công xã nguyên thủy.","Phân công lao động xã hội và chế độ tư hữu hoặc những hình thức sở hữu khác nhau về tư liệu sản xuất.","Sự xuất hiện của tiền tệ và hệ thống ngân hàng thương mại."],a:2},
+      {id:13,q:"Hàng hóa là:",o:["Mọi sản phẩm do tự nhiên ban tặng nhằm thỏa mãn nhu cầu con người.","Sản phẩm của lao động được tạo ra để người sản xuất trực tiếp tiêu dùng.","Vật phẩm được đem biếu tặng trong các quan hệ giao tiếp xã hội.","Sản phẩm của lao động có thể thoả mãn nhu cầu nào đó của con người thông qua trao đổi, mua bán."],a:3},
+      {id:14,q:"Giá trị của hàng hoá được quyết định bởi:",o:["Công dụng và tính khan hiếm của hàng hóa đó trên thị trường.","Lao động trừu tượng của người sản xuất kết tinh trong hàng hoá.","Lao động cụ thể của người sản xuất tạo ra hàng hóa.","Quan hệ cung cầu và thị hiếu của người tiêu dùng."],a:1},
+      {id:15,q:"Quy luật giá trị có tác dụng:",o:["Điều tiết sản xuất và lưu thông hàng hoá.","Cải tiến kỹ thuật, tăng năng suất lao động.","Phân hoá giàu nghèo.","Cả A, B và C."],a:3},
+      {id:16,q:"Giá cả hàng hoá là:",o:["Biểu hiện bằng tiền của giá trị hàng hoá.","Tổng chi phí nguyên vật liệu để làm ra hàng hóa.","Giá trị sử dụng của hàng hóa đo bằng tiền.","Số tiền lợi nhuận mà người bán thu được."],a:0},
+      {id:17,q:"Quy luật giá trị là:",o:["Quy luật kinh tế riêng của chủ nghĩa tư bản.","Quy luật cơ bản của sản xuất và trao đổi hàng hoá.","Quy luật điều tiết nền kinh tế tự cung tự cấp.","Quy luật riêng của nền kinh tế kế hoạch hóa tập trung."],a:1},
+      {id:18,q:"Lao động trừu tượng là:",o:["Là lao động tạo ra giá trị sử dụng của hàng hóa.","Là lao động chỉ tồn tại trong nền kinh tế tự nhiên.","Là lao động tạo ra giá trị của hàng hóa.","Là lao động giản đơn không qua đào tạo."],a:2},
+      {id:19,q:"Lao động cụ thể là:",o:["Là lao động tạo ra giá trị của hàng hóa.","Là lao động phản ánh tính chất xã hội của người sản xuất.","Là lao động tạo ra giá trị thặng dư cho nhà tư bản.","Là lao động tạo ra giá trị sử dụng của hàng hóa."],a:3},
+      {id:20,q:"Lượng giá trị xã hội của hàng hoá được quyết định bởi:",o:["Hao phí lao động cần thiết của người sản xuất hàng hoá.","Hao phí lao động cá biệt của người sản xuất có điều kiện xấu nhất.","Thời gian lao động cá biệt của từng người sản xuất.","Mức độ khan hiếm của hàng hóa trên thị trường."],a:0},
+      {id:21,q:"Hai hàng hoá trao đổi được với nhau vì:",o:["Chúng có giá trị sử dụng hoàn toàn giống nhau.","Có lượng lao động xã hội cần thiết để sản xuất ra chúng bằng nhau.","Chúng có kích thước và trọng lượng tương đương nhau.","Người mua và người bán có cùng sở thích tiêu dùng."],a:1},
+      {id:22,q:"Giá trị sử dụng của hàng hóa là gì?",o:["Là lao động xã hội kết tinh trong hàng hóa.","Là tỷ lệ trao đổi giữa hàng hóa này với hàng hóa khác.","Là công dụng của sản phẩm có thể thoả mãn nhu cầu nào đó của con người.","Là giá cả của sản phẩm được niêm yết trên thị trường."],a:2},
+      {id:23,q:"Thế nào là lao động giản đơn?",o:["Là lao động sử dụng máy móc tự động hóa hoàn toàn.","Là lao động chỉ làm những công việc mang tính chất quản lý.","Là lao động phải trải qua đào tạo chuyên sâu mới làm được.","Là lao động không cần trải qua đào tạo cũng có thể làm được."],a:3},
+      {id:24,q:"Thế nào là lao động phức tạp?",o:["Là lao động phải trải qua đào tạo, huấn luyện mới làm được.","Là lao động chân tay không cần qua đào tạo chuyên môn.","Là lao động tạo ra giá trị sử dụng nhưng không tạo ra giá trị.","Là lao động chỉ diễn ra trong lĩnh vực nông nghiệp."],a:0},
+      {id:25,q:"Chức năng cơ bản của tiền tệ?",o:["Thước đo giá trị, phương tiện sản xuất, phương tiện tiêu dùng, cất trữ, tiền tệ quốc gia.","Thước đo giá trị, phương tiện lưu thông, phương tiện thanh toán, phương tiện cất trữ, tiền tệ thế giới.","Thước đo giá cả, phương tiện đầu tư, phương tiện cho vay, tích lũy, ngoại hối.","Thước đo lao động, phương tiện trao đổi trực tiếp, công cụ quản lý, cất trữ."],a:1},
+      {id:26,q:"Giá cả của hàng hoá được quyết định bởi:",o:["Giá trị của hàng hoá.","Cung cầu và cạnh tranh.","Giá trị của tiền tệ trong lưu thông.","Cả A, B, C đều đúng."],a:3},
+      {id:27,q:"Quan hệ giữa tăng năng suất lao động với giá trị hàng hoá. Chọn ý đúng dưới đây:",o:["Năng suất lao động tăng lên thì giá trị 1 đơn vị hàng hoá tăng.","Năng suất lao động tăng lên thì giá trị 1 đơn vị hàng hoá không đổi.","Năng suất lao động tăng lên thì giá trị 1 đơn vị hàng hoá giảm.","Năng suất lao động tăng lên thì tổng giá trị hàng hóa giảm."],a:2},
+      {id:28,q:"Sản xuất và lưu thông hàng hoá chịu sự chi phối của quy luật kinh tế nào?",o:["Quy luật giá trị thặng dư.","Quy luật lợi nhuận bình quân.","Quy luật tích lũy tư bản.","Quy luật giá trị."],a:3},
+      {id:29,q:"Quy luật giá trị có yêu cầu gì?",o:["Sản xuất và lưu thông hàng hoá phải dựa trên cơ sở hao phí lao động xã hội cần thiết.","Sản xuất và lưu thông hàng hóa phải dựa trên hao phí lao động cá biệt.","Giá cả hàng hóa luôn phải cao hơn giá trị của hàng hóa.","Nhà nước ấn định giá cả cố định cho mọi loại hàng hóa."],a:0},
+      {id:30,q:"Về bản chất, tiền tệ là:",o:["Tờ giấy in mệnh giá do ngân hàng phát hành không có giá trị nội tại.","Là hàng hoá đặc biệt đóng vai trò là vật ngang giá chung cho các loại hàng hóa.","Công cụ kế toán thuần túy dùng để ghi chép sổ sách.","Tư liệu sản xuất quan trọng nhất của nền kinh tế."],a:1},
+      {id:31,q:"Một trong những đặc trưng phổ biến của kinh tế thị trường?",o:["Chỉ tồn tại duy nhất hình thức sở hữu toàn dân.","Nhà nước quyết định trực tiếp mọi hoạt động sản xuất của doanh nghiệp.","Có sự đa dạng của các chủ thể kinh tế, nhiều hình thức sở hữu.","Phân phối sản phẩm hoàn toàn theo chế độ tem phiếu bình quân."],a:2},
+      {id:32,q:"Mục tiêu hàng đầu của phát triển kinh tế thị trường là gì?",o:["Xóa bỏ hoàn toàn các thành phần kinh tế tư nhân và cá thể.","Tập trung phát triển kinh tế tự cấp tự túc ở nông thôn.","Hạn chế hội nhập kinh tế quốc tế để bảo vệ sản xuất trong nước.","Giải phóng lực lượng sản xuất, huy động nguồn lực cho CNH, HĐH, cải thiện đời sống Nhân dân."],a:3},
+      {id:33,q:"Vai trò kinh tế của chủ thể Nhà nước trong kinh tế thị trường:",o:["Thực hiện chức năng quản lý nhà nước về kinh tế, thực hiện những biện pháp khắc phục những khuyết tật của thị trường.","Trực tiếp sản xuất và cung ứng toàn bộ hàng hóa tiêu dùng cho xã hội.","Thay thế hoàn toàn cơ chế thị trường bằng mệnh lệnh hành chính.","Chỉ thu thuế mà không can thiệp vào bất kỳ lĩnh vực kinh tế nào."],a:0},
+      {id:34,q:"Cơ chế thị trường là:",o:["Hệ thống các mệnh lệnh hành chính do Nhà nước ban hành.","Là hệ thống các quan hệ mang tính tự điều chỉnh theo yêu cầu của các quy luật của kinh tế.","Sự thỏa thuận độc quyền giữa các tập đoàn kinh tế lớn.","Cơ chế phân phối sản phẩm theo kế hoạch tập trung."],a:1},
+      {id:35,q:"Cơ chế tác động của quy luật giá trị?",o:["Giá cả thị trường luôn cố định và bằng đúng giá trị hàng hóa.","Giá cả thị trường luôn cao hơn giá trị hàng hóa.","Giá cả thị trường lên xuống xoay quanh giá trị hàng hóa.","Giá cả thị trường tách rời hoàn toàn khỏi giá trị hàng hóa."],a:2},
+      {id:36,q:"Cơ chế thị trường được A.Smith ví như là:",o:["Một 'bộ máy kế hoạch' vận hành chính xác.","Một 'đòn bẩy tài chính' của chính phủ.","Một 'bàn tay hữu hình' điều tiết trực tiếp.","Một 'bàn tay vô hình' có khả năng tự điều chỉnh các quan hệ kinh tế."],a:3},
+      {id:37,q:"Giá cả thị trường có chức năng gì?",o:["Thông tin.","Phân bố các nguồn lực kinh tế.","Thúc đẩy tiến bộ khoa học công nghệ.","Cả A, B, C đều đúng."],a:3},
+      {id:38,q:"Chủ thể sản xuất là chủ thể:",o:["Là những người sản xuất và cung cấp hàng hóa, dịch vụ ra thị trường nhằm đáp ứng nhu cầu tiêu dùng của xã hội.","Mua hàng hóa, dịch vụ trên thị trường để thỏa mãn nhu cầu tiêu dùng.","Đảm nhiệm vai trò cầu nối giữa người sản xuất và người tiêu dùng.","Ban hành các chính sách pháp luật để điều tiết nền kinh tế."],a:0},
+      {id:39,q:"Chủ thể tiêu dùng là chủ thể:",o:["Sản xuất và cung cấp hàng hóa, dịch vụ ra thị trường.","Mua hàng hóa, dịch vụ trên thị trường để thỏa mãn nhu cầu tiêu dùng.","Làm trung gian môi giới mua bán bất động sản và chứng khoán.","Thực hiện chức năng quản lý vĩ mô nền kinh tế."],a:1},
+      {id:40,q:"Chủ thể trung gian trong thị trường là?",o:["Những người trực tiếp tạo ra sản phẩm vật chất trong nhà máy.","Những người mua hàng hóa về để phục vụ nhu cầu sinh hoạt cá nhân.","Những cá nhân, tổ chức đảm nhiệm vai trò cầu nối giữa các chủ thể sản xuất, tiêu dùng hàng hóa, dịch vụ trên thị trường.","Cơ quan lập pháp ban hành luật cạnh tranh."],a:2},
+      {id:41,q:"Tư bản là:",o:["Bất kỳ khoản tiền mặt hoặc tài sản nào mà con người sở hữu.","Máy móc, thiết bị, nhà xưởng trong mọi hình thái kinh tế - xã hội.","Tiền dùng để mua hàng hóa phục vụ tiêu dùng cá nhân.","Giá trị mang lại giá trị thặng dư bằng cách bóc lột lao động làm thuê."],a:3},
+      {id:42,q:"Chọn ý đúng về lao động và sức lao động:",o:["Sức lao động chỉ là khả năng, còn lao động là sức lao động đã được tiêu dùng.","Sức lao động và lao động là hai khái niệm hoàn toàn đồng nhất.","Lao động là hàng hóa còn sức lao động không phải là hàng hóa.","Sức lao động là quá trình tiêu dùng lao động trong sản xuất."],a:0},
+      {id:43,q:"Điều kiện để sức lao động trở thành hàng hoá là:",o:["Người lao động có đầy đủ tư liệu sản xuất để tự làm chủ.","Người lao động được tự do thân thể, họ không có tư liệu sản xuất.","Người lao động bị lệ thuộc hoàn toàn vào chủ nô hoặc địa chủ.","Xã hội chưa có sự phân công lao động xã hội."],a:1},
+      {id:44,q:"Ai là người đầu tiên chia tư bản sản xuất thành tư bản bất biến (c) và tư bản khả biến (v)?",o:["Adam Smith.","David Ricardo.","C.Mác.","V.I.Lênin."],a:2},
+      {id:45,q:"Tư bản bất biến (c) là:",o:["Giá trị của nó tăng lên về lượng trong quá trình sản xuất.","Bộ phận tư bản dùng để trả tiền lương cho công nhân.","Bộ phận tư bản tạo ra giá trị thặng dư cho nhà tư bản.","Giá trị của nó không thay đổi về lượng và được chuyển nguyên vẹn sang sản phẩm."],a:3},
+      {id:46,q:"Chọn ý đúng về hàng hoá sức lao động:",o:["Giá trị sử dụng của nó có khả năng tạo ra giá trị mới.","Giá trị sử dụng của nó mất đi hoàn toàn sau một lần tiêu dùng mà không tạo ra giá trị.","Giá trị của nó được đo bằng toàn bộ giá trị sản phẩm mà công nhân làm ra.","Nó chỉ có giá trị sử dụng mà không có giá trị."],a:0},
+      {id:47,q:"Tư bản cố định có vai trò gì?",o:["Là nguồn gốc trực tiếp tạo ra giá trị thặng dư.","Là điều kiện để tăng năng suất lao động.","Chuyển toàn bộ giá trị vào sản phẩm trong một chu kỳ sản xuất.","Dùng để mua nguyên, nhiên, vật liệu phục vụ sản xuất."],a:1},
+      {id:48,q:"Tư bản cố định là:",o:["Bộ phận tư bản sản xuất tồn tại dưới hình thái sức lao động.","Bộ phận tư bản tồn tại dưới hình thái tiền tệ và hàng hóa lưu thông.","Bộ phận tư bản sản xuất tồn tại dưới hình thái tư liệu lao động.","Bộ phận tư bản tồn tại dưới hình thái nguyên, nhiên, vật liệu."],a:2},
+      {id:49,q:"Tư bản lưu động là:",o:["Bộ phận tư bản sản xuất tồn tại dưới hình thái máy móc, nhà xưởng.","Bộ phận tư bản chuyển giá trị từng phần sang sản phẩm qua nhiều chu kỳ.","Bộ phận tư bản chỉ bao gồm tiền mặt nằm trong két sắt của doanh nghiệp.","Tư bản lưu động là bộ phận tư bản sản xuất tồn tại dưới hình thái sức lao động, nguyên, nhiên vật liệu."],a:3},
+      {id:50,q:"Tư bản khả biến là:",o:["Là tư bản dùng để mua sức lao động của công nhân làm thuê.","Là tư bản dùng để mua máy móc, thiết bị, nhà xưởng.","Là tư bản không thay đổi về lượng trong quá trình sản xuất.","Là tư bản tồn tại dưới dạng nguyên, nhiên, vật liệu."],a:0},
+      {id:51,q:"Các cách diễn tả giá trị hàng hoá dưới đây, cách nào đúng?",o:["Giá trị hàng hoá = c + v.","Giá trị hàng hoá = c + v + m.","Giá trị hàng hoá = v + m.","Giá trị hàng hoá = c + m."],a:1},
+      {id:52,q:"Khi nào tiền tệ biến thành tư bản?",o:["Khi tiền tệ được cất trữ trong ngân hàng.","Khi tiền tệ được dùng để mua hàng hóa tiêu dùng hàng ngày.","Được dùng để mang lại giá trị thặng dư.","Khi tiền tệ được dùng để thanh toán nợ và nộp thuế."],a:2},
+      {id:53,q:"Các công thức tính tỷ suất giá trị thặng dư dưới đây, công thức nào đúng?",o:["m' = (m / v) × 100%","m' = (Thời gian lao động thặng dư / Thời gian lao động tất yếu) × 100%","m' = (Thời gian lao động tất yếu / Thời gian lao động thặng dư) × 100%","Cả A và B."],a:3},
+      {id:54,q:"Để tăng khối lượng giá trị thặng dư, nhà tư bản sử dụng biện pháp:",o:["Kéo dài thời gian lao động trong ngày khi thời gian lao động cần thiết không đổi.","Rút ngắn thời gian lao động trong ngày và giữ nguyên thời gian lao động cần thiết.","Tăng tiền lương cho công nhân và giảm cường độ lao động.","Giảm quy mô tư bản khả biến sử dụng trong sản xuất."],a:0},
+      {id:55,q:"Tỷ suất giá trị thặng dư (m') phản ánh điều gì? Chọn ý đúng:",o:["Quy mô bóc lột của nhà tư bản đối với giai cấp công nhân.","Trình độ bóc lột của tư bản đối với công nhân làm thuê.","Hiệu quả sử dụng toàn bộ tư bản ứng trước của nhà tư bản.","Tốc độ chu chuyển của tư bản cố định trong năm."],a:1},
+      {id:56,q:"Phương pháp sản xuất giá trị thặng dư tuyệt đối và phương pháp sản xuất giá trị thặng dư tương đối có điểm nào giống nhau?",o:["Đều giữ nguyên độ dài ngày lao động.","Đều dựa trên cơ sở tăng năng suất lao động xã hội.","Đều làm tăng tỷ suất giá trị thặng dư.","Đều làm giảm giá trị sức lao động của công nhân."],a:2},
+      {id:57,q:"Phương pháp sản xuất giá trị thặng dư tuyệt đối là:",o:["Rút ngắn thời gian lao động tất yếu trong khi độ dài ngày lao động không đổi.","Tăng năng suất lao động xã hội để giảm giá trị tư liệu sinh hoạt.","Áp dụng công nghệ mới để tăng năng suất lao động cá biệt.","Kéo dài thời gian của ngày lao động, còn thời gian lao động tất yếu không thay đổi."],a:3},
+      {id:58,q:"Giá trị thặng dư tương đối là:",o:["Giá trị thặng dư tương đối là giá trị thặng dư thu được nhờ rút ngắn thời gian lao động tất yếu.","Kéo dài thời gian lao động thặng dư.","Độ dài ngày lao động không thay đổi hoặc rút ngắn.","Cả A, B và C."],a:3},
+      {id:59,q:"Giá trị thặng dư siêu ngạch được coi là:",o:["Hình thái biến tướng của giá trị thặng dư tương đối.","Hình thái biến tướng của giá trị thặng dư tuyệt đối.","Lợi nhuận độc quyền của các tổ chức độc quyền nhà nước.","Kết quả của việc kéo dài ngày lao động quá mức."],a:0},
+      {id:60,q:"Quá trình tái sản xuất xã hội gồm có mấy khâu?",o:["Ba khâu: sản xuất - lưu thông - tiêu dùng.","Bốn khâu: sản xuất - phân phối - trao đổi - tiêu dùng.","Hai khâu: sản xuất - tiêu dùng.","Năm khâu: đầu tư - sản xuất - phân phối - trao đổi - tích lũy."],a:1},
+      {id:61,q:"Tiền công là:",o:["Giá cả của lao động mà công nhân đã hao phí.","Phần chia lợi nhuận công bằng giữa chủ và thợ.","Giá cả của hàng hóa sức lao động.","Toàn bộ giá trị mới do người công nhân tạo ra."],a:2},
+      {id:62,q:"Giá trị thặng dư là gì?",o:["Toàn bộ giá trị hàng hóa được tạo ra trong quá trình sản xuất.","Phần giá trị của tư liệu sản xuất chuyển vào sản phẩm.","Khoản tiền chênh lệch do bán hàng hóa cao hơn giá trị.","Phần giá trị mới dôi ra ngoài giá trị sức lao động do người công nhân làm thuê tạo ra bị nhà tư bản chiếm không."],a:3},
+      {id:63,q:"Theo quan niệm của P. Samuelson, lợi nhuận là:",o:["Phần thu nhập thặng dư tính bằng hiệu quả giữa tổng doanh thu trừ đi tổng chi phí.","Lao động không công của công nhân làm thuê tạo ra.","Khoản tiền lãi thu được từ hoạt động cho vay tín dụng.","Chênh lệch giữa giá trị hàng hóa và tư bản khả biến."],a:0},
+      {id:64,q:"So sánh giữa tỷ suất lợi nhuận và tỷ suất giá trị thặng dư? Chọn đáp án đúng?",o:["p' > m'","p' < m'","p' = m'","p' ≥ m'"],a:1},
+      {id:65,q:"Ý kiến nào dưới đây là sai?",o:["Nguồn gốc của tích lũy tư bản là giá trị thặng dư.","Bản chất của tích lũy tư bản là tư bản hóa giá trị thặng dư.","Tích luỹ cơ bản là sự tiết kiệm tư bản.","Quy mô tích lũy phụ thuộc vào tỷ lệ phân chia giữa tích lũy và tiêu dùng."],a:2},
+      {id:66,q:"Nguồn gốc của tích luỹ tư bản là:",o:["Sự tiết kiệm tiêu dùng cá nhân của nhà tư bản.","Tiền vay từ các ngân hàng thương mại.","Của cải tự nhiên sẵn có trong xã hội.","Giá trị thặng dư."],a:3},
+      {id:67,q:"Với khối lượng giá trị thặng dư nhất định, quy mô tích luỹ tư bản phụ thuộc vào:",o:["Tỷ lệ phân chia giữa tích luỹ và tiêu dùng.","Lãi suất tiền gửi tại ngân hàng trung ương.","Giá cả của tư liệu tiêu dùng cá nhân.","Số lượng công nhân làm việc trong bộ phận hành chính."],a:0},
+      {id:68,q:"Hình thức nào không phải biểu hiện giá trị thặng dư?",o:["Lợi nhuận.","Tiền lương.","Lợi tức.","Địa tô."],a:1},
+      {id:69,q:"Lợi tức là một phần của:",o:["Tiền lương của người lao động nộp lại cho ngân hàng.","Giá trị tư bản bất biến được khấu hao hàng năm.","Lợi nhuận bình quân mà người đi vay phải trả cho người cho vay vì đã sử dụng lượng tiền nhàn rỗi của người cho vay.","Địa tô chênh lệch thu được trên ruộng đất tốt."],a:2},
+      {id:70,q:"Bản chất của tích lũy tư bản là:",o:["Việc cất trữ tiền vàng trong két sắt của nhà tư bản.","Việc nhà tư bản tiết kiệm chi tiêu sinh hoạt gia đình.","Việc vay vốn ngân hàng để trả nợ cũ.","Việc chuyển hóa giá trị thặng dư thành tư bản phụ thêm để tiếp tục mở rộng sản xuất kinh doanh."],a:3},
+      {id:71,q:"Nhà tư tưởng nào sau đây nghiên cứu sâu về CNTB độc quyền?",o:["V.I.Lênin.","C.Mác.","Ph.Ăngghen.","David Ricardo."],a:0},
+      {id:72,q:"CNTB độc quyền xuất hiện vào thời kỳ lịch sử nào?",o:["Cuối thế kỷ 17 đầu thế kỷ 18.","Cuối thế kỷ 19 đầu thế kỷ 20.","Cuối thế kỷ 18 đầu thế kỷ 19.","Giữa thế kỷ 20."],a:1},
+      {id:73,q:"CNTB độc quyền là:",o:["Một phương thức sản xuất hoàn toàn mới thay thế chủ nghĩa tư bản.","Một hình thái kinh tế - xã hội độc lập.","Một giai đoạn phát triển của phương thức sản xuất TBCN.","Giai đoạn đầu tiên của chủ nghĩa xã hội."],a:2},
+      {id:74,q:"Nguyên nhân hình thành độc quyền:",o:["Do sự phát triển của lực lượng sản xuất.","Do cạnh tranh gay gắt.","Do sự khủng hoảng và phát triển của hệ thống tín dụng.","Cả A, B, C đều đúng."],a:3},
+      {id:75,q:"Kết luận sau đây là của nhà tư tưởng nào? 'Tự do cạnh tranh đẻ ra tập trung sản xuất và sự tập trung sản xuất này khi phát triển đến mức độ nhất định, lại dẫn tới độc quyền'",o:["V.I.Lênin.","C.Mác.","Ph.Ăngghen.","Adam Smith."],a:0},
+      {id:76,q:"Sự hình thành các tổ chức độc quyền dựa trên cơ sở:",o:["Sự can thiệp hành chính của nhà nước phong kiến.","Tích tụ tập trung sản xuất và sự ra đời của các xí nghiệp quy mô lớn.","Sự sụp đổ hoàn toàn của hệ thống ngân hàng.","Sự phân tán nhỏ lẻ của các cơ sở sản xuất thủ công."],a:1},
+      {id:77,q:"Sự ra đời của tư bản tài chính là kết quả của sự phát triển:",o:["Quá trình tách rời giữa ngân hàng và công nghiệp.","Sự sáp nhập giữa các hợp tác xã nông nghiệp.","Quá trình xâm nhập liên kết độc quyền ngân hàng với độc quyền công nghiệp.","Sự phát triển của thương nghiệp bán lẻ nội địa."],a:2},
+      {id:78,q:"Xuất khẩu tư bản là đặc điểm của:",o:["Của CNTB tự do cạnh tranh.","Của sản xuất hàng hóa giản đơn.","Của nền kinh tế tự cung tự túc.","Của CNTB độc quyền."],a:3},
+      {id:79,q:"Xuất khẩu tư bản là xuất khẩu giá trị ra nước ngoài nhằm mục đích:",o:["Thu được giá trị thặng dư và các nguồn lợi nhuận khác ở các nước nhập khẩu tư bản.","Viện trợ không hoàn lại để giúp các nước nghèo phát triển.","Bán hàng hóa dư thừa trong nước ra thị trường thế giới.","Xóa bỏ sự chênh lệch phát triển giữa các quốc gia."],a:0},
+      {id:80,q:"Các tổ chức độc quyền cạnh tranh trên thị trường quốc tế dẫn đến:",o:["Xóa bỏ hoàn toàn mọi hình thức độc quyền.","Thoả hiệp với nhau hình thành các tổ chức độc quyền quốc tế.","Quay trở lại giai đoạn tự do cạnh tranh thuần túy.","Tự giải thể các tập đoàn xuyên quốc gia."],a:1},
+      {id:81,q:"Tại sao trong CNTB độc quyền cạnh tranh không bị thủ tiêu?",o:["Vì các tổ chức độc quyền cạnh tranh với nhau.","Vì tổ chức độc quyền cạnh tranh với các công ty ngoài độc quyền.","Vì các xí nghiệp trong nội bộ tổ chức độc quyền cạnh tranh với nhau.","Cả A, B và C."],a:3},
+      {id:82,q:"Một trong những đặc điểm kinh tế cơ bản của độc quyền:",o:["Xóa bỏ hoàn toàn sự phân chia thị trường thế giới.","Không còn hiện tượng xuất khẩu tư bản ra nước ngoài.","Cạnh tranh để phân chia thị trường thế giới là tất yếu giữa các tập đoàn độc quyền.","Giá cả hàng hóa luôn thấp hơn chi phí sản xuất."],a:2},
+      {id:83,q:"Các cuộc xâm chiếm thuộc địa của các nước đế quốc diễn ra mạnh mẽ vào thời kỳ nào?",o:["Cuối thế kỷ 18 - đầu thế kỷ 19.","Cuối thế kỷ 15 - đầu thế kỷ 16.","Giữa thế kỷ 20 - cuối thế kỷ 20.","Đầu thế kỷ 21."],a:0},
+      {id:84,q:"Do sự phân chia lãnh thổ và phát triển không đều của các cường quốc tư bản, tất yếu dẫn đến:",o:["Sự hợp tác bình đẳng và hòa bình vĩnh viễn giữa các nước đế quốc.","Cuộc đấu tranh đòi chia lại lãnh thổ thế giới.","Việc trao trả độc lập tự nguyện cho tất cả các thuộc địa.","Sự chấm dứt chạy đua vũ trang trên toàn cầu."],a:1},
+      {id:85,q:"Giá cả độc quyền là giá cả do các tổ chức độc quyền áp đặt khi:",o:["Chỉ khi bán hàng hóa cho người tiêu dùng.","Chỉ khi mua nguyên liệu từ các doanh nghiệp nhỏ.","Mua và bán hàng hóa.","Khi Nhà nước trợ giá cho sản phẩm."],a:2},
+      {id:86,q:"Trong thời kỳ CNTB độc quyền quan hệ giá trị và giá cả hàng hoá sẽ thế nào nếu xét toàn bộ hệ thống kinh tế TBCN?",o:["Tổng giá cả luôn lớn hơn tổng giá trị.","Tổng giá cả luôn nhỏ hơn tổng giá trị.","Tổng giá cả không có mối liên hệ nào với tổng giá trị.","Tổng giá cả = tổng giá trị."],a:3},
+      {id:87,q:"Trong giai đoạn CNTB độc quyền quy luật giá trị có biểu hiện mới, thành:",o:["Quy luật giá cả độc quyền.","Quy luật giá cả sản xuất.","Quy luật lợi nhuận bình quân.","Quy luật cung cầu."],a:0},
+      {id:88,q:"Trong giai đoạn CNTB độc quyền, quy luật giá trị thặng dư biểu hiện thành:",o:["Quy luật lợi nhuận bình quân.","Quy luật lợi nhuận độc quyền cao.","Quy luật giá cả sản xuất.","Quy luật tích lũy nguyên thủy."],a:1},
+      {id:89,q:"Nguyên nhân hình thành của độc quyền nhà nước:",o:["Tích tụ và tập trung vốn càng lớn thì tích tụ và tập trung sản xuất càng cao.","Sự phát triển của phân công lao động xã hội làm xuất hiện một số ngành mới.","Xu hướng quốc tế hoá kinh tế và sự gia tăng khoảng cách giàu nghèo.","Cả A, B, C đều đúng."],a:3},
+      {id:90,q:"Nhà nước tư sản đảm nhận đầu tư vào ngành nào?",o:["Ngành có tỷ suất lợi nhuận siêu ngạch và thu hồi vốn nhanh.","Ngành sản xuất hàng tiêu dùng thiết yếu có lãi cao.","Đầu tư lớn, thu hồi vốn chậm, lợi nhuận ít.","Ngành tài chính ngân hàng tư nhân."],a:2},
+      {id:91,q:"Bản chất của CNTB độc quyền nhà nước là:",o:["Sự tách biệt hoàn toàn giữa nhà nước tư sản và các tập đoàn độc quyền.","Sự thay thế hoàn toàn sở hữu tư nhân bằng sở hữu toàn dân.","Nhà nước tư sản phục vụ lợi ích của giai cấp công nhân.","Sự kết hợp tổ chức độc quyền tư nhân và nhà nước tư sản."],a:3},
+      {id:92,q:"Sự ra đời của CNTB độc quyền nhà nước nhằm mục đích:",o:["Phục vụ lợi ích của tổ chức độc quyền tư nhân và cứu nguy cho CNTB.","Xóa bỏ chế độ chiếm hữu tư nhân tư bản chủ nghĩa.","Xây dựng nền kinh tế xã hội chủ nghĩa.","Loại bỏ hoàn toàn các tổ chức độc quyền tư nhân."],a:0},
+      {id:93,q:"Sở hữu độc quyền nhà nước là sự kết hợp của:",o:["Sở hữu tập thể và sở hữu cá thể tiểu chủ.","Sở hữu nhà nước và sở hữu độc quyền tư nhân.","Sở hữu toàn dân và sở hữu hợp tác xã.","Sở hữu nhà nước và sở hữu của người lao động."],a:1},
+      {id:94,q:"Kết luận sau đây của nhà tư tưởng nào? '... trước mắt chúng ta cạnh tranh tự do biến thành độc quyền và tạo ra nền sản xuất lớn, loại bỏ nền sản xuất nhỏ, thay thế nền sản xuất lớn bằng một nền sản xuất lớn hơn nữa':",o:["C.Mác.","Ph.Ăngghen.","V.I.Lênin.","John Maynard Keynes."],a:2},
+      {id:95,q:"Biểu hiện mới của tích tụ và tập trung tư bản ngày nay:",o:["Chỉ còn tồn tại các doanh nghiệp siêu nhỏ, không còn tập đoàn lớn.","Các công ty xuyên quốc gia bị giải thể hoàn toàn.","Chỉ phát triển các doanh nghiệp nhà nước độc quyền.","Sự xuất hiện các công ty độc quyền xuyên quốc gia bên cạnh sự phát triển của các xí nghiệp vừa và nhỏ."],a:3},
+      {id:96,q:"FDI là cụm từ viết tắt của hình thức đầu tư nào dưới đây:",o:["Đầu tư trực tiếp nước ngoài.","Đầu tư gián tiếp nước ngoài.","Viện trợ phát triển chính thức.","Tín dụng thương mại quốc tế."],a:0},
+      {id:97,q:"Nhà nước can thiệp vào các khâu nào của quá trình sản xuất?",o:["Chỉ can thiệp vào khâu sản xuất.","Sản xuất - phân phối - trao đổi - tiêu dùng.","Chỉ can thiệp vào khâu phân phối và tiêu dùng.","Chỉ can thiệp vào khâu trao đổi trên thị trường."],a:1},
+      {id:98,q:"Sở hữu nhà nước được hình thành bằng cách:",o:["Xây dựng xí nghiệp nhà nước bằng ngân sách.","Quốc hữu hoá.","Mua cổ phần của doanh nghiệp tư nhân.","Cả A, B, C đều đúng."],a:3},
+      {id:99,q:"'Tôi quan ngại cho những ai không thể tin tưởng vào giấc mơ Mỹ vì những chương trình tài chính của đất nước này quá thiên vị lợi ích của người giàu. Không thể ngạc nhiên khi sự căng thẳng trong xã hội chúng ta đang ở mức cao nhất chưa từng có'. Đây là câu nói của tổng thống Mỹ nào dưới đây:",o:["Barack Obama.","Joe Biden.","Donald Trump.","Bill Clinton."],a:2},
+      {id:100,q:"Sự xuất hiện của CNTB độc quyền Nhà nước làm cho:",o:["Mâu thuẫn giữa giai cấp vô sản và tư sản được giải quyết triệt để.","Giai cấp công nhân trở thành người làm chủ tư liệu sản xuất.","Khủng hoảng kinh tế không bao giờ xảy ra nữa.","Làm cho mâu thuẫn giai cấp vô sản và tư sản sâu sắc hơn."],a:3},
+      {id:101,q:"Chủ trương phát triển nền kinh tế hàng hoá nhiều thành phần được đưa ra vào thời gian nào?",o:["Năm 1986.","Năm 1975.","Năm 1991.","Năm 2001."],a:0},
+      {id:102,q:"Khái niệm Kinh tế thị trường định hướng xã hội chủ nghĩa được đưa ra lần đầu tiên ở nước ta tại Đại hội lần thứ mấy của Đảng:",o:["Đại hội VI.","Đại hội IX.","Đại hội VII.","Đại hội XI."],a:1},
+      {id:103,q:"Khái niệm Kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta được bổ sung, hoàn chỉnh tại Đại hội lần thứ mấy của Đảng:",o:["Đại hội IX.","Đại hội X.","Đại hội XIII.","Đại hội VIII."],a:2},
+      {id:104,q:"Kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế vận hành theo các quy luật của thị trường đồng thời góp phần hướng tới từng bước xác lập một xã hội mà ở đó ...; có sự điều tiết của Nhà nước do Đảng Cộng sản Việt Nam lãnh đạo? Hãy chọn đáp án đúng nhất điền vào chỗ chấm:",o:["Mọi người đều có thu nhập ngang bằng nhau.","Không còn sự tồn tại của sở hữu tư nhân.","Phát triển kinh tế nhà nước là mục tiêu duy nhất.","Dân giàu, nước mạnh, dân chủ, công bằng, văn minh."],a:3},
+      {id:105,q:"Kinh tế thị trường định hướng xã hội chủ nghĩa là nền kinh tế vận hành theo các quy luật của thị trường đồng thời góp phần hướng tới từng bước xác lập một xã hội mà ở đó dân giàu, nước mạnh, dân chủ, công bằng, văn minh; có sự điều tiết của ... do ... lãnh đạo? Hãy chọn đáp án đúng nhất:",o:["Nhà nước; Đảng Cộng sản Việt Nam.","Thị trường; các tập đoàn kinh tế.","Quốc hội; Chính phủ.","Các tổ chức quốc tế; Nhà nước."],a:0},
+      {id:106,q:"Phát triển kinh tế thị trường định hướng xã hội chủ nghĩa là:",o:["Sự áp đặt chủ quan đi ngược lại quy luật kinh tế.","Phù hợp với xu hướng phát triển khách quan của Việt Nam trong bối cảnh thế giới hiện nay.","Mô hình kinh tế chỉ áp dụng tạm thời trong vài năm.","Sự quay trở lại mô hình kinh tế kế hoạch hóa tập trung."],a:1},
+      {id:107,q:"Mục tiêu kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là:",o:["Tối đa hóa lợi nhuận cho các tập đoàn kinh tế tư nhân.","Chỉ tập trung phát triển nông nghiệp truyền thống.","Phát triển lực lượng sản xuất, xây dựng cơ sở vật chất - kỹ thuật của Chủ nghĩa xã hội; nâng cao đời sống nhân dân, thực hiện 'dân giàu, nước mạnh, dân chủ, công bằng, văn minh'.","Xóa bỏ hoàn toàn quy luật cung cầu và cạnh tranh."],a:2},
+      {id:108,q:"Sở hữu được hiểu là ... trong quá trình sản xuất và tái sản xuất xã hội trên cơ sở chiếm hữu nguồn lực của quá trình sản xuất và kết quả lao động tương ứng của quá trình sản xuất hay tái sản xuất ấy trong một điều kiện lịch sử nhất định. Chọn một đáp án đúng điền vào chỗ chấm:",o:["Quan hệ giữa con người với tự nhiên.","Quan hệ giữa Nhà nước với doanh nghiệp.","Quan hệ giữa người mua và người bán.","Quan hệ giữa con người với con người."],a:3},
+      {id:109,q:"Về nội dung kinh tế, sở hữu là:",o:["Cơ sở, là điều kiện của sản xuất.","Quy định pháp luật về quyền thừa kế tài sản.","Hình thức tổ chức bộ máy quản lý hành chính.","Công cụ điều tiết lãi suất của ngân hàng."],a:0},
+      {id:110,q:"Về nội dung pháp lý, sở hữu thể hiện những quy định mang tính chất nào trong các đáp án sau:",o:["Đạo đức và phong tục tập quán truyền thống.","Pháp luật về quyền hạn, nghĩa vụ của chủ thể sở hữu.","Quy luật tự nhiên của quá trình sản xuất.","Thỏa thuận ngầm giữa các chủ thể kinh tế."],a:1},
+      {id:111,q:"Kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam là nền kinh tế:",o:["Chỉ có một hình thức sở hữu toàn dân duy nhất.","Chỉ có thành phần kinh tế nhà nước và kinh tế tập thể.","Có nhiều hình thức sở hữu, nhiều thành phần kinh tế.","Chỉ phát triển kinh tế tư nhân và kinh tế có vốn đầu tư nước ngoài."],a:2},
+      {id:112,q:"Đảng ta xác định nước ta hiện nay có những thành phần kinh tế nào?",o:["Kinh tế nhà nước; kinh tế tập thể; kinh tế tư bản nhà nước.","Kinh tế nhà nước; kinh tế tư nhân; kinh tế cá thể tiểu chủ.","Kinh tế công hữu; kinh tế tư hữu; kinh tế hỗn hợp.","Kinh tế nhà nước; kinh tế tập thể, kinh tế hợp tác; kinh tế tư nhân; kinh tế có vốn đầu tư nước ngoài."],a:3},
+      {id:113,q:"Nước ta hiện nay có mấy thành phần kinh tế?",o:["4.","3.","5.","6."],a:0},
+      {id:114,q:"Ở nước ta hiện nay thành phần kinh tế nào giữ vai trò chủ đạo trong toàn bộ nền kinh tế?",o:["Kinh tế tư nhân.","Kinh tế nhà nước.","Kinh tế tập thể.","Kinh tế có vốn đầu tư nước ngoài."],a:1},
+      {id:115,q:"Thành phần kinh tế nào là động lực quan trọng trong toàn bộ nền kinh tế ở nước ta hiện nay?",o:["Kinh tế nhà nước.","Kinh tế tập thể.","Kinh tế tư nhân.","Kinh tế có vốn đầu tư nước ngoài."],a:2},
+      {id:116,q:"Trong nền kinh tế thị trường định hướng xã hội chủ nghĩa, kinh tế Nhà nước đóng vai trò chủ đạo, cùng với thành phần kinh tế nào ngày càng trở thành nền tảng vững chắc của nền kinh tế quốc dân?",o:["Kinh tế tư nhân.","Kinh tế có vốn đầu tư nước ngoài.","Kinh tế cá thể, tiểu chủ.","Kinh tế tập thể."],a:3},
+      {id:117,q:"Đặc trưng riêng trong quan hệ quản lý nền kinh tế thị trường định hướng Xã hội chủ nghĩa ở Việt Nam, đó là:",o:["Nhà nước quản lý và thực hành cơ chế quản lý là Nhà nước pháp quyền xã hội chủ nghĩa của Nhân dân, do Nhân dân, vì Nhân dân dưới sự lãnh đạo của Đảng Cộng sản, sự làm chủ và giám sát của Nhân dân.","Nhà nước không can thiệp vào nền kinh tế, để thị trường tự điều tiết 100%.","Quản lý nền kinh tế hoàn toàn bằng mệnh lệnh hành chính bao cấp.","Các tập đoàn kinh tế tư nhân chi phối toàn bộ bộ máy quản lý nhà nước."],a:0},
+      {id:118,q:"Kinh tế thị trường định hướng Xã hội chủ nghĩa ở Việt Nam thực hiện phân phối công bằng các yếu tố sản xuất, tiếp cận và sử dụng các cơ hội và điều kiện phát triển của mọi chủ thể kinh tế để tiến tới xây dựng xã hội mọi người đều giàu có đồng thời phân phối kết quả làm ra chủ yếu theo:",o:["Chế độ phân phối bình quân cào bằng cho tất cả mọi người.","Kết quả lao động, hiệu quả kinh tế, theo mức đóng góp vốn cùng các nguồn lực khác và thông qua hệ thống an sinh xã hội, phúc lợi xã hội.","Chỉ phân phối theo mức đóng góp vốn cổ phần.","Chỉ phân phối thông qua hệ thống trợ cấp xã hội."],a:1},
+      {id:119,q:"Những hình thức phân phối nào phản ánh định hướng xã hội chủ nghĩa của nền kinh tế thị trường ở nước ta?",o:["Phân phối theo mức đóng góp vốn và địa vị xã hội.","Phân phối bình quân theo đầu người.","Phân phối theo lao động và hiệu quả kinh tế, phân phối theo phúc lợi.","Phân phối theo quy luật giá trị thặng dư tư bản chủ nghĩa."],a:2},
+      {id:120,q:"Thể chế kinh tế thị trường định hướng xã hội chủ nghĩa là hệ thống ... chiến lược, hệ thống ... quy định xác lập cơ chế vận hành, điều chỉnh chức năng, hoạt động, mục tiêu, phương thức hoạt động, các quan hệ lợi ích của các tổ chức, các chủ thể kinh tế nhằm hướng tới xác lập đồng bộ các yếu tố thị trường, các loại thị trường hiện đại theo hướng góp phần thúc đẩy dân giàu, nước mạnh, dân chủ, công bằng, văn minh. Chọn đáp án đúng điền vào chỗ ba chấm:",o:["Quan điểm, tư tưởng; quy tắc, điều lệ.","Mục tiêu, giải pháp; kế hoạch, chỉ tiêu.","Tổ chức, bộ máy; công cụ, phương tiện.","Đường lối, chủ trương; luật pháp, chính sách."],a:3},
+      {id:121,q:"Lý do phải hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa ở nước ta:",o:["Do thể chế kinh tế thị trường định hướng xã hội chủ nghĩa còn chưa đồng bộ, hệ thống thể chế chưa đầy đủ.","Hệ thống thể chế còn kém hiệu lực, hiệu quả, thiếu các yếu tố thị trường và các loại thị trường.","Cả A, B đều đúng.","Cả A, B đều sai."],a:2},
+      {id:122,q:"Nội dung hoàn thiện thể chế kinh tế thị trường định hướng xã hội chủ nghĩa ở Việt Nam:",o:["Hoàn thiện thể chế về sở hữu và phát triển các thành phần kinh tế, hoàn thiện thể chế để phát triển đồng bộ các yếu tố thị trường và các loại thị trường.","Hoàn thiện thể chế để đảm bảo gắn tăng trưởng kinh tế với bảo đảm tiến bộ và công bằng xã hội và thúc đẩy hội nhập quốc tế.","Hoàn thiện thể chế, nâng cao năng lực lãnh đạo của Đảng, hệ thống chính trị.","Cả A, B và C đều đúng."],a:3},
+      {id:123,q:"Lợi ích là ... của con người mà sự thỏa mãn nhu cầu này phải được nhận thức và đặt trong mối quan hệ xã hội ứng với trình độ phát triển nhất định của nền sản xuất xã hội đó. Chọn một đáp án hoàn thiện khái niệm trên.",o:["Sự thỏa mãn nhu cầu.","Mục tiêu phấn đấu.","Quyền lợi vật chất.","Động lực tinh thần."],a:0},
+      {id:124,q:"Đâu là khái niệm lợi ích kinh tế? Chọn một đáp án đúng nhất:",o:["Lợi ích kinh tế là những giá trị tinh thần thu được trong giao tiếp xã hội.","Lợi ích kinh tế là lợi ích vật chất, lợi ích thu được khi thực hiện các hoạt động kinh tế của con người.","Lợi ích kinh tế là danh dự và uy tín của cá nhân trong cộng đồng.","Lợi ích kinh tế là quyền lực chính trị của giai cấp thống trị."],a:1},
+      {id:125,q:"Vai trò của lợi ích kinh tế:",o:["Chỉ có tác dụng đối với các doanh nghiệp tư nhân.","Là yếu tố thứ yếu, không ảnh hưởng đến hoạt động sản xuất.","Là động lực trực tiếp của các chủ thể và hoạt động kinh tế xã hội, là cơ sở thúc đẩy sự phát triển các lợi ích khác.","Là nguyên nhân duy nhất gây ra mọi xung đột xã hội."],a:2},
+      {id:126,q:"Mọi vận động của lịch sử, dù dưới hình thức như thế nào, xét đến cùng, đều xoay quanh vấn đề lợi ích, mà trước hết là:",o:["Lợi ích chính trị.","Lợi ích văn hóa.","Lợi ích tinh thần.","Lợi ích kinh tế."],a:3},
+      {id:127,q:"Hiện nay, trong điều kiện cơ chế thị trường, quan điểm của Đảng và Nhà nước ta là:",o:["Coi lợi ích kinh tế là động lực của các hoạt động kinh tế; phải tôn trọng lợi ích cá nhân chính đáng.","Chỉ coi trọng lợi ích tập thể, phủ nhận lợi ích cá nhân.","Đặt lợi ích cá nhân lên trên lợi ích quốc gia, dân tộc.","Xóa bỏ mọi lợi ích kinh tế riêng của người lao động."],a:0},
+      {id:128,q:"Các nhân tố ảnh hưởng đến lợi ích kinh tế, đó là:",o:["Chỉ phụ thuộc vào ý chí chủ quan của người quản lý.","Trình độ phát triển của lực lượng sản xuất, địa vị của chủ thể trong hệ thống quan hệ sản xuất xã hội, chính sách phân phối thu nhập của Nhà nước, hội nhập kinh tế quốc tế.","Chỉ phụ thuộc vào điều kiện tự nhiên và tài nguyên khoáng sản.","Chỉ phụ thuộc vào truyền thống văn hóa của từng địa phương."],a:1},
+      {id:129,q:"Một số quan hệ lợi ích cơ bản trong nền kinh tế thị trường là:",o:["Chỉ có quan hệ giữa người mua và người bán hàng hóa.","Chỉ có quan hệ giữa Nhà nước với các doanh nghiệp nước ngoài.","Quan hệ lợi ích giữa người lao động và người sử dụng lao động; giữa những người sử dụng lao động; giữa người lao động; giữa lợi ích cá nhân, lợi ích nhóm và lợi ích xã hội.","Chỉ có quan hệ lợi ích giữa các thành viên trong cùng một gia đình."],a:2},
+      {id:130,q:"Nội dung nào không phải vai trò Nhà nước trong bảo đảm hài hòa các quan hệ lợi ích:",o:["Bảo vệ lợi ích hợp pháp, tạo môi trường thuận lợi cho hoạt động tìm kiếm lợi ích của các chủ thể kinh tế.","Điều hòa lợi ích giữa cá nhân - doanh nghiệp - xã hội.","Kiểm soát, ngăn ngừa các quan hệ lợi ích có ảnh hưởng tiêu cực đối với sự phát triển xã hội.","Bảo đảm sự thỏa mãn nhu cầu con người."],a:3},
+      {id:131,q:"Cách mạng công nghiệp là những bước ... về chất trình độ của tư liệu lao động trên cơ sở những ... về kỹ thuật và công nghệ trong quá trình phát triển của nhân loại kéo theo sự thay đổi căn bản về phân công lao động xã hội cũng như tạo bước phát triển năng suất lao động cao hơn hẳn nhờ áp dụng một cách phổ biến những tính năng mới trong kỹ thuật - công nghệ đó vào đời sống xã hội. Chọn đáp án đúng nhất để hoàn thiện khái niệm về cách mạng công nghiệp:",o:["Phát triển nhảy vọt; phát minh đột phá.","Thay đổi tuần tự; cải tiến nhỏ lẻ.","Chuyển biến chậm chạp; sáng kiến thủ công.","Đổi mới từng phần; ứng dụng cục bộ."],a:0},
+      {id:132,q:"Cách mạng công nghiệp lần đầu tiên thực hiện ở quốc gia nào trên thế giới?",o:["Pháp.","Anh.","Đức.","Mỹ."],a:1},
+      {id:133,q:"Cuộc cách mạng công nghiệp nào diễn ra vào thời gian giữa thế kỷ XVIII đến giữa thế kỷ XIX?",o:["Cuộc cách mạng công nghiệp lần thứ hai.","Cuộc cách mạng công nghiệp lần thứ ba.","Cuộc cách mạng công nghiệp lần thứ nhất.","Cuộc cách mạng công nghiệp lần thứ tư."],a:2},
+      {id:134,q:"Cuộc cách mạng công nghiệp lần thứ hai diễn ra vào thời gian?",o:["Giữa thế kỷ XVIII đến giữa thế kỷ XIX.","Đầu thập niên 60 thế kỷ XX đến cuối thế kỷ XX.","Đầu thế kỷ XXI đến nay.","Nửa cuối thế kỷ XIX đến đầu thế kỷ XX."],a:3},
+      {id:135,q:"Cuộc cách mạng công nghiệp nào diễn ra vào thời gian đầu thập niên 60 thế kỷ XX đến cuối thế kỷ XX?",o:["Cuộc cách mạng công nghiệp lần thứ ba.","Cuộc cách mạng công nghiệp lần thứ nhất.","Cuộc cách mạng công nghiệp lần thứ hai.","Cuộc cách mạng công nghiệp lần thứ tư."],a:0},
+      {id:136,q:"Cuộc cách mạng công nghiệp lần thứ tư được đề cập lần đầu tiên vào thời gian nào và ở đâu?",o:["Năm 2008, ở Mỹ.","Năm 2011, ở Đức.","Năm 2015, ở Nhật Bản.","Năm 2010, ở Anh."],a:1},
+      {id:137,q:"Sử dụng năng lượng nước và hơi nước để cơ khí hóa sản xuất là đặc trưng của cuộc cách mạng công nghiệp nào?",o:["Cuộc cách mạng công nghiệp lần thứ hai.","Cuộc cách mạng công nghiệp lần thứ ba.","Cuộc cách mạng công nghiệp lần thứ nhất.","Cuộc cách mạng công nghiệp lần thứ tư."],a:2},
+      {id:138,q:"Đặc trưng của cuộc cách mạng công nghiệp hai là:",o:["Sử dụng năng lượng nước và hơi nước để cơ khí hóa sản xuất.","Sử dụng công nghệ thông tin và máy tính để tự động hóa sản xuất.","Liên kết thế giới thực và ảo thông qua trí tuệ nhân tạo và vạn vật kết nối.","Sử dụng năng lượng điện và động cơ điện để tạo ra dây chuyền sản xuất hàng loạt."],a:3},
+      {id:139,q:"Sử dụng công nghệ thông tin, máy tính để tự động hóa sản xuất là đặc trưng của cuộc cách mạng công nghiệp lần thứ mấy?",o:["Cuộc cách mạng công nghiệp lần thứ ba.","Cuộc cách mạng công nghiệp lần thứ nhất.","Cuộc cách mạng công nghiệp lần thứ hai.","Cuộc cách mạng công nghiệp lần thứ tư."],a:0},
+      {id:140,q:"Đặc trưng của cuộc cách mạng công nghiệp lần thứ mấy liên kết thế giới thực và ảo để thực hiện công việc thông minh và hiệu quả nhất?",o:["Cuộc cách mạng công nghiệp lần thứ nhất.","Cuộc cách mạng công nghiệp lần thứ tư.","Cuộc cách mạng công nghiệp lần thứ hai.","Cuộc cách mạng công nghiệp lần thứ ba."],a:1},
+      {id:141,q:"Vai trò của cách mạng công nghiệp thể hiện:",o:["Chỉ làm thay đổi công cụ lao động mà không ảnh hưởng đến quan hệ sản xuất.","Làm kìm hãm sự phát triển của phân công lao động xã hội.","Thúc đẩy sự phát triển của lực lượng sản xuất, hoàn thiện quan hệ sản xuất, đổi mới phương thức quản trị phát triển.","Chỉ tác động đến lĩnh vực công nghiệp nặng."],a:2},
+      {id:142,q:"Cách mạng công nghiệp lần thứ tư có ... lớn lao và đa chiều đối với hoạt động kinh tế toàn cầu đến mức khó có thể tách bạch một tác động cụ thể nào? Chọn đáp án đúng điền vào chỗ ba chấm:",o:["Hạn chế.","Rào cản.","Thách thức.","Ảnh hưởng."],a:3},
+      {id:143,q:"Công nghiệp hóa là quá trình chuyển đổi nền sản xuất xã hội từ dựa trên lao động ... là chính sang nền sản xuất ... dựa chủ yếu trên lao động bằng máy móc nhằm tạo ra năng suất lao động xã hội cao. Chọn một đáp án đúng điền vào dấu ba chấm:",o:["Thủ công, xã hội.","Trí óc, cá thể.","Giản đơn, tự nhiên.","Nông nghiệp, tiểu thủ công."],a:0},
+      {id:144,q:"Nhật Bản và các nước công nghiệp hóa mới (NICs) sử dụng con đường nào để tiến hành công nghiệp hóa?",o:["Tuần tự trải qua hàng trăm năm tự nghiên cứu từ đầu như nước Anh.","Xây dựng chiến lược phát triển khoa học, công nghệ nhiều tầng, kết hợp cả công nghệ truyền thống và công nghệ hiện đại. Kết hợp vừa nghiên cứu chế tạo vừa tiếp nhận chuyển giao công nghệ từ các nước phát triển, con đường cơ bản, lâu dài và vững chắc, đảm bảo đi tắt và bám đuổi theo các nước phát triển.","Chỉ tập trung phát triển công nghiệp nặng theo mô hình kế hoạch hóa tập trung.","Chỉ dựa vào xuất khẩu tài nguyên thô và lao động giá rẻ."],a:1},
+      {id:145,q:"Công nghiệp hóa, hiện đại hóa là quá trình chuyển đổi ... các hoạt động sản xuất kinh doanh, dịch vụ và quản lý kinh tế - xã hội, từ sử dụng sức lao động thủ công là chính sang sử dụng một cách phổ biến sức lao động với công nghệ, phương tiện, phương pháp tiên tiến hiện đại, dựa trên sự phát triển của công nghiệp và tiến bộ khoa học công nghệ, nhằm tạo ra năng suất lao động xã hội cao. Chọn đáp án đúng điền vào chỗ trống:",o:["Từng bước, cục bộ.","Nhanh chóng, tự phát.","Căn bản, toàn diện.","Trọng điểm, riêng lẻ."],a:2},
+      {id:146,q:"Nội dung cơ bản công nghiệp hóa, hiện đại hóa ở Việt Nam?",o:["Chỉ tập trung xây dựng các nhà máy cơ khí nặng và luyện kim.","Xóa bỏ hoàn toàn sản xuất nông nghiệp để chuyển sang dịch vụ.","Đóng cửa thị trường nội địa để tự nghiên cứu công nghệ mới.","Tạo lập những điều kiện để có thể thực hiện chuyển đổi từ nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội tiến bộ; thực hiện các nhiệm vụ để chuyển đổi nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội hiện đại."],a:3},
+      {id:147,q:"Tổ chức hợp tác và phát triển kinh tế (OECD) đưa ra định nghĩa về nền kinh tế tri thức? Chọn đáp án đúng nhất:",o:["Nền kinh tế tri thức là nền kinh tế trong đó sự sản sinh ra, phổ cập và sử dụng tri thức giữ vai trò quyết định nhất đối với sự phát triển kinh tế, tạo ra của cải, nâng cao chất lượng cuộc sống.","Nền kinh tế tri thức là nền kinh tế dựa chủ yếu vào khai thác tài nguyên thiên nhiên và lao động thủ công.","Nền kinh tế tri thức là nền kinh tế chỉ sản xuất phần mềm và thiết bị điện tử.","Nền kinh tế tri thức là nền kinh tế không còn hoạt động sản xuất nông nghiệp và công nghiệp."],a:0},
+      {id:148,q:"Nhiệm vụ cụ thể để chuyển đổi nền sản xuất - xã hội lạc hậu sang nền sản xuất - xã hội hiện đại, đó là:",o:["Duy trì cơ cấu kinh tế nông nghiệp truyền thống là chủ yếu.","Đẩy mạnh ứng dụng những thành tựu khoa học, công nghệ mới, hiện đại; chuyển đổi cơ cấu kinh tế theo hướng hiện đại, hợp lý và hiệu quả; từng bước hoàn thiện quan hệ sản xuất phù hợp với trình độ phát triển của lực lượng sản xuất.","Hạn chế chuyển giao công nghệ từ nước ngoài để tiết kiệm ngoại tệ.","Chỉ đầu tư phát triển kinh tế ở các đô thị lớn."],a:1},
+      {id:149,q:"Cơ cấu ngành kinh tế nào giữ vị trí quan trọng nhất ở nước ta hiện nay?",o:["Nông nghiệp - lâm nghiệp - ngư nghiệp.","Thương mại - tài chính - ngân hàng.","Công nghiệp - nông nghiệp - dịch vụ.","Khai khoáng - xây dựng - du lịch."],a:2},
+      {id:150,q:"Việt Nam gia nhập tổ chức Liên hợp quốc (LHQ) vào năm nào?",o:["1975.","1986.","1995.","1977."],a:3},
+      {id:151,q:"Việt Nam gia nhập Hiệp hội các quốc gia Đông Nam Á (ASEAN) vào năm nào?",o:["1995.","1996.","1998.","2007."],a:0},
+      {id:152,q:"Việt Nam gia nhập Diễn đàn Hợp tác Kinh tế châu Á - Thái Bình Dương (APEC) vào năm nào?",o:["1995.","1998.","2000.","2007."],a:1},
+      {id:153,q:"Việt Nam tham gia Khu vực Thương mại Tự do ASEAN (AFTA) vào năm nào?",o:["1995.","1998.","1996.","2001."],a:2},
+      {id:154,q:"Việt Nam chính thức trở thành thành viên của Tổ chức Thương mại thế giới (WTO) vào năm nào?",o:["1998.","2001.","2005.","2007."],a:3},
+      {id:155,q:"Hội nhập kinh tế quốc tế của một quốc gia là quá trình quốc gia đó thực hiện ... nền kinh tế của mình với nền kinh tế thế giới dựa trên sự chia sẻ lợi ích đồng thời tuân thủ các chuẩn mực quốc tế chung. Chọn đáp án đúng điền vào chỗ ba chấm:",o:["Gắn kết.","Tách biệt.","Đóng cửa.","Phụ thuộc."],a:0},
+      {id:156,q:"Tại sao hội nhập kinh tế quốc tế là một tất yếu khách quan?",o:["Vì các nước phát triển ép buộc các nước đang phát triển phải mở cửa.","Do xu thế khách quan trong bối cảnh toàn cầu hóa kinh tế; là phương thức phát triển phổ biến của các nước, nhất là các nước đang và kém phát triển trong điều kiện hiện nay.","Vì một quốc gia không thể sản xuất được bất kỳ hàng hóa tiêu dùng nào.","Chỉ nhằm mục đích vay vốn viện trợ từ các tổ chức tài chính quốc tế."],a:1},
+      {id:157,q:"Nội dung của hội nhập kinh tế quốc tế, đó là:",o:["Chỉ ký kết các hiệp định thương mại song phương về nông sản.","Xóa bỏ hoàn toàn hàng rào pháp lý và tự chủ kinh tế quốc gia.","Chuẩn bị các điều kiện để thực hiện hội nhập hiệu quả, thành công; thực hiện đa dạng các hình thức, các mức độ hội nhập kinh tế quốc tế.","Chỉ tập trung thu hút vốn đầu tư gián tiếp nước ngoài."],a:2},
+      {id:158,q:"Tác động tích cực của hội nhập kinh tế quốc tế đến quá trình phát triển của Việt Nam?",o:["Làm giảm sức ép cạnh tranh đối với các doanh nghiệp trong nước.","Giúp Việt Nam không cần phải đổi mới mô hình tăng trưởng.","Xóa bỏ hoàn toàn mọi rủi ro biến động kinh tế từ bên ngoài.","Tạo điều kiện mở rộng thị trường, tiếp thu khoa học công nghệ, vốn, chuyển dịch cơ cấu kinh tế trong nước; nâng cao chất lượng nguồn nhân lực; thúc đẩy hội nhập của các lĩnh vực văn hóa, chính trị, củng cố an ninh quốc phòng."],a:3},
+      {id:159,q:"Bên cạnh mặt tích cực, hội nhập kinh tế quốc tế cũng có những ... đến sự phát triển của nước ta? Chọn đáp án đúng điền vào dấu ba chấm:",o:["Tác động tiêu cực.","Lợi ích tuyệt đối.","Thuận lợi hoàn toàn.","Kết quả bất biến."],a:0},
+      {id:160,q:"'Tiếp tục thực hiện đường lối đối ngoại độc lập, tự chủ, đa phương hoá, đa dạng hoá; chủ động và tích cực hội nhập quốc tế toàn diện, sâu rộng, có hiệu quả; bảo vệ vững chắc Tổ quốc, giữ vững môi trường hoà bình, ổn định, không ngừng nâng cao vị thế, uy tín quốc tế của Việt Nam'. Đây là định hướng về đối ngoại được đưa ra tại Đại hội nào của Đảng:",o:["Đại hội XI.","Đại hội XIII.","Đại hội XII.","Đại hội X."],a:1},
+      // --- 79 CÂU BỔ SUNG KHÔNG TRÙNG LẶP TỪ PLAYLIST YOUTUBE (161 - 239) ---
+      {id:161,q:"Học thuyết kinh tế của chủ nghĩa Mác – Lênin bao gồm những nội dung cốt lõi nào?",o:["Học thuyết của C.Mác về giá trị và giá trị thặng dư; học thuyết kinh tế của V.I.Lênin về chủ nghĩa tư bản độc quyền và chủ nghĩa tư bản độc quyền nhà nước.","Chỉ bao gồm học thuyết của C.Mác về giá trị lao động.","Chỉ bao gồm học thuyết kinh tế của V.I.Lênin về chủ nghĩa tư bản độc quyền.","Học thuyết của C.Mác về bàn tay vô hình và lợi thế so sánh."],a:0},
+      {id:162,q:"Để xem xét, giải thích nguồn gốc sâu xa của các hiện tượng kinh tế - xã hội phải xuất phát từ đâu?",o:["Từ hệ tư tưởng của giai cấp thống trị.","Từ các hoạt động kinh tế.","Từ truyền thống lịch sử và phong tục.","Từ ý thức chủ quan của xã hội."],a:1},
+      {id:163,q:"Phương thức sản xuất là sự thống nhất biện chứng của hai mặt nào?",o:["Tồn tại xã hội và ý thức xã hội.","Cơ sở hạ tầng và kiến trúc thượng tầng.","Lực lượng sản xuất và quan hệ sản xuất.","Cơ cấu kinh tế và kết cấu giai cấp xã hội."],a:2},
+      {id:164,q:"Lực lượng sản xuất biểu hiện mối quan hệ nào?",o:["Quan hệ giữa con người với con người trong giao tiếp xã hội.","Quan hệ giữa giai cấp thống trị và giai cấp bị trị.","Quan hệ giữa người mua và người bán trên thị trường.","Quan hệ giữa con người với tự nhiên trong quá trình sản xuất vật chất."],a:3},
+      {id:165,q:"Quan hệ sản xuất biểu hiện mối quan hệ nào?",o:["Quan hệ kinh tế giữa người với người trong quá trình sản xuất vật chất.","Quan hệ giữa con người với tự nhiên trong sản xuất.","Quan hệ tình cảm giữa các thành viên trong cộng đồng.","Quan hệ pháp lý giữa các quốc gia."],a:0},
+      {id:166,q:"Quá trình sản xuất vật chất là sự kết hợp của những yếu tố nào?",o:["Sức lao động với công cụ lao động.","Sức lao động với đối tượng lao động và tư liệu lao động.","Lao động với tiền tệ và thị trường.","Đối tượng lao động với tài nguyên thiên nhiên."],a:1},
+      {id:167,q:"Đối tượng lao động là gì?",o:["Những vật dùng để truyền dẫn sức lao động của con người.","Hệ thống giao thông, kho bãi phục vụ sản xuất.","Những vật mà lao động của con người tác động vào nhằm thay đổi nó cho phù hợp với mục đích của con người.","Toàn bộ kỹ năng và tri thức của người lao động."],a:2},
+      {id:168,q:"Tư liệu lao động gồm có những bộ phận nào?",o:["Chỉ bao gồm công cụ lao động và nguyên vật liệu.","Chỉ bao gồm đất đai và tài nguyên khoáng sản.","Chỉ bao gồm sức lao động và đối tượng lao động.","Công cụ lao động, các vật để chứa đựng bảo quản và kết cấu hạ tầng sản xuất."],a:3},
+      {id:169,q:"Trong tư liệu lao động, bộ phận nào quyết định trực tiếp đến năng suất lao động?",o:["Công cụ lao động.","Các vật để chứa đựng, bảo quản.","Kết cấu hạ tầng sản xuất.","Nguyên, nhiên, vật liệu."],a:0},
+      {id:170,q:"Trong tư liệu lao động, bộ phận nào cần được phát triển đi trước một bước so với đầu tư sản xuất trực tiếp?",o:["Công cụ sản xuất thủ công.","Kết cấu hạ tầng sản xuất.","Phương tiện chứa đựng, bảo quản.","Nguyên liệu thô."],a:1},
+      {id:171,q:"Trong nền sản xuất lớn hiện đại, yếu tố nào giữ vai trò quyết định nhất của quá trình lao động sản xuất?",o:["Tư liệu sản xuất hiện đại.","Công cụ sản xuất tự động hóa.","Sức lao động (con người).","Đối tượng lao động nhân tạo."],a:2},
+      {id:172,q:"Các nhân tố cơ bản nào có ảnh hưởng đến phát triển kinh tế?",o:["Chỉ có lực lượng sản xuất.","Chỉ có quan hệ sản xuất.","Chỉ có kiến trúc thượng tầng.","Lực lượng sản xuất, quan hệ sản xuất và kiến trúc thượng tầng."],a:3},
+      {id:173,q:"Tăng trưởng kinh tế có vai trò gì?",o:["Là điều kiện để khắc phục tình trạng đói nghèo, lạc hậu; tạo thêm việc làm, giảm thất nghiệp; phát triển giáo dục, đào tạo.","Chỉ làm gia tăng khoảng cách giàu nghèo mà không tạo thêm việc làm.","Chỉ có ý nghĩa về mặt thống kê số liệu vĩ mô.","Làm cạn kiệt hoàn toàn nguồn nhân lực xã hội."],a:0},
+      {id:174,q:"Kinh tế tự nhiên (kinh tế tự cung tự cấp) là kiểu tổ chức kinh tế sản xuất ra sản phẩm để làm gì?",o:["Để trao đổi, mua bán trên thị trường.","Tiêu dùng cho chính bản thân người sản xuất.","Để xuất khẩu ra thị trường thế giới.","Để thu lợi nhuận tối đa."],a:1},
+      {id:175,q:"Sản xuất hàng hóa là kiểu tổ chức kinh tế sản xuất ra sản phẩm để làm gì?",o:["Tiêu dùng trực tiếp cho gia đình người sản xuất.","Cất trữ trong kho để phòng chống thiên tai.","Để trao đổi, mua bán trên thị trường (thỏa mãn nhu cầu tiêu dùng của người khác).","Để nộp thuế hiện vật cho nhà nước phong kiến."],a:2},
+      {id:176,q:"Sản xuất hàng hóa tồn tại trong những chế độ xã hội nào?",o:["Chỉ tồn tại duy nhất trong chế độ tư bản chủ nghĩa.","Chỉ tồn tại trong chế độ chiếm hữu nô lệ.","Chỉ tồn tại trong chế độ phong kiến.","Trong chế độ chiếm hữu nô lệ, chế độ phong kiến, chế độ tư bản chủ nghĩa (và thời kỳ quá độ lên CNXH)."],a:3},
+      {id:177,q:"Phân công lao động xã hội là gì?",o:["Sự phân chia lao động xã hội thành các ngành, nghề khác nhau.","Sự chia nhỏ quá trình sản xuất trong nội bộ một phân xưởng.","Sự phân chia tư liệu sản xuất giữa các giai cấp.","Sự phân chia dân cư theo khu vực địa lý."],a:0},
+      {id:178,q:"Phân công lao động xã hội làm cho những người sản xuất hàng hóa có mối quan hệ như thế nào với nhau?",o:["Hoàn toàn tách rời và không cần đến sản phẩm của nhau.","Phụ thuộc vào nhau.","Đối lập tuyệt đối về mặt kỹ thuật.","Không có bất kỳ mối liên hệ kinh tế nào."],a:1},
+      {id:179,q:"Sự tách biệt tương đối về mặt kinh tế làm cho những người sản xuất hàng hóa có mối quan hệ như thế nào với nhau?",o:["Phụ thuộc hoàn toàn vào mệnh lệnh của nhau.","Cùng chung một quỹ tiêu dùng bình quân.","Độc lập, đối lập với nhau.","Không có quyền tự chủ đối với sản phẩm làm ra."],a:2},
+      {id:180,q:"Đặc trưng cơ bản của sản xuất hàng hóa là gì?",o:["Sản phẩm sản xuất ra để người làm ra tự tiêu dùng.","Lao động chỉ mang tính chất tư nhân thuần túy.","Mục đích duy nhất là thỏa mãn nhu cầu tự cấp tự túc.","Sản phẩm sản xuất ra để trao đổi, mua bán; lao động vừa mang tính tư nhân vừa mang tính xã hội; mục đích vì lợi nhuận."],a:3},
+      {id:181,q:"Một trong những ưu thế của sản xuất hàng hóa là làm tăng yếu tố nào?",o:["Tăng năng suất lao động xã hội.","Tăng tính khép kín của kinh tế địa phương.","Tăng sự bảo thủ, trì trệ trong sản xuất.","Tăng tính tự cấp tự túc của từng hộ gia đình."],a:0},
+      {id:182,q:"Hai thuộc tính của hàng hóa là gì?",o:["Giá trị sử dụng và giá trị trao đổi.","Giá trị sử dụng và giá trị.","Giá trị và giá cả.","Giá trị cá biệt và giá trị thị trường."],a:1},
+      {id:183,q:"Vì sao hàng hóa có hai thuộc tính là giá trị sử dụng và giá trị?",o:["Vì nhu cầu của người tiêu dùng rất đa dạng.","Vì hàng hóa được đem ra trao đổi trên thị trường.","Vì lao động của người sản xuất hàng hóa có tính chất hai mặt (lao động cụ thể và lao động trừu tượng).","Vì hàng hóa là sản phẩm của tự nhiên."],a:2},
+      {id:184,q:"Ai là người đầu tiên phát hiện ra tính chất hai mặt của lao động sản xuất hàng hóa?",o:["Adam Smith.","David Ricardo.","Ph.Ăngghen.","C.Mác."],a:3},
+      {id:185,q:"Tính chất hai mặt của lao động sản xuất hàng hóa là gì?",o:["Lao động cụ thể và lao động trừu tượng.","Lao động giản đơn và lao động phức tạp.","Lao động quá khứ và lao động sống.","Lao động chân tay và lao động trí óc."],a:0},
+      {id:186,q:"Lao động cụ thể là nguồn gốc của yếu tố nào?",o:["Nguồn gốc của giá trị hàng hóa.","Nguồn gốc của của cải (giá trị sử dụng).","Nguồn gốc của giá trị thặng dư.","Nguồn gốc của lợi tức ngân hàng."],a:1},
+      {id:187,q:"Ai là người đã đưa ra câu nói: 'Lao động là cha, còn đất là mẹ của mọi của cải'?",o:["Adam Smith.","David Ricardo.","William Petty.","C.Mác."],a:2},
+      {id:188,q:"Phạm trù giá trị hàng hóa chỉ tồn tại trong nền kinh tế nào?",o:["Trong mọi nền kinh tế của lịch sử loài người.","Trong nền kinh tế tự nhiên tự cung tự túc.","Trong xã hội cộng sản nguyên thủy.","Trong nền sản xuất hàng hóa (là phạm trù lịch sử)."],a:3},
+      {id:189,q:"Trao đổi giữa hai hàng hóa với nhau thực chất là trao đổi yếu tố nào?",o:["Trao đổi lao động xã hội của những người sản xuất kết tinh trong hàng hóa.","Trao đổi công dụng vật lý giống hệt nhau.","Trao đổi sức lao động trực tiếp giữa chủ và thợ.","Trao đổi quyền sở hữu đất đai."],a:0},
+      {id:190,q:"Mâu thuẫn cơ bản của nền sản xuất hàng hóa giản đơn là gì?",o:["Mâu thuẫn giữa giá trị sử dụng và giá trị hàng hóa.","Mâu thuẫn giữa lao động tư nhân và lao động xã hội.","Mâu thuẫn giữa giá trị và giá cả hàng hóa.","Mâu thuẫn giữa tư bản bất biến và tư bản khả biến."],a:1},
+      {id:191,q:"Thời gian lao động xã hội cần thiết để sản xuất ra hàng hóa là gì?",o:["Thời gian của người sản xuất có kỹ thuật lạc hậu nhất.","Thời gian của người sản xuất có điều kiện thuận lợi nhất.","Là thời gian cần thiết để sản xuất ra một hàng hóa trong điều kiện bình thường của xã hội.","Tổng thời gian lao động của tất cả mọi người trong xã hội."],a:2},
+      {id:192,q:"Trong thực tế, thời gian lao động xã hội cần thiết thường gần sát với thời gian nào?",o:["Thời gian lao động thặng dư của công nhân.","Thời gian lao động của nhóm sản xuất chiếm tỷ trọng nhỏ nhất.","Thời gian lưu thông hàng hóa trên thị trường.","Thời gian lao động cá biệt của những người sản xuất và cung ứng đại bộ phận hàng hóa đó trên thị trường."],a:3},
+      {id:193,q:"Giá trị cá biệt của hàng hóa do yếu tố nào quyết định?",o:["Hao phí lao động cá biệt của người sản xuất hàng hóa quyết định.","Hao phí lao động xã hội cần thiết quyết định.","Mức giá trần do Nhà nước quy định.","Thị hiếu của người tiêu dùng quyết định."],a:0},
+      {id:194,q:"Những nhân tố cơ bản nào ảnh hưởng đến lượng giá trị của một đơn vị hàng hóa?",o:["Chỉ có cường độ lao động.","Năng suất lao động và mức độ phức tạp của lao động.","Chỉ có quan hệ cung cầu trên thị trường.","Chỉ có giá cả của nguyên vật liệu."],a:1},
+      {id:195,q:"Năng suất lao động là gì?",o:["Mức độ khẩn trương, nặng nhọc trong quá trình làm việc.","Tổng số giờ làm việc của công nhân trong một tuần.","Là hiệu quả hay hiệu suất của lao động (tính bằng số sản phẩm trong 1 đơn vị thời gian hoặc thời gian làm ra 1 sản phẩm).","Sự kéo dài thời gian lao động trong ngày."],a:2},
+      {id:196,q:"Cường độ lao động là gì?",o:["Hiệu suất làm việc nhờ cải tiến máy móc kỹ thuật.","Trình độ chuyên môn nghiệp vụ của người lao động.","Thời gian nghỉ ngơi tái tạo sức lao động.","Là mức độ khẩn trương, nặng nhọc, căng thẳng trong lao động."],a:3},
+      {id:197,q:"Khi tăng cường độ lao động thì số lượng lao động hao phí trong một đơn vị thời gian và giá trị của một đơn vị sản phẩm thay đổi như thế nào?",o:["Số lượng lao động hao phí trong một đơn vị thời gian tăng lên, còn giá trị của một đơn vị sản phẩm không đổi.","Số lượng lao động hao phí không đổi, giá trị một đơn vị sản phẩm giảm.","Số lượng lao động hao phí giảm, giá trị một đơn vị sản phẩm tăng.","Cả số lượng lao động hao phí và giá trị một đơn vị sản phẩm đều giảm."],a:0},
+      {id:198,q:"Tăng năng suất lao động và tăng cường độ lao động giống nhau ở điểm nào?",o:["Đều làm giảm giá trị của một đơn vị sản phẩm.","Đều làm tăng số lượng sản phẩm sản xuất ra trong một đơn vị thời gian.","Đều làm giảm lượng lao động hao phí trong một đơn vị thời gian.","Đều có giới hạn phụ thuộc hoàn toàn vào thể chất con người."],a:1},
+      {id:199,q:"Nhân tố nào là cơ bản, lâu dài nhất để tăng sản phẩm cho xã hội?",o:["Tăng cường độ lao động.","Kéo dài thời gian làm việc trong ngày.","Tăng năng suất lao động.","Tăng số lượng lao động thủ công."],a:2},
+      {id:200,q:"Điểm giống nhau giữa hình thái giá trị giản đơn (ngẫu nhiên) và hình thái giá trị toàn bộ (mở rộng) là gì?",o:["Đều sử dụng vàng làm vật ngang giá chung thống nhất.","Đều thông qua tiền giấy làm trung gian trao đổi.","Đều chỉ tồn tại trong nền kinh tế thị trường hiện đại.","Đều là quan hệ trao đổi trực tiếp giữa hàng với hàng (H - H)."],a:3},
+      {id:201,q:"Trong các loại tiền tệ, loại tiền nào có khả năng thực hiện đầy đủ cả 5 chức năng của tiền?",o:["Tiền vàng (các loại tiền có đủ giá trị).","Tiền giấy không đổi ra vàng.","Tiền séc và thẻ tín dụng.","Tiền xu bằng hợp kim thông thường."],a:0},
+      {id:202,q:"Chức năng tiền tệ làm phương tiện lưu thông thể hiện ở việc gì?",o:["Tiền dùng để đo lường và biểu hiện giá trị hàng hóa.","Tiền làm trung gian, môi giới trong trao đổi hàng hóa (H - T - H).","Tiền được rút khỏi lưu thông để cất giấu.","Tiền dùng để thanh toán nợ quốc tế."],a:1},
+      {id:203,q:"Chức năng tiền tệ làm phương tiện thanh toán thể hiện ở việc gì?",o:["Tiền dùng để mua hàng trao tay ngay lập tức.","Tiền dùng để định giá sản phẩm niêm yết.","Tiền dùng để trả nợ, nộp thuế, mua bán chịu.","Tiền dùng để dự trữ ngoại hối tại ngân hàng trung ương."],a:2},
+      {id:204,q:"Chức năng tiền tệ làm phương tiện cất trữ thể hiện ở những hình thức nào?",o:["Dùng tiền để mua sắm hàng tiêu dùng hàng ngày.","Dùng tiền để nộp thuế cho Nhà nước.","Dùng tiền để trả lương cho công nhân.","Cất giấu, gửi ngân hàng, dự trữ vàng và ngoại tệ."],a:3},
+      {id:205,q:"Chức năng tiền tệ thế giới thể hiện ở những vai trò nào?",o:["Làm phương tiện mua hàng, di chuyển của cải và thanh toán quốc tế.","Chỉ dùng để giao dịch nội bộ trong một địa phương.","Chỉ dùng để đo lường giá trị hàng hóa trong nước.","Chỉ dùng để trả lương cho công chức nhà nước."],a:0},
+      {id:206,q:"Quy luật lưu thông tiền tệ nhằm xác định yếu tố nào?",o:["Tỷ suất lợi nhuận bình quân của nền kinh tế.","Lượng tiền cần thiết trong lưu thông hàng hóa.","Mức giá trần của các mặt hàng thiết yếu.","Tỷ lệ lạm phát mục tiêu của chính phủ."],a:1},
+      {id:207,q:"Theo quy luật lưu thông tiền tệ, lượng tiền cần thiết trong lưu thông tỷ lệ nghịch với yếu tố nào?",o:["Tổng số lượng hàng hóa đưa vào lưu thông.","Mức giá cả trung bình của hàng hóa.","Tốc độ lưu thông của tiền tệ.","Tổng giá trị hàng hóa lưu thông trên thị trường."],a:2},
+      {id:208,q:"Trong trao đổi hàng hóa, mối quan hệ giữa giá cả và giá trị biến đổi như thế nào theo quan hệ cung - cầu?",o:["Giá cả luôn nhỏ hơn giá trị bất kể cung cầu thay đổi ra sao.","Giá cả bằng giá trị khi Cung > Cầu.","Giá cả lớn hơn giá trị khi Cung > Cầu.","Giá cả bằng giá trị khi Cung = Cầu; lớn hơn giá trị khi Cung < Cầu; nhỏ hơn giá trị khi Cung > Cầu."],a:3},
+      {id:209,q:"Công thức chung của tư bản là gì?",o:["T - H - T' (với T' = T + Δt).","H - T - H.","H - H'.","T - H - T."],a:0},
+      {id:210,q:"Mâu thuẫn của công thức chung của tư bản (T - H - T') là gì?",o:["Giá trị thặng dư vừa được tạo ra trong sản xuất vừa được tạo ra trong lưu thông.","Giá trị thặng dư không sinh ra trong lưu thông nhưng cũng không nằm ngoài lưu thông.","Giá trị thặng dư chỉ được tạo ra trong lưu thông thuần túy.","Giá trị thặng dư không liên quan đến cả sản xuất lẫn lưu thông."],a:1},
+      {id:211,q:"Sức lao động là gì?",o:["Tất cả những người đang có việc làm trong xã hội.","Hoạt động có mục đích của con người tác động vào tự nhiên.","Toàn bộ thể lực và trí lực có trong thân thể con người đang sống và được đem ra vận dụng khi sản xuất.","Hệ thống máy móc, công cụ lao động trong nhà máy."],a:2},
+      {id:212,q:"Sức lao động trở thành hàng hóa một cách phổ biến từ khi nào?",o:["Từ khi xuất hiện sản xuất hàng hóa giản đơn.","Từ khi xã hội chiếm hữu nô lệ ra đời.","Từ thời kỳ công xã nguyên thủy.","Từ khi có chủ nghĩa tư bản (nền sản xuất hàng hóa tư bản chủ nghĩa)."],a:3},
+      {id:213,q:"Giá trị hàng hóa sức lao động bao gồm những yếu tố nào?",o:["Giá trị các tư liệu sinh hoạt cần thiết để tái sản xuất sức lao động của công nhân và nuôi gia đình họ; chi phí văn hóa, tinh thần và chi phí đào tạo.","Chỉ bao gồm chi phí ăn uống tối thiểu của bản thân người công nhân.","Bằng toàn bộ giá trị mới do người công nhân tạo ra trong ngày.","Chỉ bao gồm chi phí đào tạo nghề nghiệp ban đầu."],a:0},
+      {id:214,q:"Trong tổng giá trị của hàng hóa được sản xuất ra, giá trị cũ (c) và giá trị mới (v + m) được cấu thành bởi những yếu tố nào?",o:["Giá trị cũ gồm sức lao động; giá trị mới gồm máy móc và nguyên vật liệu.","Giá trị cũ (c) gồm máy móc, thiết bị, nhà xưởng và nguyên, nhiên, vật liệu; giá trị mới (v + m) gồm giá trị sức lao động và giá trị thặng dư.","Giá trị cũ gồm tiền lương và lợi nhuận; giá trị mới gồm nhà xưởng.","Cả giá trị cũ và giá trị mới đều chỉ do máy móc tạo ra."],a:1},
+      {id:215,q:"Thời gian lao động trong ngày của người công nhân được chia làm hai phần nào?",o:["Thời gian lao động giản đơn và thời gian lao động phức tạp.","Thời gian lao động cá biệt và thời gian lao động xã hội.","Thời gian lao động tất yếu và thời gian lao động thặng dư.","Thời gian sản xuất và thời gian lưu thông."],a:2},
+      {id:216,q:"Thời gian lao động tất yếu và thời gian lao động thặng dư được phân biệt như thế nào?",o:["Thời gian lao động tất yếu tạo ra giá trị thặng dư; thời gian lao động thặng dư bù đắp giá trị sức lao động.","Cả hai phần thời gian đều chỉ tạo ra giá trị thặng dư cho nhà tư bản.","Thời gian lao động tất yếu là thời gian nghỉ ngơi giữa ca của công nhân.","Thời gian lao động tất yếu tạo ra lượng giá trị ngang với giá trị sức lao động; thời gian lao động thặng dư tạo ra giá trị thặng dư."],a:3},
+      {id:217,q:"Căn cứ nào để phân chia tư bản sản xuất thành tư bản bất biến (c) và tư bản khả biến (v)?",o:["Dựa vào vai trò của các bộ phận tư bản trong quá trình sản xuất ra giá trị thặng dư.","Dựa vào phương thức chuyển giá trị của các bộ phận tư bản sang sản phẩm.","Dựa vào hình thái tồn tại vật chất của tư bản là tiền hay hàng.","Dựa vào tốc độ chu chuyển nhanh hay chậm của tư bản."],a:0},
+      {id:218,q:"Sự phân chia tư bản thành tư bản bất biến (c) và tư bản khả biến (v) nhằm mục đích gì?",o:["Để tính toán tốc độ khấu hao máy móc thiết bị.","Để làm rõ nguồn gốc của giá trị thặng dư (là do tư bản khả biến/sức lao động tạo ra).","Để phân biệt tư bản cố định và tư bản lưu động.","Để xác định thời gian chu chuyển của tư bản."],a:1},
+      {id:219,q:"Tư bản cố định và tư bản lưu động thuộc phạm trù nào?",o:["Tư bản tiền tệ.","Tư bản hàng hóa.","Tư bản sản xuất.","Tư bản cho vay."],a:2},
+      {id:220,q:"Căn cứ nào để phân chia tư bản sản xuất thành tư bản cố định và tư bản lưu động?",o:["Dựa vào vai trò tạo ra giá trị thặng dư.","Dựa vào quy mô vốn đầu tư lớn hay nhỏ.","Dựa vào ngành nghề kinh doanh công nghiệp hay nông nghiệp.","Dựa vào phương thức chuyển giá trị của các bộ phận tư bản sang sản phẩm."],a:3},
+      {id:221,q:"Dấu hiệu nào KHÔNG thuộc phạm trù hao mòn hữu hình của tư bản cố định?",o:["Khấu hao nhanh (thuộc phạm trù hao mòn vô hình).","Sự giảm sút giá trị sử dụng do ma sát cơ học khi vận hành.","Sự hư hỏng do tác động của tự nhiên (han gỉ, ăn mòn).","Sự hao mòn vật lý theo thời gian sử dụng máy móc."],a:0},
+      {id:222,q:"Thời gian chu chuyển của tư bản gồm thời gian sản xuất và thời gian lưu thông; trong đó, thời gian sản xuất KHÔNG bao gồm thời gian nào?",o:["Thời gian lao động.","Thời gian tiêu thụ hàng hóa.","Thời gian gián đoạn lao động.","Thời gian dự trữ sản xuất."],a:1},
+      {id:223,q:"Những nhân tố nào có ảnh hưởng đến thời gian sản xuất của tư bản?",o:["Chỉ có thời gian vận chuyển hàng hóa ra thị trường.","Chỉ có lãi suất tín dụng ngân hàng.","Dự trữ sản xuất, tính chất của ngành sản xuất và năng suất lao động.","Chỉ có nhu cầu tiêu dùng của khách hàng."],a:2},
+      {id:224,q:"Tỷ suất giá trị thặng dư (m') và khối lượng giá trị thặng dư (M) được định nghĩa như thế nào?",o:["m' = m/(c+v); M = p' × K.","m' = v/m; M = m + v.","m' = c/v; M = c + v + m.","m' là tỷ số phần trăm giữa m và v; M là tích số giữa m' và tổng tư bản khả biến V đã sử dụng."],a:3},
+      {id:225,q:"Giới hạn của phương pháp sản xuất giá trị thặng dư tuyệt đối phụ thuộc vào yếu tố nào?",o:["Phụ thuộc vào giới hạn về thể chất và tinh thần của người công nhân.","Phụ thuộc vào trình độ tự động hóa của dây chuyền sản xuất.","Không có bất kỳ giới hạn nào.","Phụ thuộc vào tốc độ chu chuyển của tư bản lưu động."],a:0},
+      {id:226,q:"Biện pháp cơ bản để thu được giá trị thặng dư tương đối là gì?",o:["Kéo dài ngày lao động lên 14 - 16 giờ.","Tăng năng suất lao động xã hội (rút ngắn thời gian lao động tất yếu).","Tăng cường độ lao động của công nhân thủ công.","Cắt giảm trực tiếp tiền lương danh nghĩa của công nhân."],a:1},
+      {id:227,q:"Tích lũy nguyên thủy tư bản là gì?",o:["Quá trình chuyển hóa giá trị thặng dư thành tư bản phụ thêm.","Sự tiết kiệm tiền lương của người lao động để mở xưởng.","Tích lũy có trước sự ra đời của chủ nghĩa tư bản, thực hiện bằng bạo lực nhằm tạo ra hai điều kiện cho CNTB ra đời.","Quá trình vay vốn ngân hàng để mở rộng quy mô sản xuất."],a:2},
+      {id:228,q:"Chi phí sản xuất tư bản chủ nghĩa (k) bao gồm những bộ phận nào và có quan hệ về lượng ra sao so với giá trị hàng hóa (G)?",o:["k = v + m và k > G.","k = c + m và k = G.","k = c + v + m và k = G.","k = c + v và về mặt lượng thì nhỏ hơn giá trị hàng hóa (k < G)."],a:3},
+      {id:229,q:"Về bản chất, lợi nhuận (p) và giá trị thặng dư (m) đều là gì, và khi hàng hóa bán đúng giá trị thì chúng quan hệ với nhau như thế nào?",o:["Đều là lao động không công của công nhân làm thuê; khi hàng hóa bán đúng giá trị thì p = m.","Đều là chi phí tư bản bất biến; khi bán đúng giá trị thì p > m.","Lợi nhuận do lưu thông tạo ra, giá trị thặng dư do sản xuất tạo ra; luôn có p < m.","Đều là tiền công của nhà quản lý doanh nghiệp."],a:0},
+      {id:230,q:"Tỷ suất lợi nhuận (p') được định nghĩa là tỷ lệ phần trăm giữa:",o:["Tổng giá trị thặng dư (m) và tư bản khả biến (v).","Tổng giá trị thặng dư (m) và toàn bộ tư bản ứng trước (c + v).","Tổng giá trị thặng dư (m) và tư bản bất biến (c).","Tổng doanh thu và tư bản cố định."],a:1},
+      {id:231,q:"Tỷ suất lợi nhuận bình quân và giá cả sản xuất tư bản chủ nghĩa được hiểu như thế nào?",o:["Tỷ suất lợi nhuận bình quân là tỷ suất lợi nhuận cao nhất của ngành độc quyền; giá cả sản xuất bằng c + v.","Tỷ suất lợi nhuận bình quân là tỷ suất lợi nhuận trong nội bộ một xí nghiệp; giá cả sản xuất bằng v + m.","Tỷ suất lợi nhuận bình quân là tỷ suất lợi nhuận trung bình giữa các ngành; giá cả sản xuất bằng chi phí sản xuất cộng lợi nhuận bình quân.","Tỷ suất lợi nhuận bình quân luôn bằng tỷ suất giá trị thặng dư."],a:2},
+      {id:232,q:"Phương thức sản xuất tư bản chủ nghĩa phát triển qua những giai đoạn nào?",o:["Chủ nghĩa tư bản hiện đại và chủ nghĩa tư bản hậu hiện đại.","Chủ nghĩa trọng thương và chủ nghĩa trọng nông.","Sản xuất hàng hóa giản đơn và kinh tế thị trường.","Chủ nghĩa tư bản tự do cạnh tranh và chủ nghĩa tư bản độc quyền."],a:3},
+      {id:233,q:"Chủ nghĩa tư bản độc quyền có mấy đặc điểm kinh tế cơ bản?",o:["5 đặc điểm kinh tế cơ bản.","3 đặc điểm kinh tế cơ bản.","4 đặc điểm kinh tế cơ bản.","6 đặc điểm kinh tế cơ bản."],a:0},
+      {id:234,q:"Tổ chức độc quyền là tổ chức liên minh giữa các chủ thể nào và nhằm mục đích cuối cùng gì?",o:["Liên minh giữa các doanh nghiệp nhỏ nhằm chống lại tập đoàn lớn.","Liên minh giữa các nhà tư bản lớn nhằm thu lợi nhuận độc quyền cao.","Liên minh giữa công nhân và chủ doanh nghiệp để chia đều lợi nhuận.","Liên minh giữa các hợp tác xã nông nghiệp."],a:1},
+      {id:235,q:"Cuộc khủng hoảng kinh tế năm 1873 đã làm phá sản hàng loạt các xí nghiệp thuộc quy mô nào?",o:["Chỉ các tập đoàn độc quyền xuyên quốc gia.","Chỉ các doanh nghiệp nhà nước.","Các xí nghiệp vừa và nhỏ.","Không làm phá sản bất kỳ xí nghiệp nào."],a:2},
+      {id:236,q:"Trong chủ nghĩa tư bản độc quyền, các liên minh độc quyền được hình thành theo những hình thức liên kết nào?",o:["Chỉ hình thành theo liên kết ngang (Cartel, Syndicate, Trust).","Chỉ hình thành theo liên kết dọc (Consortium).","Chỉ hình thành trong lĩnh vực ngân hàng.","Cả liên kết ngang (Cartel, Syndicate, Trust) và liên kết dọc (Consortium)."],a:3},
+      {id:237,q:"Xuất khẩu tư bản được thực hiện dưới hai hình thức chủ yếu nào?",o:["Đầu tư trực tiếp ra nước ngoài và cho nước ngoài vay.","Xuất khẩu hàng tiêu dùng và nhập khẩu nguyên liệu.","Viện trợ nhân đạo và trao đổi văn hóa.","Bán cổ phiếu trong nước và mua vàng dự trữ."],a:0},
+      {id:238,q:"Cơ sở khách quan của sự tồn tại và phát triển kinh tế thị trường ở Việt Nam được luận giải dựa trên mấy cơ sở?",o:["2 cơ sở.","4 cơ sở.","3 cơ sở.","5 cơ sở."],a:1},
+      {id:239,q:"Nền kinh tế tri thức được gọi là gì xét về trình độ phát triển của lực lượng sản xuất?",o:["Một hình thái kinh tế - xã hội hoàn toàn mới thay thế chủ nghĩa xã hội.","Một giai đoạn của chủ nghĩa tư bản tự do cạnh tranh.","Một nấc thang phát triển mới của lực lượng sản xuất.","Nền kinh tế chỉ dựa vào khai thác tài nguyên truyền thống."],a:2}
+    ];
 
-        <div class="review-container" id="review-container">
-            <!-- Các câu sai sẽ được render ở đây -->
-        </div>
-    </div>
+    // Trạng thái ứng dụng
+    let activeQuestions = [];
+    let currentIndex = 0;
+    let userAnswers = {}; // { questionId: selectedOptionIndex }
+    let isSubmitted = false;
+    let timerSeconds = 0;
+    let timerInterval = null;
 
-    <script>
-        const quizData = [{"q": "Thuật ngữ \"kinh tế - chính trị\" được sử dụng lần đầu vào năm nào?", "a": "Năm 1615.", "w": ["Năm 1610.", "Năm 1815.", "Năm 1715."]}, {"q": "Ai là người đầu tiên đưa ra khái niệm \"kinh tế - chính trị\"?", "a": "Antoine Montchretien.", "w": ["Adam Smith.", "Karl Marx.", "David Ricardo."]}, {"q": "Học thuyết kinh tế nào của C.Mác được coi là hòn đá tảng?", "a": "Học thuyết giá trị thặng dư.", "w": ["Học thuyết hình thái kinh tế - xã hội.", "Học thuyết giai cấp.", "Học thuyết tích luỹ tư bản."]}, {"q": "Kinh tế - chính trị Mác - Lênin đã kế thừa và phát triển trực tiếp những thành tựu của:", "a": "Kinh tế chính trị cổ điển Anh.", "w": ["Chủ nghĩa xã hội không tưởng Pháp.", "Triết học cổ điển Đức.", "Kinh tế học tư sản hiện đại."]}, {"q": "Đối tượng nghiên cứu của kinh tế - chính trị Mác - Lênin là:", "a": "Quan hệ sản xuất trong mối quan hệ tác động qua lại vs lực lượng sản xuất và kiến trúc thượng tầng.", "w": ["Các quy luật kinh tế của nền sản xuất hàng hóa.", "Sự phát triển của lực lượng sản xuất xã hội.", "Quá trình sản xuất và lưu thông hàng hóa."]}, {"q": "Để nghiên cứu kinh tế - chính trị Mác - Lênin có thể sử dụng nhiều phương pháp, phương pháp nào quan trọng nhất?", "a": "Trừu tượng hoá khoa học.", "w": ["Phân tích và tổng hợp.", "Lịch sử và logic.", "Thống kê và so sánh."]}, {"q": "Chức năng nhận thức của kinh tế - chính trị là nhằm:", "a": "Cả A, B, C đều đúng.", "w": ["Phát hiện bản chất của các hiện tượng và quá trình kinh tế.", "Sự tác động giữa quan hệ sản xuất với lực lượng sản xuất và kiến trúc thượng tầng.", "Tìm ra các quy luật kinh tế."]}, {"q": "Hoạt động nào của con người được coi là cơ bản nhất và là cơ sở của đời sống xã hội?", "a": "Hoạt động sản xuất của cải vật chất.", "w": ["Hoạt động chính trị - xã hội.", "Hoạt động nghiên cứu khoa học.", "Hoạt động văn hóa nghệ thuật."]}, {"q": "\"Những thời đại kinh tế khác nhau không phải ở chỗ chúng sản xuất ra cái gì, mà là ở chỗ chúng sản xuất bằng cách nào, với những tư liệu lao động nào\". Câu nói trên là của ai?", "a": "C.Mác.", "w": ["V.I.Lênin.", "Ph.Ăngghen.", "Adam Smith."]}, {"q": "Các phương thức sản xuất nối tiếp nhau trong lịch sử theo trình tự nào?", "a": "Cộng sản nguyên thuỷ - chiếm hữu nô lệ - phong kiến - tư bản - chủ nghĩa cộng sản.", "w": ["Cộng sản nguyên thuỷ - phong kiến - chiếm hữu nô lệ - tư bản - chủ nghĩa cộng sản.", "Chiếm hữu nô lệ - phong kiến - cộng sản nguyên thuỷ - tư bản - chủ nghĩa xã hội.", "Cộng sản nguyên thuỷ - tư bản - chiếm hữu nô lệ - phong kiến - chủ nghĩa xã hội."]}, {"q": "Khi nghiên cứu phương thức sản xuất TBCN, C.Mác bắt đầu từ:", "a": "Sản xuất hàng hoá giản đơn và hàng hoá.", "w": ["Nền sản xuất tư bản chủ nghĩa.", "Lưu thông hàng hóa.", "Quá trình tích lũy tư bản."]}, {"q": "Sản xuất hàng hoá xuất hiện dựa trên:", "a": "Phân công lao động xã hội và chế độ tư hữu hoặc những hình thức sở hữu khác nhau về tư liệu sản xuất.", "w": ["Sự ra đời của tiền tệ và nhà nước.", "Nhu cầu tiêu dùng vô hạn của con người.", "Sự phát triển của máy móc công nghiệp."]}, {"q": "Hàng hóa là:", "a": "Sản phẩm của lao động có thể thoả mãn nhu cầu nào đó của con người thông qua trao đổi, mua bán.", "w": ["Mọi vật phẩm có ích trong tự nhiên.", "Sản phẩm được tạo ra để tự tiêu dùng.", "Tất cả của cải vật chất trong xã hội."]}, {"q": "Giá trị của hàng hoá được quyết định bởi:", "a": "Lao động trừu tượng của người sản xuất kết tinh trong hàng hoá.", "w": ["Lao động cụ thể của người sản xuất.", "Sự khan hiếm của hàng hóa trên thị trường.", "Giá trị sử dụng của hàng hóa."]}, {"q": "Quy luật giá trị có tác dụng:", "a": "Cả A, B và C.", "w": ["Điều tiết sản xuất và lưu thông hàng hoá.", "Cải tiến kỹ thuật, tăng năng suất lao động.", "Phân hoá giàu nghèo."]}, {"q": "Giá cả hàng hoá là:", "a": "Biểu hiện bằng tiền của giá trị hàng hoá.", "w": ["Sự thỏa thuận giữa người mua và người bán.", "Mức độ khan hiếm của hàng hóa.", "Chi phí sản xuất ra hàng hóa đó."]}, {"q": "Quy luật giá trị là:", "a": "Quy luật cơ bản của sản xuất và trao đổi hàng hoá.", "w": ["Quy luật riêng có của chủ nghĩa tư bản.", "Quy luật kinh tế của thời kỳ quá độ.", "Quy luật của nền kinh tế tự nhiên."]}, {"q": "Lao động trừu tượng là:", "a": "Là lao động tạo ra giá trị của hàng hóa.", "w": ["Là lao động tạo ra giá trị sử dụng của hàng hóa.", "Là lao động trí óc phức tạp.", "Là lao động giản đơn."]}, {"q": "Lao động cụ thể là:", "a": "Là lao động tạo ra giá trị sử dụng của hàng hóa.", "w": ["Là lao động tạo ra giá trị của hàng hóa.", "Là hao phí sức lực nói chung của con người.", "Là lao động chân tay giản đơn."]}, {"q": "Lượng giá trị xã hội của hàng hoá được quyết định bởi:", "a": "Hao phí lao động cần thiết của người sản xuất hàng hoá.", "w": ["Hao phí lao động cá biệt của người sản xuất giỏi nhất.", "Hao phí lao động cá biệt của người sản xuất kém nhất.", "Tổng hao phí lao động của toàn xã hội."]}, {"q": "Hai hàng hoá trao đổi được với nhau vì:", "a": "Có lượng lao động xã hội cần thiết để sản xuất ra chúng bằng nhau.", "w": ["Có giá trị sử dụng giống nhau.", "Có cùng hình thức biểu hiện ra bên ngoài.", "Đáp ứng cùng một nhu cầu của con người."]}, {"q": "Giá trị sử dụng của hàng hóa là gì?", "a": "Là công dụng của sản phẩm có thể thoả mãn nhu cầu nào đó của con người.", "w": ["Là hao phí lao động xã hội cần thiết.", "Là giá cả của hàng hóa trên thị trường.", "Là khả năng trao đổi được với hàng hóa khác."]}, {"q": "Thế nào là lao động giản đơn?", "a": "Là lao động không cần trải qua đào tạo cũng có thể làm được.", "w": ["Là lao động trí óc.", "Là lao động phải trải qua đào tạo, huấn luyện mới làm được.", "Là lao động tạo ra ít giá trị nhất."]}, {"q": "Thế nào là lao động phức tạp?", "a": "Là lao động phải trải qua đào tạo, huấn luyện mới làm được.", "w": ["Là lao động chân tay nặng nhọc.", "Là lao động không cần đào tạo chuyên môn.", "Là lao động chỉ diễn ra trong công nghiệp."]}, {"q": "Chức năng cơ bản của tiền tệ?", "a": "Thước đo giá trị, phương tiện lưu thông, phương tiện thanh toán, phương tiện cất trữ, tiền tệ thế giới.", "w": ["Lưu thông hàng hóa, thanh toán quốc tế, cất trữ, tín dụng.", "Thước đo giá trị, phương tiện mua bán, công cụ quản lý vĩ mô.", "Phương tiện trao đổi, tiền tệ thế giới, lưu thông tư bản."]}, {"q": "Giá cả của hàng hoá được quyết định bởi:", "a": "Cả A, B, C đều đúng.", "w": ["Giá trị của hàng hoá.", "Cung cầu và cạnh tranh.", "Giá trị của tiền tệ trong lưu thông."]}, {"q": "Quan hệ giữa tăng năng suất lao động với giá trị hàng hoá. Chọn ý đúng dưới đây:", "a": "Năng suất lao động tăng lên thì giá trị 1 đơn vị hàng hoá giảm.", "w": ["Năng suất lao động tăng lên thì giá trị 1 đơn vị hàng hoá tăng.", "Năng suất lao động thay đổi không ảnh hưởng đến giá trị 1 đơn vị hàng hóa.", "Năng suất lao động tăng lên thì tổng giá trị hàng hóa giảm."]}, {"q": "Sản xuất và lưu thông hàng hoá chịu sự chi phối của quy luật kinh tế nào?", "a": "Quy luật giá trị.", "w": ["Quy luật cung cầu.", "Quy luật cạnh tranh.", "Quy luật lưu thông tiền tệ."]}, {"q": "Quy luật giá trị có yêu cầu gì?", "a": "Sản xuất và lưu thông hàng hoá phải dựa trên cơ sở hao phí lao động xã hội cần thiết.", "w": ["Sản xuất phải đáp ứng tối đa nhu cầu của xã hội.", "Lưu thông hàng hóa phải thông qua tiền tệ.", "Giá cả phải luôn bằng với giá trị hàng hóa."]}, {"q": "Về bản chất, tiền tệ là:", "a": "Là hàng hoá đặc biệt đóng vai trò là vật ngang giá chung cho các loại hàng hóa.", "w": ["Là quy ước của nhà nước để thuận tiện cho việc mua bán.", "Là tờ giấy bạc do ngân hàng trung ương phát hành.", "Là thước đo sự giàu có của một quốc gia."]}, {"q": "Một trong những đặc trưng phổ biến của kinh tế thị trường?", "a": "Có sự đa dạng của các chủ thể kinh tế, nhiều hình thức sở hữu.", "w": ["Chỉ có sở hữu tư nhân về tư liệu sản xuất.", "Nhà nước bao cấp toàn bộ nền kinh tế.", "Không có sự can thiệp của Nhà nước."]}, {"q": "Mục tiêu hàng đầu của phát triển kinh tế thị trường là gì?", "a": "Giải phóng lực lượng sản xuất, huy động nguồn lực cho CNH, HĐH, cải thiện đời sống Nhân dân.", "w": ["Đảm bảo lợi nhuận tối đa cho các nhà tư bản.", "Xóa bỏ hoàn toàn chế độ tư hữu.", "Mở rộng thị trường ra quốc tế bằng mọi giá."]}, {"q": "Vai trò kinh tế của chủ thể Nhà nước trong kinh tế thị trường:", "a": "Thực hiện chức năng quản lý nhà nước về kinh tế, thực hiện những biện pháp khắc phục những khuyết tật của thị trường.", "w": ["Trực tiếp sản xuất và kinh doanh mọi mặt hàng.", "Định giá cho tất cả các loại hàng hóa trên thị trường.", "Loại bỏ hoàn toàn quy luật giá trị và cạnh tranh."]}, {"q": "Cơ chế thị trường là:", "a": "Là hệ thống các quan hệ mang tính tự điều chỉnh theo yêu cầu của các quy luật của kinh tế.", "w": ["Là sự điều hành nền kinh tế của Nhà nước.", "Là nơi diễn ra các hoạt động mua bán hàng hóa.", "Là các chính sách tài khóa và tiền tệ."]}, {"q": "Cơ chế tác động của quy luật giá trị?", "a": "Giá cả thị trường lên xuống xoay quanh giá trị hàng hóa.", "w": ["Giá cả luôn bằng giá trị hàng hóa.", "Giá cả do Nhà nước hoàn toàn quyết định.", "Giá cả độc lập hoàn toàn với giá trị hàng hóa."]}, {"q": "Cơ chế thị trường được A.Smith ví như là:", "a": "Một \"bàn tay vô hình\" có khả năng tự điều chỉnh các quan hệ kinh tế.", "w": ["Một \"bàn tay hữu hình\" của Nhà nước.", "Một cỗ máy hoạt động theo lập trình sẵn.", "Một cuộc chiến sinh tồn khốc liệt."]}, {"q": "Giá cả thị trường có chức năng gì?", "a": "Cả A, B, C đều đúng", "w": ["Thông tin.", "Phân bố các nguồn lực kinh tế.", "Thúc đẩy tiến bộ khoa học công nghệ."]}, {"q": "Chủ thể sản xuất là chủ thể:", "a": "Là những người sản xuất và cung cấp hàng hóa, dịch vụ ra thị trường nhằm đáp ứng nhu cầu tiêu dùng của xã hội.", "w": ["Chỉ bao gồm các doanh nghiệp nhà nước.", "Là những người tiêu thụ hàng hóa cuối cùng.", "Là ngân hàng trung ương và các tổ chức tín dụng."]}, {"q": "Chủ thể tiêu dùng là chủ thể:", "a": "Mua hàng hóa, dịch vụ trên thị trường để thỏa mãn nhu cầu tiêu dùng.", "w": ["Cung cấp yếu tố đầu vào cho sản xuất.", "Điều tiết các mối quan hệ kinh tế vĩ mô.", "Làm trung gian giữa người mua và người bán."]}, {"q": "Chủ thể trung gian trong thị trường là?", "a": "Những cá nhân, tổ chức đảm nhiệm vai trò cầu nối giữa các chủ thể sản xuất, tiêu dùng hàng hóa, dịch vụ trên thị trường.", "w": ["Các cơ quan quản lý nhà nước.", "Người trực tiếp sản xuất ra của cải vật chất.", "Người tiêu dùng cuối cùng."]}, {"q": "Tư bản là:", "a": "Giá trị mang lại giá trị thặng dư bằng cách bóc lột lao động làm thuê.", "w": ["Là tiền tiết kiệm của cá nhân.", "Là mọi công cụ lao động và nguyên vật liệu.", "Là toàn bộ tài sản của một quốc gia."]}, {"q": "Chọn ý đúng về lao động và sức lao động:", "a": "Sức lao động chỉ là khả năng, còn lao động là sức lao động đã được tiêu dùng.", "w": ["Sức lao động và lao động là một.", "Lao động là khả năng, sức lao động là quá trình tiêu dùng.", "Sức lao động tạo ra giá trị sử dụng, lao động tạo ra giá trị."]}, {"q": "Điều kiện để sức lao động trở thành hàng hoá là:", "a": "Người lao động được tự do thân thể, họ không có tư liệu sản xuất.", "w": ["Người lao động có đầy đủ tư liệu sản xuất.", "Nhà nước ép buộc người lao động phải đi làm.", "Nền kinh tế hàng hóa phát triển đến đỉnh cao."]}, {"q": "Ai là người đầu tiên chia tư bản sản xuất thành tư bản bất biến (c) và tư bản khả biến (v)?", "a": "C.Mác.", "w": ["Adam Smith.", "David Ricardo.", "V.I.Lênin."]}, {"q": "Tư bản bất biến (c) là:", "a": "Giá trị của nó không thay đổi về lượng và được chuyển nguyên vẹn sang sản phẩm.", "w": ["Là bộ phận tư bản dùng để mua sức lao động.", "Giá trị của nó tăng lên sau quá trình sản xuất.", "Là lợi nhuận thu được của nhà tư bản."]}, {"q": "Chọn ý đúng về hàng hoá sức lao động:", "a": "Giá trị sử dụng của nó có khả năng tạo ra giá trị mới.", "w": ["Giá trị của nó do quy luật cung cầu quyết định hoàn toàn.", "Nó là hàng hóa thông thường như mọi hàng hóa khác.", "Nó không thể mang lại giá trị thặng dư."]}, {"q": "Tư bản cố định có vai trò gì?", "a": "Là điều kiện để tăng năng suất lao động.", "w": ["Là nguồn gốc trực tiếp sinh ra giá trị thặng dư.", "Làm giảm chi phí lưu thông hàng hóa.", "Không có vai trò gì trong sản xuất tư bản."]}, {"q": "Tư bản cố định là:", "a": "Bộ phận tư bản sản xuất tồn tại dưới hình thái tư liệu lao động.", "w": ["Bộ phận tư bản tồn tại dưới hình thái sức lao động.", "Toàn bộ tư liệu sản xuất và tiền mặt của doanh nghiệp.", "Nguyên, nhiên, vật liệu tham gia vào quá trình sản xuất."]}, {"q": "Tư bản lưu động là:", "a": "Tư bản lưu động là bộ phận tư bản sản xuất tồn tại dưới hình thái sức lao động, nguyên, nhiên vật liệu.", "w": ["Chỉ bao gồm máy móc, thiết bị nhà xưởng.", "Là lượng tiền mặt lưu thông trên thị trường.", "Là tư bản dùng để đóng thuế cho nhà nước."]}, {"q": "Tư bản khả biến là:", "a": "Là tư bản dùng để mua sức lao động của công nhân làm thuê.", "w": ["Là tư bản dùng để mua máy móc thiết bị.", "Là tư bản mua nguyên, nhiên vật liệu.", "Là tổng số tiền đầu tư ban đầu."]}, {"q": "Các cách diễn tả giá trị hàng hoá dưới đây, cách nào đúng?", "a": "Giá trị hàng hoá = c + v + m.", "w": ["Giá trị hàng hoá = c + v.", "Giá trị hàng hoá = v + m.", "Giá trị hàng hoá = c + m."]}, {"q": "Khi nào tiền tệ biến thành tư bản?", "a": "Được dùng để mang lại giá trị thặng dư.", "w": ["Khi được mang đi gửi ngân hàng.", "Khi dùng để mua sắm vật dụng sinh hoạt.", "Khi được dùng làm phương tiện cất trữ."]}, {"q": "Các công thức tính tỷ suất giá trị thặng dư dưới đây, công thức nào đúng?", "a": "Cả A và B", "w": ["m' = m/v * 100%", "m' = (Thời gian lao động thặng dư / Thời gian lao động tất yếu) * 100%", "m' = (Thời gian lao động tất yếu / Thời gian lao động thặng dư) * 100%"]}, {"q": "Giá trị thặng dư tương đối là:", "a": "Cả A,B và C.", "w": ["Giá trị thặng dư tương đối là giá trị thặng dư thu được nhờ rút ngắn thời gian lao động tất yếu.", "Kéo dài thời gian lao động thặng dư.", "Độ dài ngày lao động không thay đổi hoặc rút ngắn."]}, {"q": "Giá trị thặng dư siêu ngạch được coi là:", "a": "Hình thái biến tướng của giá trị thặng dư tương đối.", "w": ["Hình thái biến tướng của giá trị thặng dư tuyệt đối.", "Lợi nhuận độc quyền.", "Lợi tức cho vay."]}, {"q": "Quá trình tái sản xuất xã hội gồm có mấy khâu?", "a": "Bốn khâu: sản xuất - phân phối - trao đổi - tiêu dùng.", "w": ["Hai khâu: sản xuất - tiêu dùng.", "Ba khâu: sản xuất - lưu thông - tiêu dùng.", "Năm khâu: sản xuất - phân phối - trao đổi - lưu thông - tiêu dùng."]}, {"q": "Tiền công là:", "a": "Giá cả của hàng hóa sức lao động.", "w": ["Giá trị của lao động.", "Phần chia lợi nhuận của nhà tư bản cho công nhân.", "Giá trị do công nhân tạo ra trong cả ngày lao động."]}, {"q": "Giá trị thặng dư là gì?", "a": "Phần giá trị mới dôi ra ngoài giá trị sức lao động do người công nhân làm thuê tạo ra bị nhà tư bản chiếm không.", "w": ["Là lợi nhuận thu được từ việc chênh lệch giá mua và bán.", "Là tiền tiết kiệm của nhà tư bản sau quá trình sản xuất.", "Là phần thưởng cho sự quản lý tài ba của nhà tư bản."]}, {"q": "Theo quan niệm của P. Samuelson, lợi nhuận là:", "a": "Phần thu nhập thặng dư tính bằng hiệu quả giữa tổng doanh thu trừ đi tổng chi phí.", "w": ["Hình thái biến tướng của giá trị thặng dư.", "Phần giá trị do lao động thặng dư tạo ra.", "Sự chênh lệch giữa tư bản khả biến và bất biến."]}, {"q": "So sánh giữa tỷ suất lợi nhuận và tỷ suất giá trị thặng dư? Chọn đáp án đúng?", "a": "p' < m'.", "w": ["p' > m'.", "p' = m'.", "Không thể so sánh được."]}, {"q": "Ý kiến nào dưới đây là sai?", "a": "Tích luỹ cơ bản là sự tiết kiệm tư bản.", "w": ["Tích lũy tư bản là biến một phần giá trị thặng dư thành tư bản.", "Nguồn gốc của tích lũy tư bản là giá trị thặng dư.", "Tích lũy tư bản làm tăng cấu tạo hữu cơ của tư bản."]}, {"q": "Nguồn gốc của tích luỹ tư bản là:", "a": "Giá trị thặng dư.", "w": ["Lợi nhuận thương nghiệp.", "Tiết kiệm tiêu dùng của nhà tư bản.", "Vay vốn từ ngân hàng."]}];
+    const LETTERS = ["A", "B", "C", "D"];
 
-        function shuffle(array) {
-            for (let i = array.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [array[i], array[j]] = [array[j], array[i]];
-            }
-            return array;
+    // DOM Elements
+    const deckSelect = document.getElementById("deckSelect");
+    const instantCheck = document.getElementById("instantCheck");
+    const shuffleQ = document.getElementById("shuffleQ");
+    const shuffleOpt = document.getElementById("shuffleOpt");
+    const btnReset = document.getElementById("btnReset");
+    const btnSubmit = document.getElementById("btnSubmit");
+    const btnPrev = document.getElementById("btnPrev");
+    const btnNext = document.getElementById("btnNext");
+
+    const qProgress = document.getElementById("qProgress");
+    const qSourceTag = document.getElementById("qSourceTag");
+    const questionText = document.getElementById("questionText");
+    const optionsList = document.getElementById("optionsList");
+    const feedbackBanner = document.getElementById("feedbackBanner");
+    const navGrid = document.getElementById("navGrid");
+    const answeredCount = document.getElementById("answeredCount");
+    const timerDisplay = document.getElementById("timerDisplay");
+
+    const resultPanel = document.getElementById("resultPanel");
+    const scoreVal = document.getElementById("scoreVal");
+    const statCorrect = document.getElementById("statCorrect");
+    const statWrong = document.getElementById("statWrong");
+    const statUnanswered = document.getElementById("statUnanswered");
+    const statPercent = document.getElementById("statPercent");
+    const rankBanner = document.getElementById("rankBanner");
+    const btnToggleWrongList = document.getElementById("btnToggleWrongList");
+    const btnRetryWrong = document.getElementById("btnRetryWrong");
+    const btnCloseResult = document.getElementById("btnCloseResult");
+    const wrongReviewList = document.getElementById("wrongReviewList");
+
+    function shuffleArray(arr) {
+      const copy = [...arr];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function prepareQuestions(customList = null) {
+      let base = [];
+      if (customList) {
+        base = customList.map(q => ({ ...q, o: [...q.o] }));
+      } else {
+        const mode = deckSelect.value;
+        if (mode === "pdf") {
+          base = RAW_QUESTIONS.filter(q => q.id <= 160);
+        } else if (mode === "playlist") {
+          base = RAW_QUESTIONS.filter(q => q.id > 160);
+        } else if (mode === "random40") {
+          base = shuffleArray(RAW_QUESTIONS).slice(0, 40);
+        } else {
+          base = [...RAW_QUESTIONS];
+        }
+        base = base.map(q => ({ ...q, o: [...q.o] }));
+      }
+
+      if (shuffleQ.checked && !customList) {
+        base = shuffleArray(base);
+      }
+
+      if (shuffleOpt.checked) {
+        base = base.map(item => {
+          const correctText = item.o[item.a];
+          const mixedOptions = shuffleArray(item.o);
+          return {
+            ...item,
+            o: mixedOptions,
+            a: mixedOptions.indexOf(correctText)
+          };
+        });
+      }
+
+      activeQuestions = base;
+      currentIndex = 0;
+      userAnswers = {};
+      isSubmitted = false;
+
+      resultPanel.classList.remove("show");
+      wrongReviewList.classList.remove("show");
+      wrongReviewList.innerHTML = "";
+
+      startTimer();
+      renderNavigator();
+      renderQuestion();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      timerSeconds = 0;
+      updateTimerText();
+      timerInterval = setInterval(() => {
+        if (!isSubmitted) {
+          timerSeconds++;
+          updateTimerText();
+        }
+      }, 1000);
+    }
+
+    function updateTimerText() {
+      const mins = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const secs = String(timerSeconds % 60).padStart(2, "0");
+      timerDisplay.textContent = `${mins}:${secs}`;
+    }
+
+    function renderQuestion() {
+      const qObj = activeQuestions[currentIndex];
+      if (!qObj) return;
+
+      qProgress.textContent = `Câu ${currentIndex + 1} / ${activeQuestions.length}`;
+      const srcLabel = qObj.id <= 160 ? "Tài liệu PDF" : "Playlist YouTube";
+      qSourceTag.textContent = `Mã gốc: Câu ${qObj.id} (${srcLabel})`;
+      questionText.textContent = `Câu ${currentIndex + 1}: ${qObj.q}`;
+
+      const chosen = userAnswers[qObj.id];
+      const hasAnswered = chosen !== undefined;
+      const showTruth = isSubmitted || (instantCheck.checked && hasAnswered);
+
+      optionsList.innerHTML = "";
+      qObj.o.forEach((optText, idx) => {
+        const div = document.createElement("div");
+        div.className = "option-item";
+
+        if (showTruth) {
+          div.classList.add("locked");
+          if (idx === qObj.a) {
+            div.classList.add("correct");
+          } else if (idx === chosen && chosen !== qObj.a) {
+            div.classList.add("wrong");
+          }
+        } else if (chosen === idx) {
+          div.classList.add("selected");
         }
 
-        let currentQuestionIndex = 0;
-        let score = 0;
-        let questions = [];
-        let userAnswers = []; // Lưu trữ câu trả lời của người dùng
-        
-        let timeLeft = 90 * 60; // 90 phút quy ra giây
-        let timerInterval;
+        div.innerHTML = `
+          <div class="option-letter">${LETTERS[idx]}</div>
+          <div class="option-text">${optText}</div>
+        `;
 
-        function formatTime(seconds) {
-            const m = Math.floor(seconds / 60);
-            const s = seconds % 60;
-            return `${m.toString().padStart(2, '0')}:${s.toString().padStart(2, '0')}`;
+        div.addEventListener("click", () => {
+          if (isSubmitted) return;
+          if (instantCheck.checked && userAnswers[qObj.id] !== undefined) return;
+          userAnswers[qObj.id] = idx;
+          renderQuestion();
+          renderNavigator();
+        });
+
+        optionsList.appendChild(div);
+      });
+
+      // Phản hồi nhanh
+      if (showTruth) {
+        feedbackBanner.classList.add("show");
+        if (chosen === qObj.a) {
+          feedbackBanner.className = "feedback-banner show ok";
+          feedbackBanner.textContent = `✅ Chính xác! Đáp án đúng là ${LETTERS[qObj.a]}.`;
+        } else if (chosen === undefined) {
+          feedbackBanner.className = "feedback-banner show err";
+          feedbackBanner.textContent = `⚠️ Bạn chưa chọn đáp án. Đáp án đúng là ${LETTERS[qObj.a]}: ${qObj.o[qObj.a]}`;
+        } else {
+          feedbackBanner.className = "feedback-banner show err";
+          feedbackBanner.textContent = `❌ Chưa đúng! Bạn chọn ${LETTERS[chosen]}, đáp án đúng là ${LETTERS[qObj.a]}: ${qObj.o[qObj.a]}`;
+        }
+      } else {
+        feedbackBanner.className = "feedback-banner";
+        feedbackBanner.textContent = "";
+      }
+
+      btnPrev.disabled = currentIndex === 0;
+      btnNext.disabled = currentIndex === activeQuestions.length - 1;
+      updateNavigatorHighlight();
+    }
+
+    function renderNavigator() {
+      navGrid.innerHTML = "";
+      let answeredTotal = 0;
+
+      activeQuestions.forEach((qObj, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "nav-btn";
+        btn.textContent = idx + 1;
+
+        const chosen = userAnswers[qObj.id];
+        if (chosen !== undefined) {
+          answeredTotal++;
+          if (isSubmitted || instantCheck.checked) {
+            btn.classList.add(chosen === qObj.a ? "correct" : "wrong");
+          } else {
+            btn.classList.add("answered");
+          }
+        } else if (isSubmitted) {
+          btn.classList.add("wrong");
         }
 
-        function startTimer() {
-            clearInterval(timerInterval);
-            document.getElementById('timer').innerText = `Thời gian: ${formatTime(timeLeft)}`;
-            
-            timerInterval = setInterval(() => {
-                timeLeft--;
-                document.getElementById('timer').innerText = `Thời gian: ${formatTime(timeLeft)}`;
-                
-                if (timeLeft <= 0) {
-                    clearInterval(timerInterval);
-                    alert("Đã hết thời gian làm bài! Hệ thống tự động nộp bài.");
-                    showResults();
-                }
-            }, 1000);
+        if (idx === currentIndex) {
+          btn.classList.add("current");
         }
 
-        function initQuiz() {
-            questions = shuffle([...quizData]);
-            currentQuestionIndex = 0;
-            score = 0;
-            userAnswers = new Array(questions.length).fill(null);
-            timeLeft = 90 * 60;
-            
-            document.getElementById('quiz-screen').style.display = 'block';
-            document.getElementById('result-screen').style.display = 'none';
-            document.getElementById('review-container').style.display = 'none';
-            document.getElementById('toggle-review-btn').innerText = "Xem Lại Câu Sai";
-            
-            startTimer();
-            loadQuestion();
+        btn.addEventListener("click", () => {
+          currentIndex = idx;
+          renderQuestion();
+        });
+
+        navGrid.appendChild(btn);
+      });
+
+      answeredCount.textContent = `Đã làm: ${answeredTotal}/${activeQuestions.length}`;
+    }
+
+    function updateNavigatorHighlight() {
+      const buttons = navGrid.querySelectorAll(".nav-btn");
+      buttons.forEach((b, idx) => {
+        b.classList.toggle("current", idx === currentIndex);
+      });
+    }
+
+    function evaluateQuiz() {
+      isSubmitted = true;
+      let correct = 0;
+      let wrong = 0;
+      let unanswered = 0;
+      const wrongItems = [];
+
+      activeQuestions.forEach((qObj, idx) => {
+        const chosen = userAnswers[qObj.id];
+        if (chosen === undefined) {
+          unanswered++;
+          wrongItems.push({ index: idx + 1, qObj, chosen: null });
+        } else if (chosen === qObj.a) {
+          correct++;
+        } else {
+          wrong++;
+          wrongItems.push({ index: idx + 1, qObj, chosen });
         }
+      });
 
-        function loadQuestion() {
-            const currentQuestion = questions[currentQuestionIndex];
-            document.getElementById('question-number').innerText = `Câu ${currentQuestionIndex + 1} / ${questions.length}`;
-            document.getElementById('question-text').innerText = currentQuestion.q;
-            
-            const progressPercent = (currentQuestionIndex / questions.length) * 100;
-            document.getElementById('progress').style.width = `${progressPercent}%`;
+      const total = activeQuestions.length;
+      const score10 = ((correct / total) * 10).toFixed(2);
+      const pct = Math.round((correct / total) * 100);
 
-            const optionsContainer = document.getElementById('options-container');
-            optionsContainer.innerHTML = '';
-            
-            // Ẩn nút Next nếu chưa chọn câu trả lời
-            document.getElementById('next-btn').style.display = userAnswers[currentQuestionIndex] !== null ? 'block' : 'none';
+      scoreVal.textContent = score10;
+      statCorrect.textContent = correct;
+      statWrong.textContent = wrong;
+      statUnanswered.textContent = unanswered;
+      statPercent.textContent = `${pct}%`;
 
-            let options = [...currentQuestion.w, currentQuestion.a];
-            
-            const hasAllCorrectOption = options.some(opt => opt.includes('Cả A') || opt.includes('đều đúng'));
-            if (!hasAllCorrectOption) {
-                options = shuffle(options);
-            } else {
-                const allOpt = options.find(opt => opt.includes('Cả A') || opt.includes('đều đúng'));
-                const restOpts = shuffle(options.filter(opt => opt !== allOpt));
-                options = [...restOpts, allOpt];
-            }
+      let evaluation = "";
+      if (pct >= 90) {
+        evaluation = "🏆 Xếp loại: XUẤT SẮC — Bạn đã nắm vững toàn bộ kiến thức trọng tâm, sẵn sàng đạt điểm A+!";
+      } else if (pct >= 80) {
+        evaluation = "🌟 Xếp loại: GIỎI — Kiến thức rất chắc chắn, chỉ cần rà soát lại một vài câu dễ nhầm lẫn.";
+      } else if (pct >= 65) {
+        evaluation = "📘 Xếp loại: KHÁ — Đã nắm được phần lớn nội dung, hãy bấm 'Xem lại các câu sai' để củng cố.";
+      } else if (pct >= 50) {
+        evaluation = "⚠️ Xếp loại: TRUNG BÌNH — Cần ôn kỹ lại các khái niệm và quy luật kinh tế cơ bản.";
+      } else {
+        evaluation = "🚨 Xếp loại: CẦN ÔN TẬP THÊM — Bạn nên luyện lại từng phần và xem kỹ giải thích đáp án.";
+      }
 
-            options.forEach(option => {
-                const button = document.createElement('button');
-                button.className = 'option-btn';
-                button.innerText = option;
-                
-                // Giữ lại lựa chọn nếu quay lại (mặc dù hiện tại flow là 1 chiều tiến)
-                if (userAnswers[currentQuestionIndex] === option) {
-                    button.classList.add('selected');
-                }
+      rankBanner.innerHTML = `${evaluation} <br><small style="color: var(--muted)">Thời gian hoàn thành: ${timerDisplay.textContent}</small>`;
+      btnToggleWrongList.textContent = `❌ Xem lại các câu sai (${wrongItems.length})`;
+      btnRetryWrong.disabled = wrongItems.length === 0;
 
-                button.onclick = () => selectAnswer(button, option);
-                optionsContainer.appendChild(button);
-            });
+      // Dựng danh sách câu sai
+      wrongReviewList.innerHTML = "";
+      if (wrongItems.length === 0) {
+        wrongReviewList.innerHTML = `<div class="feedback-banner show ok">🎉 Tuyệt vời! Bạn không làm sai câu nào.</div>`;
+      } else {
+        wrongItems.forEach(item => {
+          const card = document.createElement("div");
+          card.className = "wrong-card";
+          const userText = item.chosen === null
+            ? "Chưa chọn đáp án"
+            : `${LETTERS[item.chosen]}. ${item.qObj.o[item.chosen]}`;
+          const rightText = `${LETTERS[item.qObj.a]}. ${item.qObj.o[item.qObj.a]}`;
+
+          card.innerHTML = `
+            <h4>Câu ${item.index} (Mã gốc #${item.qObj.id}): ${item.qObj.q}</h4>
+            <div class="wrong-detail">
+              <div class="tag-user-wrong">✖ Bạn đã chọn: ${userText}</div>
+              <div class="tag-correct-ans">✔ Đáp án đúng: ${rightText}</div>
+            </div>
+          `;
+          wrongReviewList.appendChild(card);
+        });
+      }
+
+      resultPanel.classList.add("show");
+      resultPanel.scrollIntoView({ behavior: "smooth" });
+      renderQuestion();
+      renderNavigator();
+    }
+
+    // Sự kiện nút bấm
+    btnPrev.addEventListener("click", () => {
+      if (currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener("click", () => {
+      if (currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      }
+    });
+
+    btnReset.addEventListener("click", () => prepareQuestions());
+    deckSelect.addEventListener("change", () => prepareQuestions());
+    shuffleQ.addEventListener("change", () => prepareQuestions());
+    shuffleOpt.addEventListener("change", () => prepareQuestions());
+    instantCheck.addEventListener("change", () => {
+      renderQuestion();
+      renderNavigator();
+    });
+
+    btnSubmit.addEventListener("click", evaluateQuiz);
+
+    btnToggleWrongList.addEventListener("click", () => {
+      wrongReviewList.classList.toggle("show");
+    });
+
+    btnCloseResult.addEventListener("click", () => {
+      resultPanel.classList.remove("show");
+    });
+
+    btnRetryWrong.addEventListener("click", () => {
+      const wrongQuestions = activeQuestions.filter(qObj => userAnswers[qObj.id] !== qObj.a);
+      if (wrongQuestions.length > 0) {
+        prepareQuestions(wrongQuestions);
+      }
+    });
+
+    // Hỗ trợ bàn phím
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowLeft" && currentIndex > 0) {
+        currentIndex--;
+        renderQuestion();
+      } else if (e.key === "ArrowRight" && currentIndex < activeQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        const keyMap = { "1": 0, "a": 0, "A": 0, "2": 1, "b": 1, "B": 1, "3": 2, "c": 2, "C": 2, "4": 3, "d": 3, "D": 3 };
+        if (keyMap[e.key] !== undefined && !isSubmitted) {
+          const qObj = activeQuestions[currentIndex];
+          if (!(instantCheck.checked && userAnswers[qObj.id] !== undefined)) {
+            userAnswers[qObj.id] = keyMap[e.key];
+            renderQuestion();
+            renderNavigator();
+          }
         }
+      }
+    });
 
-        function selectAnswer(selectedBtn, selectedOption) {
-            // Xóa class selected ở tất cả các nút
-            const buttons = document.querySelectorAll('.option-btn');
-            buttons.forEach(btn => {
-                btn.classList.remove('selected');
-            });
-
-            // Highlight nút vừa chọn
-            selectedBtn.classList.add('selected');
-            
-            // Lưu câu trả lời
-            userAnswers[currentQuestionIndex] = selectedOption;
-
-            // Hiện nút tiếp theo
-            document.getElementById('next-btn').style.display = 'block';
-        }
-
-        function nextQuestion() {
-            if (currentQuestionIndex < questions.length - 1) {
-                currentQuestionIndex++;
-                loadQuestion();
-            } else {
-                showResults();
-            }
-        }
-
-        function showResults() {
-            clearInterval(timerInterval); // Dừng thời gian
-            
-            // Tính điểm
-            score = 0;
-            for(let i = 0; i < questions.length; i++) {
-                if(userAnswers[i] === questions[i].a) {
-                    score++;
-                }
-            }
-
-            document.getElementById('quiz-screen').style.display = 'none';
-            document.getElementById('result-screen').style.display = 'block';
-            document.getElementById('final-score').innerText = `${score} / ${questions.length}`;
-            
-            let feedback = document.getElementById('feedback-message');
-            const percent = score / questions.length;
-            if (percent >= 0.9) {
-                feedback.innerText = 'Xuất sắc! Bạn nắm kiến thức môn này rất vững.';
-            } else if (percent >= 0.7) {
-                feedback.innerText = 'Rất tốt! Chỉ cần ôn lại một chút nữa là hoàn hảo.';
-            } else if (percent >= 0.5) {
-                feedback.innerText = 'Khá ổn! Bạn nên đọc lại tài liệu để chắc chắn hơn nhé.';
-            } else {
-                feedback.innerText = 'Bạn cần dành thêm thời gian ôn tập học phần này rồi!';
-            }
-            
-            generateReviewUI();
-        }
-
-        function generateReviewUI() {
-            const reviewContainer = document.getElementById('review-container');
-            reviewContainer.innerHTML = ''; 
-            
-            let wrongCount = 0;
-
-            for(let i = 0; i < questions.length; i++) {
-                if(userAnswers[i] !== questions[i].a) {
-                    wrongCount++;
-                    const reviewItem = document.createElement('div');
-                    reviewItem.className = 'review-item';
-                    
-                    const userAnswerText = userAnswers[i] ? userAnswers[i] : "Chưa trả lời";
-                    
-                    reviewItem.innerHTML = `
-                        <div class="review-question">Câu ${i+1}: ${questions[i].q}</div>
-                        <div class="review-wrong">❌ Bạn chọn: ${userAnswerText}</div>
-                        <div class="review-correct">✅ Đáp án đúng: ${questions[i].a}</div>
-                    `;
-                    reviewContainer.appendChild(reviewItem);
-                }
-            }
-
-            if(wrongCount === 0) {
-                reviewContainer.innerHTML = '<div style="text-align:center; color: #10b981; font-weight:bold; margin-top:20px;">Tuyệt vời! Bạn không sai câu nào.</div>';
-            }
-        }
-
-        function toggleReview() {
-            const reviewContainer = document.getElementById('review-container');
-            const toggleBtn = document.getElementById('toggle-review-btn');
-            
-            if (reviewContainer.style.display === 'none' || reviewContainer.style.display === '') {
-                reviewContainer.style.display = 'block';
-                toggleBtn.innerText = "Ẩn Xem Lại";
-            } else {
-                reviewContainer.style.display = 'none';
-                toggleBtn.innerText = "Xem Lại Câu Sai";
-            }
-        }
-
-        window.onload = initQuiz;
-    </script>
+    // Khởi chạy ban đầu
+    prepareQuestions();
+  </script>
 </body>
 </html>
