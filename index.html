@@ -1,820 +1,6 @@
 <!DOCTYPE html>
-<html lang="vi"><head><script data-bard-client-injected="true">(function(firebaseConfig, initialAuthToken, appId) {
-        window.__firebase_config = firebaseConfig;
-        window.__initial_auth_token = initialAuthToken;
-        window.__app_id = appId;
-            })("\n{\n  \"apiKey\": \"AIzaSyCqyCcs2R2e7AegGjvFAwG98wlamtbHvZY\",\n  \"authDomain\": \"bard-frontend.firebaseapp.com\",\n  \"projectId\": \"bard-frontend\",\n  \"storageBucket\": \"bard-frontend.firebasestorage.app\",\n  \"messagingSenderId\": \"175205271074\",\n  \"appId\": \"1:175205271074:web:2b7bd4d34d33bf38e6ec7b\"\n}\n","eyJhbGciOiJSUzI1NiIsImtpZCI6IjExNjRiNzdiNDMzZDdhMDAyMWI4NjE4YjhjYTU3ZTMyZGI5MWUxMTMiLCJ0eXAiOiJKV1QifQ.eyJzdWIiOiJmaXJlYmFzZS1hZG1pbnNkay1mYnN2Y0BiYXJkLWZyb250ZW5kLmlhbS5nc2VydmljZWFjY291bnQuY29tIiwiYXVkIjoiaHR0cHM6Ly9pZGVudGl0eXRvb2xraXQuZ29vZ2xlYXBpcy5jb20vZ29vZ2xlLmlkZW50aXR5LmlkZW50aXR5dG9vbGtpdC52MS5JZGVudGl0eVRvb2xraXQiLCJ1aWQiOiIxMTc3Mzk2MDgwNzUwNTA0NDk4NCIsImlzcyI6ImZpcmViYXNlLWFkbWluc2RrLWZic3ZjQGJhcmQtZnJvbnRlbmQuaWFtLmdzZXJ2aWNlYWNjb3VudC5jb20iLCJjbGFpbXMiOnsiYXBwSWQiOiJjX2U2NTk5MWQ0ODY5YWY3MTVfa3RkbF9vbnRhcC5odG1sLTY5NyJ9LCJleHAiOjE3OTYzOTQxODgsImlhdCI6MTc5NjM5MDU4OCwiYWxnIjoiUlMyNTYifQ.nDT7WUWz-n9TalGzG2leVPYWzpCNJo2cEnkakjR1n0LcLvARZ-S_0KFCXBYTtWFxi4d36ZuuYO6V6RB5-CZHkQBfqSl_GfQ5vXYtSh9TrFNLhCWKJ9Nb1y8d_w0iHp6Rgp5pbt916oqbOAe6dVB95061NnmMdQbdy7-qve7-gqJqEqqh0UQqOHwdt2g2jgSLDJSeR6cNYrsk8N_zgdJQkaSdy3RPhS4I3i6sx7ThpJBA9pmko2xNXUtnlT4gdPD4MrN7WEYqGLSP0QBTQl9hO-MdHnjz96Ot46SSAxq5Twzrl8LglmXbVie5tLFLDWO5ycdC7Mary9fpFHqhRbdr8g","c_e65991d4869af715_ktdl_ontap.html-697")</script><script data-bard-client-injected="true">
-  document.addEventListener('input', (event) => {
-    if (event.target && (event.target.isContentEditable || event.target.hasAttribute('contenteditable'))) {
-      const clonedDoc = document.cloneNode(true);
-      const injectedScripts = clonedDoc.querySelectorAll('[data-bard-client-injected="true"]');
-      injectedScripts.forEach(el => el.remove());
-      window.parent.postMessage({
-        type: 'inlineEdit',
-        html: '<!DOCTYPE html>\n' + clonedDoc.documentElement.outerHTML
-      }, '*');
-    }
-  });
-</script><script data-bard-client-injected="true">(function(){'use strict';window.addEventListener("message",a=>{a.data&&a.data.type==="SUPPLEMENTAL_DATA_UPDATE"&&window.dispatchEvent(new CustomEvent("supplementaldataupdate",{detail:a.data.data}))});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const SCROLL_KEYS = new Set([
-    'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight',
-    ' ', 'Spacebar', 'PageUp', 'PageDown', 'Home', 'End',
-  ]);
-  const HORIZONTAL_KEYS = new Set(['ArrowLeft', 'ArrowRight']);
-
-  function isTextEntryTarget(target) {
-    if (!target) return false;
-    const tagName = target.tagName;
-    return tagName === 'INPUT' || tagName === 'TEXTAREA' ||
-        tagName === 'SELECT' || target.isContentEditable === true;
-  }
-
-  // An element absorbs the key only if it both overflows on the axis being
-  // scrolled and is configured to scroll on that axis. The cheap dimension
-  // test runs first because getComputedStyle forces a style recalc, and this
-  // runs on every keypress. Each axis is read from its own longhand: the
-  // 'overflow' shorthand serializes as two values when the axes differ, which
-  // is the common 'overflow-x: hidden; overflow-y: auto' pane.
-  function canScroll(node, horizontal) {
-    const overflows = horizontal ? node.scrollWidth > node.clientWidth
-                                 : node.scrollHeight > node.clientHeight;
-    if (!overflows) return false;
-    const style = window.getComputedStyle(node);
-    const overflow = horizontal ? style.overflowX : style.overflowY;
-    return overflow === 'auto' || overflow === 'scroll';
-  }
-
-  // Walks up from the event target so nested scrollers keep their behavior.
-  // <body> is included because pages that pin the root height make it the
-  // scroll container.
-  function hasScrollableAncestor(target, horizontal) {
-    let node = target;
-    while (node && node !== document.documentElement) {
-      if (canScroll(node, horizontal)) return true;
-      node = node.parentElement;
-    }
-    return false;
-  }
-
-  function rootCanScroll(horizontal) {
-    const scroller = document.scrollingElement || document.documentElement;
-    if (!scroller) return false;
-    // Tolerate a pixel of rounding so subpixel layouts do not look scrollable.
-    return horizontal ? scroller.scrollWidth > window.innerWidth + 1
-                      : scroller.scrollHeight > window.innerHeight + 1;
-  }
-
-  window.addEventListener('keydown', function(event) {
-    if (!SCROLL_KEYS.has(event.key)) return;
-    if (event.defaultPrevented) return;
-    // Alt and Meta turn arrows into browser history navigation, and Ctrl is
-    // reserved for shortcuts, so none of them are scroll intent.
-    if (event.altKey || event.metaKey || event.ctrlKey) return;
-
-    const target = event.target;
-    if (isTextEntryTarget(target)) return;
-
-    // Anything that can still absorb the scroll gets to keep it.
-    const horizontal = HORIZONTAL_KEYS.has(event.key);
-    if (rootCanScroll(horizontal)) return;
-    if (hasScrollableAncestor(target, horizontal)) return;
-
-    event.preventDefault();
-  }, {capture: true, passive: false});
-})();</script><script data-bard-client-injected="true">(function() {
-  // Ensure this script is executed only once
-  if (window.firebaseAuthBridgeScriptLoaded) {
-    return;
-  }
-  window.firebaseAuthBridgeScriptLoaded = true;
-
-  let nextTokenPromiseId = 0;
-
-  // Stores { resolve, reject } for ongoing token requests
-  const pendingTokenPromises = {};
-
-  // Listen for messages from the Host Application
-  window.addEventListener('message', function(event) {
-
-    const messageData = event.data;
-
-  if (messageData && messageData.type === 'RESOLVE_NEW_FIREBASE_TOKEN') {
-      const { success, token, error, promiseId } = messageData ?? {};
-      if (pendingTokenPromises[promiseId]) {
-        if (success) {
-          pendingTokenPromises[promiseId].resolve(token);
-        } else {
-          pendingTokenPromises[promiseId].reject(new Error(error || 'Token refresh failed from host.'));
-        }
-        delete pendingTokenPromises[promiseId];
-      }
-    }
-  });
-
-  // Expose a function for the Generated App to request a new Firebase token
-  window.requestNewFirebaseToken = function() {
-    const currentPromiseId = nextTokenPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingTokenPromises[currentPromiseId] = { resolve, reject };
-    });
-    if (window.parent && window.parent !== window) {
-      window.parent.postMessage({
-        type: 'REQUEST_NEW_FIREBASE_TOKEN',
-        promiseId: currentPromiseId
-      }, '*');
-    } else {
-      pendingTokenPromises[currentPromiseId].reject(new Error('No parent window to request token from.'));
-      delete pendingTokenPromises[currentPromiseId];
-    }
-    return promise;
-  };
-})();</script><script data-bard-client-injected="true">
-let realOriginalGetUserMedia = null;
-if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-  realOriginalGetUserMedia = navigator.mediaDevices.getUserMedia.bind(navigator.mediaDevices);
-}
-
-(function() {
-  if (navigator.mediaDevices && navigator.mediaDevices.__proto__) {
-    try {
-      Object.defineProperty(navigator.mediaDevices.__proto__, 'getUserMedia', {
-        get: function() {
-          return undefined; // Or throw an error
-        },
-        configurable: false
-      });
-    } catch (error) {
-      console.error("Error defining prototype getter:", error);
-    }
-  }
-})();
-
-(function() {
-  const pendingMediaResolvers = {};
-  let nextMediaPromiseId = 0;
-
-  function requestMediaPermissions(constraints) {
-    const mediaPromiseId = nextMediaPromiseId++;
-    const promise = new Promise((resolve, reject) => {
-      pendingMediaResolvers[mediaPromiseId] = (granted) => {
-        delete pendingMediaResolvers[mediaPromiseId];
-        resolve(granted);
-      };
-    });
-
-    window.parent.postMessage({
-      type: 'requestMediaPermission',
-      constraints: constraints,
-      promiseId: mediaPromiseId,
-    }, '*');
-
-    return promise;
-  }
-
-  let originalGetUserMedia = realOriginalGetUserMedia;
-
-  function interceptGetUserMedia() {
-    if (navigator.mediaDevices) {
-      Object.defineProperty(navigator.mediaDevices, 'getUserMedia', {
-        value: function(constraints) {
-          return requestMediaPermissions(constraints).then((granted) => {
-            if (granted) {
-              if (originalGetUserMedia) {
-                return originalGetUserMedia(constraints);
-              } else {
-                throw new Error("Original getUserMedia not available.");
-              }
-            } else {
-              throw new DOMException('Permission denied', 'NotAllowedError');
-            }
-          });
-        },
-        writable: false,
-        configurable: false
-      });
-    }
-  }
-
-  interceptGetUserMedia();
-
-  const observer = new MutationObserver(function(mutationsList, observer) {
-    for (const mutation of mutationsList) {
-      if (mutation.type === 'reconfigured' && mutation.name === 'getUserMedia' && mutation.object === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'attributes' && mutation.attributeName === 'getUserMedia' && mutation.target === navigator.mediaDevices) {
-        interceptGetUserMedia();
-      } else if (mutation.type === 'childList' && mutation.addedNodes) {
-        mutation.addedNodes.forEach(node => {
-          if (node === navigator.mediaDevices) {
-            interceptGetUserMedia();
-          }
-        });
-      }
-    }
-  });
-
-  function interceptSpeechRecognition() {
-    if (!window.SpeechRecognition && !window.webkitSpeechRecognition) {
-      return;
-    }
-
-    const OriginalSpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    const SpeechRecognitionWrapper = function(...args) {
-      const recognizer = new OriginalSpeechRecognition(...args);
-      const originalStart = recognizer.start.bind(recognizer);
-
-      recognizer.start = function() {
-        requestMediaPermissions({ audio: true }).then(granted => {
-          if (granted) {
-            originalStart();
-          } else {
-            const errorEvent = new SpeechRecognitionErrorEvent('error');
-            errorEvent.error = 'not-allowed'; // This is the standard error for permission denial.
-            recognizer.dispatchEvent(errorEvent);
-          }
-        });
-      };
-
-      return recognizer;
-    };
-
-    SpeechRecognitionWrapper.prototype = OriginalSpeechRecognition.prototype;
-    SpeechRecognitionWrapper.prototype.constructor = SpeechRecognitionWrapper;
-
-    if (window.SpeechRecognition) {
-      window.SpeechRecognition = SpeechRecognitionWrapper;
-    }
-    if (window.webkitSpeechRecognition) {
-      window.webkitSpeechRecognition = SpeechRecognitionWrapper;
-    }
-  }
-
-  interceptSpeechRecognition();
-
-  window.addEventListener('message', function(event) {
-    if (event.data) {
-      if (event.data.type === 'resolveMediaPermission') {
-        const { promiseId, granted } = event.data;
-        if (pendingMediaResolvers[promiseId]) {
-          pendingMediaResolvers[promiseId](granted);
-        }
-      }
-    }
-  });
-
-})();</script><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
-function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
-
- Copyright The Closure Library Authors.
- SPDX-License-Identifier: Apache-2.0
-*/
-function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
-let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
-null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
-G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
-16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
-(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
-(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
-url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
-</script><script data-bard-client-injected="true">((function(modelInformation) {
-  const originalFetch = window.fetch;
-  // TODO: b/421908508 - Move these out of the script and match all generative AI model calls.
-  let googleLlmBaseApiUrls = [
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':streamGenerateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.textModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageEditModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.imageTransformModelName + ':generateContent',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predict',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.videoModelName + ':predictLongRunning',
-    'https://generativelanguage.googleapis.com/v1beta/models/' + modelInformation.ttsModelName + ':generateContent',
-  ];
-  modelInformation.deprecatedTextModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-    );
-  });
-  modelInformation.deprecatedImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predict',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':predictLongRunning',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedGenerateImageModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-  modelInformation.deprecatedImageTransformModelNames.forEach((modelName) => {
-    googleLlmBaseApiUrls.push(
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':generateContent',
-      'https://generativelanguage.googleapis.com/v1beta/models/' + modelName + ':streamGenerateContent',
-    );
-  });
-
-  const pendingFetchResolvers = {};
-  let nextPromiseId = 0;
-
-  function handleStringInput(input, optionsArgument) {
-    const actualUrl = input;
-    const fetchCallArgs = [actualUrl, optionsArgument];
-    const effectiveOptions = optionsArgument || {};
-    const bodyForApiKeyCheck = effectiveOptions.body;
-    const bodyForPostMessage = effectiveOptions.body;
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  function handleRequestInput(input, optionsArgument) {
-    const actualUrl = input.url;
-    const fetchCallArgs = [input, optionsArgument];
-    const effectiveOptions = { method: input.method, headers: new Headers(input.headers) };
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (optionsArgument) {
-      if (optionsArgument.method) effectiveOptions.method = optionsArgument.method;
-      if (optionsArgument.headers) effectiveOptions.headers = new Headers(optionsArgument.headers);
-      if ('body' in optionsArgument) {
-        bodyForApiKeyCheck = optionsArgument.body;
-        bodyForPostMessage = optionsArgument.body;
-      } else {
-        bodyForApiKeyCheck = undefined;
-        bodyForPostMessage = input.body;
-      }
-    } else {
-      bodyForApiKeyCheck = undefined;
-      bodyForPostMessage = input.body;
-    }
-    return { actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage };
-  }
-
-  window.fetch = function(input, optionsArgument) {
-    let actualUrl;
-    let fetchCallArgs;
-    let effectiveOptions = {};
-    let bodyForApiKeyCheck;
-    let bodyForPostMessage;
-
-    if (typeof input === 'string') {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleStringInput(input, optionsArgument));
-    } else if (input instanceof Request) {
-      ({actualUrl, fetchCallArgs, effectiveOptions, bodyForApiKeyCheck, bodyForPostMessage} = handleRequestInput(input, optionsArgument));
-    } else {
-      return originalFetch.apply(window, [input, optionsArgument]);
-    }
-
-    effectiveOptions.method = effectiveOptions.method || 'GET';
-    if (!effectiveOptions.headers) {
-      effectiveOptions.headers = new Headers();
-    }
-
-
-    if (typeof actualUrl === 'string' && googleLlmBaseApiUrls.some((url) => actualUrl.startsWith(url))) {
-      let apiKeyIsNull = true;
-
-      const regex = new RegExp("models/([^:]+)");
-      const modelNameMatch = actualUrl.match(regex);
-      const modelName = modelNameMatch ? modelNameMatch[1] : 'unspecified';
-
-
-      try {
-        const urlObject = new URL(actualUrl);  // Use URL object for robust parsing
-        const apiKeyParam = urlObject.searchParams.get('key');
-        if (apiKeyParam) {
-          apiKeyIsNull = false;
-        }
-      } catch (e) {
-        // Continue checks even if URL parsing fails
-      }
-
-      if (apiKeyIsNull && effectiveOptions.headers) {
-        const h = new Headers(effectiveOptions.headers);
-        const apiKeyHeaderValue = h.get('X-API-Key') || h.get('x-api-key');
-        if (apiKeyHeaderValue) {
-          apiKeyIsNull = false;
-          return originalFetch.apply(window, fetchCallArgs);
-        }
-      }
-
-      if (apiKeyIsNull && effectiveOptions.method && ['POST', 'PUT', 'PATCH'].includes(effectiveOptions.method.toUpperCase()) && typeof bodyForApiKeyCheck === 'string') {
-        try {
-          const bodyData = JSON.parse(bodyForApiKeyCheck);
-          if (bodyData && bodyData.apiKey) {
-            apiKeyIsNull = false;
-            return originalFetch.apply(window, fetchCallArgs);
-          }
-        } catch (e) {
-          // Ignore JSON parsing errors
-        }
-      }
-
-      if(apiKeyIsNull) {
-        const promiseId = nextPromiseId++;
-        const promise = new Promise((resolve) => {
-          pendingFetchResolvers[promiseId] = (resolvedResponse) => {
-            delete pendingFetchResolvers[promiseId];
-            resolve(resolvedResponse);
-          };
-        });
-
-        let serializedBodyForPostMessage;
-        if (typeof bodyForPostMessage === 'string' || bodyForPostMessage == null) {
-            serializedBodyForPostMessage = bodyForPostMessage;
-        } else if (bodyForPostMessage instanceof ReadableStream) {
-            serializedBodyForPostMessage = null;
-        } else {
-            try {
-                serializedBodyForPostMessage = JSON.stringify(bodyForPostMessage);
-            } catch (e) {
-                serializedBodyForPostMessage = null;
-            }
-        }
-
-        const messageOptions = {
-            method: effectiveOptions.method,
-            headers: Object.fromEntries(new Headers(effectiveOptions.headers).entries()),
-            body: serializedBodyForPostMessage
-        };
-
-        window.parent.postMessage({
-          type: 'requestFetch',
-          url: actualUrl,
-          modelName: modelName,
-          options: messageOptions,
-          promiseId: promiseId,
-        }, '*');
-
-        return promise;
-      }
-      return originalFetch.apply(window, fetchCallArgs);
-    }
-    return originalFetch.apply(window, fetchCallArgs);
-  };
-
-  window.addEventListener('message', function(event) {
-    if (event.data && event.data.type === 'resolveFetch') {
-      const { promiseId, response } = event.data;
-      if (pendingFetchResolvers[promiseId]) {
-        try {
-          const reconstructedResponse = new Response(response.body, {
-            status: response.status,
-            statusText: response.statusText,
-            headers: new Headers(response.headers),
-          });
-          pendingFetchResolvers[promiseId](reconstructedResponse);
-        } catch (error) {
-          pendingFetchResolvers[promiseId](new Response(null, { status: 500, statusText: "Interceptor Response Reconstruction Error" }));
-        }
-      }
-    }
-  });
-
-}))({"textModelName":"gemini-3-flash-preview","imageModelName":"imagen-4.0-generate-001","imageEditModelName":"gemini-3.1-flash-image","imageTransformModelName":"gemini-3-pro-image","videoModelName":"veo-2.0-generate-001","ttsModelName":"gemini-2.5-flash-preview-tts","deprecatedTextModelNames":["gemini-2.0-flash","gemini-2.5-flash","gemini-2.5-flash-preview-04-17","gemini-2.5-flash-preview-05-20","gemini-2.5-flash-preview-09-2025"],"deprecatedImageModelNames":["imagen-3.0-generate-001","imagen-3.0-generate-002"],"deprecatedGenerateImageModelNames":["gemini-2.5-flash-image-preview","gemini-2.5-flash-image","gemini-3.1-flash-image-preview"],"deprecatedImageTransformModelNames":["gemini-3-pro-image-preview-11-2025"]})</script><script data-bard-client-injected="true">(function() {
-  const OVERLAY_SELECTOR =
-    'dialog[open], [role="dialog"], [role="alertdialog"], [role="menu"], [role="listbox"], [role="combobox"]';
-
-  function isVisibleOverlay(element) {
-    if (element.closest('[hidden], [aria-hidden="true"], [inert]')) {
-      return false;
-    }
-    if (window.getComputedStyle(element).visibility === 'hidden') {
-      return false;
-    }
-    for (let cur = element; cur; cur = cur.parentElement) {
-      if (window.getComputedStyle(cur).display === 'none') {
-        return false;
-      }
-    }
-    return true;
-  }
-
-  function hasOpenOverlay() {
-    const candidates = document.querySelectorAll(OVERLAY_SELECTOR);
-    for (let i = 0; i < candidates.length; i++) {
-      if (isVisibleOverlay(candidates[i])) {
-        return true;
-      }
-    }
-    try {
-      if (document.querySelector('[popover]:popover-open')) {
-        return true;
-      }
-    } catch (e) {
-      // Ignore engines that do not support :popover-open.
-    }
-    return false;
-  }
-
-  function isNonEmptySearchInput(target) {
-    return (
-      Boolean(target) &&
-      target.tagName === 'INPUT' &&
-      typeof target.type === 'string' &&
-      target.type.toLowerCase() === 'search' &&
-      typeof target.value === 'string' &&
-      target.value.length > 0
-    );
-  }
-
-  function shouldIgnoreEscape(event) {
-    return (
-      event.key !== 'Escape' ||
-      event.altKey ||
-      event.ctrlKey ||
-      event.metaKey ||
-      event.shiftKey ||
-      event.isComposing ||
-      event.repeat ||
-      event.keyCode === 229 ||
-      isNonEmptySearchInput(event.target)
-    );
-  }
-
-  let shouldIgnoreCaptureState = false;
-
-  window.addEventListener(
-    'keydown',
-    function(event) {
-      if (event.key === 'Escape') {
-        shouldIgnoreCaptureState =
-          hasOpenOverlay() || isNonEmptySearchInput(event.target);
-      }
-    },
-    {capture: true},
-  );
-
-  window.addEventListener('keydown', function(event) {
-    if (
-      shouldIgnoreEscape(event) ||
-      event.defaultPrevented ||
-      shouldIgnoreCaptureState
-    ) {
-      return;
-    }
-    const wasBlockedOnCapture = shouldIgnoreCaptureState;
-    queueMicrotask(function() {
-      if (event.defaultPrevented || wasBlockedOnCapture) {
-        return;
-      }
-      if (window.parent && window.parent !== window) {
-        window.parent.postMessage({'type': 'escapeKey'}, '*');
-      }
-    });
-  });
-})();</script><script data-bard-client-injected="true">(function() {
-  function normalizeSlug(str) {
-    try {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^p{L}p{N}s_-]/gu, '')
-        .replace(/s+/g, '-');
-    } catch (e) {
-      return str
-        .trim()
-        .toLowerCase()
-        .replace(/[^a-z0-9s_-]/g, '')
-        .replace(/s+/g, '-');
-    }
-  }
-
-  function findTargetElement(hash) {
-    if (!hash || hash === '#') {
-      return null;
-    }
-    const rawId = hash.startsWith('#') ? hash.slice(1) : hash;
-    let decodedId = rawId;
-    try {
-      decodedId = decodeURIComponent(rawId);
-    } catch (e) {
-      // Ignore URI malformed errors.
-    }
-
-    // 1. Direct ID match (raw and decoded).
-    let target = document.getElementById(rawId) || document.getElementById(decodedId);
-    if (target) {
-      return target;
-    }
-
-    // 2. Name attribute match (<a name="...">).
-    try {
-      if (typeof CSS !== 'undefined' && CSS.escape) {
-        target =
-          document.querySelector('[name="' + CSS.escape(rawId) + '"]') ||
-          document.querySelector('[name="' + CSS.escape(decodedId) + '"]');
-      } else {
-        const namedElements = document.getElementsByName(rawId);
-        if (namedElements && namedElements.length > 0) {
-          return namedElements[0];
-        }
-      }
-    } catch (e) {
-      // Ignore querySelector syntax errors.
-    }
-    if (target) {
-      return target;
-    }
-
-    // 3. Match heading text by slug (for Markdown TOCs where headings lack explicit IDs).
-    const targetSlug = normalizeSlug(decodedId);
-    if (targetSlug) {
-      for (const heading of document.querySelectorAll('h1, h2, h3, h4, h5, h6')) {
-        if (normalizeSlug(heading.textContent || '') === targetSlug) {
-          return heading;
-        }
-      }
-    }
-
-    return null;
-  }
-
-  document.addEventListener('click', function(event) {
-    const target = event.target;
-    const anchor = target && typeof target.closest === 'function' ? target.closest('a') : null;
-    if (!anchor) {
-      return;
-    }
-
-    const href = anchor.getAttribute('href');
-    if (
-      !href ||
-      href.trim().toLowerCase().startsWith('javascript:') ||
-      anchor.hasAttribute('download')
-    ) {
-      return;
-    }
-
-    // Check if the link is an in-page hash / anchor link.
-    if (href.startsWith('#')) {
-      event.preventDefault();
-      const targetElement = findTargetElement(href);
-      if (targetElement) {
-        targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-      }
-      return;
-    }
-
-    // Check if the URL has the same origin/pathname but with a hash.
-    try {
-      const url = new URL(anchor.href, window.location.href);
-      if (
-        url.hash &&
-        url.origin === window.location.origin &&
-        url.pathname === window.location.pathname
-      ) {
-        event.preventDefault();
-        const targetElement = findTargetElement(url.hash);
-        if (targetElement) {
-          targetElement.scrollIntoView({behavior: 'smooth', block: 'start'});
-        }
-        return;
-      }
-    } catch (e) {
-      // Fall through if URL parsing fails.
-    }
-
-    // For all external or full navigation links, prevent iframe-level navigation
-    // (which breaks in AGSA WebView or sandboxed iframes) and ensure they open
-    // safely in a new tab/window.
-    if (anchor.target !== '_blank') {
-      event.preventDefault();
-      window.open(anchor.href, '_blank', 'noopener,noreferrer');
-    }
-  }, {capture: true});
-})();</script><script data-bard-client-injected="true">(function(){'use strict';function a(){window.parent.postMessage({type:"interaction"},"*")}window.addEventListener("click",a,{capture:!0,passive:!0});window.addEventListener("touchstart",a,{capture:!0,passive:!0});window.addEventListener("keydown",a,{capture:!0,passive:!0});}).call(this);
-</script><script data-bard-client-injected="true">(function() {
-  const originalConsoleLog = console.log;
-  const originalConsoleError = console.error;
-
-    /**
-   * Normalizes an error event or a promise rejection reason into a structured error object.
-   * @param {*} errorEventOrReason The error object or reason.
-   * @return {object} Structured error data { message, name, stack }.
-   */
-  function getErrorObject(errorEventOrReason) {
-    if (errorEventOrReason instanceof Error) {
-      return {
-        message: errorEventOrReason.message,
-        name: errorEventOrReason.name,
-        stack: errorEventOrReason.stack,
-      };
-    }
-    // Fallback for non-Error objects.
-    try {
-      return {
-        message: JSON.stringify(errorEventOrReason),
-        name: 'UnknownErrorType',
-        stack: null,
-      };
-    } catch (e) {
-      return {
-        message: String(errorEventOrReason),
-        name: 'UnknownErrorTypeNonStringifiable',
-        stack: null,
-      };
-    }
-  }
-
-  /**
-   * Converts an array of arguments (from log/error) into a single string.
-   * Handles Error objects specially to include their message and stack.
-   * @param {Array<*>} args - Arguments passed to console methods.
-   * @return {string} A string representation of the arguments.
-   */
-  function stringifyArgs(args) {
-    return args
-      .map((arg) => {
-        if (arg instanceof Error) {
-          const {message, stack} = arg;
-          return `Error: ${message}${stack ? ('\nStack: ' + stack) : ''}`;
-        }
-        if (typeof arg === 'object' && arg !== null) {
-          try {
-            return JSON.stringify(arg);
-          } catch (error) {
-            return '[Circular Object]';
-          }
-        } else {
-          return String(arg);
-        }
-      })
-      .join(' ');
-  }
-
-  console.log = function(...args) {
-    const logString = stringifyArgs(args);
-    window.parent.postMessage({ type: 'log', message: logString }, '*');
-    originalConsoleLog.apply(console, args);
-  };
-
-  console.error = function(...args) {
-    let errorData;
-    if (args.length > 0 && args[0] instanceof Error) {
-      const err = args[0];
-      // If the first arg is an Error, capture its details.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        ...getErrorObject(err),
-        rawArgsString: stringifyArgs(args.slice(1)),
-        timestamp: new Date().toISOString(),
-      };
-    } else {
-      // If not an Error object, treat all args as a general error message.
-      errorData = {
-        type: 'error',
-        source: 'CONSOLE_ERROR',
-        message: stringifyArgs(args),
-        name: 'ConsoleLoggedError',
-        stack: null,
-        timestamp: new Date().toISOString(),
-      };
-    }
-    window.parent.postMessage(errorData, '*');
-    originalConsoleError.apply(console, args);
-  };
-
-  // Listen for global unhandled synchronous errors.
-  window.addEventListener('error', function(event) {
-    const errorDetails = event.error ? getErrorObject(event.error) : {
-      message: event.message,
-      name: 'GlobalError',
-      stack: null,
-      filename: event.filename,
-      lineno: event.lineno,
-      colno: event.colno,
-    };
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'global',
-      ...errorDetails,
-      message: errorDetails.message || event.message,
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-  // Listen for unhandled promise rejections (asynchronous errors).
-  window.addEventListener('unhandledrejection', function(event) {
-    const errorDetails = getErrorObject(event.reason);
-
-    window.parent.postMessage({
-      type: 'error',
-      source: 'unhandledrejection',
-      ...errorDetails,
-      message: errorDetails.message || 'Unhandled Promise Rejection',
-      timestamp: new Date().toISOString(),
-    }, '*');
-  });
-
-})();</script>
+<html lang="vi">
+<head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>KTĐL Studio — Ôn Tập Trắc Nghiệm Kỹ Thuật Đo Lường (141 Câu)</title>
@@ -822,14 +8,14 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter & JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@500;700&amp;display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
     <!-- KaTeX for crisp math formulas -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
-    <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js" crossorigin="anonymous"></script>
-    <script defer="" src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"></script>
     <!-- Canvas Confetti for Streak celebration -->
-    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.2/dist/confetti.browser.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -875,7 +61,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
             animation: slideUpFade 0.22s ease-out;
         }
     </style>
-<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:Inter, sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:JetBrains Mono, monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.bottom-5{bottom:1.25rem}.right-5{right:1.25rem}.top-0{top:0px}.left-3{left:0.75rem}.right-2\.5{right:0.625rem}.top-1\/2{top:50%}.z-30{z-index:30}.z-50{z-index:50}.z-40{z-index:40}.mx-auto{margin-left:auto;margin-right:auto}.mb-1{margin-bottom:0.25rem}.mb-1\.5{margin-bottom:0.375rem}.mb-2{margin-bottom:0.5rem}.mb-3{margin-bottom:0.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.ml-auto{margin-left:auto}.mt-1{margin-top:0.25rem}.mt-5{margin-top:1.25rem}.mt-0\.5{margin-top:0.125rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-16{height:4rem}.h-4{height:1rem}.h-2{height:0.5rem}.h-2\.5{height:0.625rem}.h-full{height:100%}.h-7{height:1.75rem}.h-9{height:2.25rem}.max-h-\[90vh\]{max-height:90vh}.max-h-screen{max-height:100vh}.min-h-screen{min-height:100vh}.w-10{width:2.5rem}.w-4{width:1rem}.w-full{width:100%}.w-2\.5{width:0.625rem}.w-80{width:20rem}.w-7{width:1.75rem}.min-w-0{min-width:0px}.max-w-7xl{max-width:80rem}.max-w-sm{max-width:24rem}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.flex-1{flex:1 1 0%}.shrink-0{flex-shrink:0}.-translate-y-1\/2{--tw-translate-y:-50%;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.content-start{align-content:flex-start}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-1\.5{gap:0.375rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-2\.5{gap:0.625rem}.gap-3\.5{gap:0.875rem}.gap-x-2{column-gap:0.5rem}.gap-y-1{row-gap:0.25rem}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-3\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.875rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.875rem * var(--tw-space-y-reverse))}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-xl{border-radius:0.75rem}.rounded{border-radius:0.25rem}.rounded-lg{border-radius:0.5rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l{border-left-width:1px}.border-t{border-top-width:1px}.border-amber-300\/60{border-color:rgb(252 211 77 / 0.6)}.border-slate-200{--tw-border-opacity:1;border-color:rgb(226 232 240 / var(--tw-border-opacity, 1))}.border-slate-200\/80{border-color:rgb(226 232 240 / 0.8)}.border-emerald-200{--tw-border-opacity:1;border-color:rgb(167 243 208 / var(--tw-border-opacity, 1))}.border-emerald-200\/70{border-color:rgb(167 243 208 / 0.7)}.border-rose-200\/70{border-color:rgb(254 205 211 / 0.7)}.border-slate-200\/60{border-color:rgb(226 232 240 / 0.6)}.border-slate-200\/90{border-color:rgb(226 232 240 / 0.9)}.border-slate-300{--tw-border-opacity:1;border-color:rgb(203 213 225 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.bg-amber-100{--tw-bg-opacity:1;background-color:rgb(254 243 199 / var(--tw-bg-opacity, 1))}.bg-indigo-100{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.bg-indigo-600{--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.bg-slate-900{--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.bg-amber-400{--tw-bg-opacity:1;background-color:rgb(251 191 36 / var(--tw-bg-opacity, 1))}.bg-emerald-50\/90{background-color:rgb(236 253 245 / 0.9)}.bg-emerald-500{--tw-bg-opacity:1;background-color:rgb(16 185 129 / var(--tw-bg-opacity, 1))}.bg-emerald-600{--tw-bg-opacity:1;background-color:rgb(5 150 105 / var(--tw-bg-opacity, 1))}.bg-indigo-50{--tw-bg-opacity:1;background-color:rgb(238 242 255 / var(--tw-bg-opacity, 1))}.bg-rose-200\/70{background-color:rgb(254 205 211 / 0.7)}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242 / var(--tw-bg-opacity, 1))}.bg-rose-50\/90{background-color:rgb(255 241 242 / 0.9)}.bg-rose-500{--tw-bg-opacity:1;background-color:rgb(244 63 94 / var(--tw-bg-opacity, 1))}.bg-sky-50{--tw-bg-opacity:1;background-color:rgb(240 249 255 / var(--tw-bg-opacity, 1))}.bg-slate-100{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.bg-slate-100\/90{background-color:rgb(241 245 249 / 0.9)}.bg-slate-200{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.bg-slate-200\/70{background-color:rgb(226 232 240 / 0.7)}.bg-slate-200\/80{background-color:rgb(226 232 240 / 0.8)}.bg-slate-50\/70{background-color:rgb(248 250 252 / 0.7)}.bg-slate-950\/60{background-color:rgb(2 6 23 / 0.6)}.bg-white\/80{background-color:rgb(255 255 255 / 0.8)}.bg-gradient-to-br{background-image:linear-gradient(to bottom right, var(--tw-gradient-stops))}.bg-gradient-to-tr{background-image:linear-gradient(to top right, var(--tw-gradient-stops))}.bg-gradient-to-r{background-image:linear-gradient(to right, var(--tw-gradient-stops))}.from-indigo-600{--tw-gradient-from:#4f46e5 var(--tw-gradient-from-position);--tw-gradient-to:rgb(79 70 229 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-slate-100{--tw-gradient-from:#f1f5f9 var(--tw-gradient-from-position);--tw-gradient-to:rgb(241 245 249 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-emerald-50\/90{--tw-gradient-from:rgb(236 253 245 / 0.9) var(--tw-gradient-from-position);--tw-gradient-to:rgb(236 253 245 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-indigo-500{--tw-gradient-from:#6366f1 var(--tw-gradient-from-position);--tw-gradient-to:rgb(99 102 241 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-indigo-50\/40{--tw-gradient-to:rgb(238 242 255 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), rgb(238 242 255 / 0.4) var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-blue-500{--tw-gradient-to:#3b82f6 var(--tw-gradient-to-position)}.to-sky-50\/60{--tw-gradient-to:rgb(240 249 255 / 0.6) var(--tw-gradient-to-position)}.to-teal-50\/70{--tw-gradient-to:rgb(240 253 250 / 0.7) var(--tw-gradient-to-position)}.p-2{padding:0.5rem}.p-1\.5{padding:0.375rem}.p-10{padding:2.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-6{padding:1.5rem}.p-3\.5{padding:0.875rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-4{padding-left:1rem;padding-right:1rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.py-3\.5{padding-top:0.875rem;padding-bottom:0.875rem}.pb-1{padding-bottom:0.25rem}.pb-2{padding-bottom:0.5rem}.pl-2\.5{padding-left:0.625rem}.pl-9{padding-left:2.25rem}.pr-1{padding-right:0.25rem}.pr-8{padding-right:2rem}.pt-1{padding-top:0.25rem}.pt-3{padding-top:0.75rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono, monospace}.text-\[11px\]{font-size:11px}.text-base{font-size:1rem;line-height:1.5rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-semibold{font-weight:600}.font-normal{font-weight:400}.leading-relaxed{line-height:1.625}.tracking-tight{letter-spacing:-0.025em}.text-amber-800{--tw-text-opacity:1;color:rgb(146 64 14 / var(--tw-text-opacity, 1))}.text-indigo-700{--tw-text-opacity:1;color:rgb(67 56 202 / var(--tw-text-opacity, 1))}.text-slate-500{--tw-text-opacity:1;color:rgb(100 116 139 / var(--tw-text-opacity, 1))}.text-slate-600{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.text-slate-700{--tw-text-opacity:1;color:rgb(51 65 85 / var(--tw-text-opacity, 1))}.text-slate-800{--tw-text-opacity:1;color:rgb(30 41 59 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-amber-500{--tw-text-opacity:1;color:rgb(245 158 11 / var(--tw-text-opacity, 1))}.text-emerald-600{--tw-text-opacity:1;color:rgb(5 150 105 / var(--tw-text-opacity, 1))}.text-emerald-800{--tw-text-opacity:1;color:rgb(6 95 70 / var(--tw-text-opacity, 1))}.text-indigo-600{--tw-text-opacity:1;color:rgb(79 70 229 / var(--tw-text-opacity, 1))}.text-rose-600{--tw-text-opacity:1;color:rgb(225 29 72 / var(--tw-text-opacity, 1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60 / var(--tw-text-opacity, 1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57 / var(--tw-text-opacity, 1))}.text-sky-700{--tw-text-opacity:1;color:rgb(3 105 161 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-slate-900{--tw-text-opacity:1;color:rgb(15 23 42 / var(--tw-text-opacity, 1))}.opacity-80{opacity:0.8}.shadow-md{--tw-shadow:0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 4px 6px -1px var(--tw-shadow-color), 0 2px 4px -2px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgb(0 0 0 / 0.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-xl{--tw-shadow:0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 20px 25px -5px var(--tw-shadow-color), 0 8px 10px -6px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-indigo-500\/20{--tw-shadow-color:rgb(99 102 241 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.outline-none{outline:2px solid transparent;outline-offset:2px}.ring-2{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(2px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow, 0 0 #0000)}.ring-indigo-500{--tw-ring-opacity:1;--tw-ring-color:rgb(99 102 241 / var(--tw-ring-opacity, 1))}.ring-offset-1{--tw-ring-offset-width:1px}.transition{transition-property:color, background-color, border-color, fill, stroke, opacity, box-shadow, transform, filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter, -webkit-text-decoration-color, -webkit-backdrop-filter;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:border-indigo-400:hover{--tw-border-opacity:1;border-color:rgb(129 140 248 / var(--tw-border-opacity, 1))}.hover\:bg-slate-100:hover{--tw-bg-opacity:1;background-color:rgb(241 245 249 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-800:hover{--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.hover\:bg-emerald-700:hover{--tw-bg-opacity:1;background-color:rgb(4 120 87 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-100:hover{--tw-bg-opacity:1;background-color:rgb(224 231 255 / var(--tw-bg-opacity, 1))}.hover\:bg-indigo-700:hover{--tw-bg-opacity:1;background-color:rgb(67 56 202 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-100:hover{--tw-bg-opacity:1;background-color:rgb(255 228 230 / var(--tw-bg-opacity, 1))}.hover\:bg-sky-100:hover{--tw-bg-opacity:1;background-color:rgb(224 242 254 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200:hover{--tw-bg-opacity:1;background-color:rgb(226 232 240 / var(--tw-bg-opacity, 1))}.hover\:bg-slate-200\/70:hover{background-color:rgb(226 232 240 / 0.7)}.hover\:bg-indigo-50\/30:hover{background-color:rgb(238 242 255 / 0.3)}.hover\:text-slate-600:hover{--tw-text-opacity:1;color:rgb(71 85 105 / var(--tw-text-opacity, 1))}.focus\:border-indigo-500:focus{--tw-border-opacity:1;border-color:rgb(99 102 241 / var(--tw-border-opacity, 1))}.focus\:bg-white:focus{--tw-bg-opacity:1;background-color:rgb(255 255 255 / var(--tw-bg-opacity, 1))}.disabled\:pointer-events-none:disabled{pointer-events:none}.disabled\:opacity-40:disabled{opacity:0.4}.dark\:border-amber-700\/50:is(.dark *){border-color:rgb(180 83 9 / 0.5)}.dark\:border-slate-700:is(.dark *){--tw-border-opacity:1;border-color:rgb(51 65 85 / var(--tw-border-opacity, 1))}.dark\:border-slate-800:is(.dark *){--tw-border-opacity:1;border-color:rgb(30 41 59 / var(--tw-border-opacity, 1))}.dark\:border-emerald-800\/50:is(.dark *){border-color:rgb(6 95 70 / 0.5)}.dark\:border-emerald-800\/60:is(.dark *){border-color:rgb(6 95 70 / 0.6)}.dark\:border-rose-800\/50:is(.dark *){border-color:rgb(159 18 57 / 0.5)}.dark\:border-slate-700\/60:is(.dark *){border-color:rgb(51 65 85 / 0.6)}.dark\:border-slate-700\/80:is(.dark *){border-color:rgb(51 65 85 / 0.8)}.dark\:bg-amber-900\/50:is(.dark *){background-color:rgb(120 53 15 / 0.5)}.dark\:bg-indigo-600:is(.dark *){--tw-bg-opacity:1;background-color:rgb(79 70 229 / var(--tw-bg-opacity, 1))}.dark\:bg-indigo-950:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 27 75 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:bg-emerald-950\/40:is(.dark *){background-color:rgb(2 44 34 / 0.4)}.dark\:bg-indigo-950\/60:is(.dark *){background-color:rgb(30 27 75 / 0.6)}.dark\:bg-rose-800:is(.dark *){--tw-bg-opacity:1;background-color:rgb(159 18 57 / var(--tw-bg-opacity, 1))}.dark\:bg-rose-950\/40:is(.dark *){background-color:rgb(76 5 25 / 0.4)}.dark\:bg-rose-950\/50:is(.dark *){background-color:rgb(76 5 25 / 0.5)}.dark\:bg-sky-950\/50:is(.dark *){background-color:rgb(8 47 73 / 0.5)}.dark\:bg-slate-700:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-800\/80:is(.dark *){background-color:rgb(30 41 59 / 0.8)}.dark\:bg-slate-900:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}.dark\:bg-slate-900\/50:is(.dark *){background-color:rgb(15 23 42 / 0.5)}.dark\:bg-slate-950\/70:is(.dark *){background-color:rgb(2 6 23 / 0.7)}.dark\:bg-slate-800\/70:is(.dark *){background-color:rgb(30 41 59 / 0.7)}.dark\:from-slate-950:is(.dark *){--tw-gradient-from:#020617 var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 6 23 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:from-emerald-950\/40:is(.dark *){--tw-gradient-from:rgb(2 44 34 / 0.4) var(--tw-gradient-from-position);--tw-gradient-to:rgb(2 44 34 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.dark\:via-slate-900:is(.dark *){--tw-gradient-to:rgb(15 23 42 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #0f172a var(--tw-gradient-via-position), var(--tw-gradient-to)}.dark\:to-indigo-950\/30:is(.dark *){--tw-gradient-to:rgb(30 27 75 / 0.3) var(--tw-gradient-to-position)}.dark\:to-teal-950\/30:is(.dark *){--tw-gradient-to:rgb(4 47 46 / 0.3) var(--tw-gradient-to-position)}.dark\:text-amber-300:is(.dark *){--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.dark\:text-indigo-300:is(.dark *){--tw-text-opacity:1;color:rgb(165 180 252 / var(--tw-text-opacity, 1))}.dark\:text-slate-100:is(.dark *){--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.dark\:text-slate-200:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:text-slate-300:is(.dark *){--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.dark\:text-slate-400:is(.dark *){--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.dark\:text-emerald-300:is(.dark *){--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.dark\:text-emerald-400:is(.dark *){--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.dark\:text-indigo-400:is(.dark *){--tw-text-opacity:1;color:rgb(129 140 248 / var(--tw-text-opacity, 1))}.dark\:text-rose-300:is(.dark *){--tw-text-opacity:1;color:rgb(253 164 175 / var(--tw-text-opacity, 1))}.dark\:text-rose-400:is(.dark *){--tw-text-opacity:1;color:rgb(251 113 133 / var(--tw-text-opacity, 1))}.dark\:text-sky-300:is(.dark *){--tw-text-opacity:1;color:rgb(125 211 252 / var(--tw-text-opacity, 1))}.dark\:text-white:is(.dark *){--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.dark\:ring-offset-slate-900:is(.dark *){--tw-ring-offset-color:#0f172a}.dark\:hover\:bg-indigo-500:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(99 102 241 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-slate-700:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-slate-800:hover:is(.dark *){--tw-bg-opacity:1;background-color:rgb(30 41 59 / var(--tw-bg-opacity, 1))}.dark\:hover\:bg-indigo-900\/60:hover:is(.dark *){background-color:rgb(49 46 129 / 0.6)}.dark\:hover\:bg-rose-900\/50:hover:is(.dark *){background-color:rgb(136 19 55 / 0.5)}.dark\:hover\:bg-rose-900\/60:hover:is(.dark *){background-color:rgb(136 19 55 / 0.6)}.dark\:hover\:bg-sky-900\/60:hover:is(.dark *){background-color:rgb(12 74 110 / 0.6)}.dark\:hover\:text-slate-200:hover:is(.dark *){--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.dark\:focus\:bg-slate-900:focus:is(.dark *){--tw-bg-opacity:1;background-color:rgb(15 23 42 / var(--tw-bg-opacity, 1))}@media (min-width: 640px){.sm\:inline{display:inline}.sm\:hidden{display:none}.sm\:w-96{width:24rem}.sm\:grid-cols-7{grid-template-columns:repeat(7, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-2{gap:0.5rem}.sm\:gap-4{gap:1rem}.sm\:gap-3{gap:0.75rem}.sm\:p-4{padding:1rem}.sm\:p-5{padding:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-0{padding-left:0px;padding-right:0px}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:py-6{padding-top:1.5rem;padding-bottom:1.5rem}.sm\:pb-0{padding-bottom:0px}.sm\:pl-4{padding-left:1rem}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}.sm\:text-\[17px\]{font-size:17px}.sm\:text-\[15px\]{font-size:15px}}@media (min-width: 768px){.md\:flex{display:flex}.md\:inline-flex{display:inline-flex}}@media (min-width: 1024px){.lg\:static{position:static}.lg\:z-auto{z-index:auto}.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:col-span-4{grid-column:span 4 / span 4}.lg\:col-span-8{grid-column:span 8 / span 8}.lg\:ml-0{margin-left:0px}.lg\:block{display:block}.lg\:hidden{display:none}.lg\:h-auto{height:auto}.lg\:max-h-\[calc\(100vh-5\.5rem\)\]{max-height:calc(100vh - 5.5rem)}.lg\:w-full{width:100%}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-6{grid-template-columns:repeat(6, minmax(0, 1fr))}.lg\:rounded-2xl{border-radius:1rem}.lg\:border{border-width:1px}.lg\:bg-transparent{background-color:transparent}.lg\:backdrop-blur-none{--tw-backdrop-blur: ;-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}}</style></head>
+</head>
 <body class="bg-gradient-to-br from-slate-100 via-indigo-50/40 to-sky-50/60 dark:from-slate-950 dark:via-slate-900 dark:to-indigo-950/30 text-slate-800 dark:text-slate-100 transition-colors duration-200 min-h-screen flex flex-col">
 
     <!-- Toast Notification Container -->
@@ -894,7 +80,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         <h1 class="font-extrabold text-base sm:text-lg tracking-tight truncate">KTĐL Studio</h1>
                         <span class="hidden md:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-indigo-100 text-indigo-700 dark:bg-indigo-950 dark:text-indigo-300">141 Câu Chuẩn</span>
                     </div>
-                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Đề cương Kỹ thuật đo lường • Sơ đồ SVG &amp; Công thức</p>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 truncate">Đề cương Kỹ thuật đo lường • Sơ đồ SVG & Công thức</p>
                 </div>
             </div>
 
@@ -905,19 +91,6 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <span>⏱</span>
                     <span id="timerText">45:00</span>
                 </div>
-
-                <!-- Copy Code to GitHub Button -->
-                <button id="copyGithubBtn" onclick="copySourceToGitHub()" class="px-3 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white font-semibold text-xs sm:text-sm transition flex items-center gap-1.5 shadow-sm cursor-pointer" title="Sao chép toàn bộ mã nguồn HTML vào Clipboard để dán thẳng vào file index.html trên GitHub">
-                    <svg class="w-4 h-4 shrink-0" fill="currentColor" viewBox="0 0 24 24"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"></path></svg>
-                    <span class="hidden sm:inline">Copy Code sang GitHub</span>
-                    <span class="sm:hidden">GitHub</span>
-                </button>
-
-                <!-- Download index.html Button -->
-                <button onclick="downloadHtmlFile()" class="hidden md:flex px-3 py-2 rounded-xl bg-white hover:bg-slate-100 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-medium text-xs sm:text-sm transition items-center gap-1.5" title="Tải trực tiếp file index.html về máy">
-                    <span>⬇️</span>
-                    <span>Tải index.html</span>
-                </button>
 
                 <!-- Mobile Palette Drawer Button -->
                 <button onclick="toggleMobilePalette()" class="lg:hidden px-3 py-2 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 font-semibold text-xs transition flex items-center gap-1">
@@ -1013,10 +186,10 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                             <select id="topicFilter" onchange="applyFilters()" class="px-3 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800 text-xs sm:text-sm font-medium outline-none border border-transparent focus:border-indigo-500">
                                 <option value="all">Tất cả 6 chuyên đề (141)</option>
                                 <option value="ampe">1. Đo dòng điện - Ampe mét (C1–30)</option>
-                                <option value="von">2. Đo điện áp - Vôn mét &amp; ĐTK (C31–50)</option>
+                                <option value="von">2. Đo điện áp - Vôn mét & ĐTK (C31–50)</option>
                                 <option value="congsuat">3. Đo công suất - Oát mét (C51–65)</option>
                                 <option value="diennang">4. Đo điện năng - Công tơ điện (C66–82)</option>
-                                <option value="tanso_rlc">5. Đo Tần số &amp; Mạch R, L, C (C84–120)</option>
+                                <option value="tanso_rlc">5. Đo Tần số & Mạch R, L, C (C84–120)</option>
                                 <option value="osc">6. Dao động ký điện tử CRT (C121–142)</option>
                             </select>
                             <select id="statusFilter" onchange="applyFilters()" class="px-3 py-2 rounded-xl bg-slate-100/90 dark:bg-slate-800 text-xs sm:text-sm font-medium outline-none border border-transparent focus:border-indigo-500">
@@ -1043,7 +216,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                                 Đặt lại lọc
                             </button>
                         </div>
-                        <span id="filterSummaryText" class="text-[11px] text-slate-400">Hiển thị 141/141 câu</span>
+                        <span id="filterSummaryText" class="text-[11px] text-slate-400">Hiển thị 141 câu</span>
                     </div>
                 </div>
 
@@ -1061,7 +234,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <div class="px-4 sm:px-6 py-3.5 bg-slate-50/70 dark:bg-slate-900/50 border-b border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
                         <div class="flex items-center gap-2 flex-wrap">
                             <span id="qBadge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-bold text-xs sm:text-sm shadow-xs">Câu 1</span>
-                            <span id="qTopicTag" class="px-2.5 py-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Ampe mét</span>
+                            <span id="qTopicTag" class="px-2.5 py-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium">Đo dòng điện</span>
                             <span id="qFixedTag" class="hidden px-2.5 py-1 rounded-xl bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 text-xs font-semibold">✨ Đã chuẩn hóa đề</span>
                         </div>
                         <div class="flex items-center gap-1.5">
@@ -1075,7 +248,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                     <!-- Card Content -->
                     <div class="p-4 sm:p-6">
                         <!-- Question Prompt -->
-                        <div id="qText" class="text-base sm:text-[17px] font-semibold leading-relaxed text-slate-900 dark:text-white mb-4">Yêu cầu với ampe mét là:</div>
+                        <div id="qText" class="text-base sm:text-[17px] font-semibold leading-relaxed text-slate-900 dark:text-white mb-4"></div>
 
                         <!-- Vector SVG Circuit / Oscilloscope Diagram -->
                         <div id="qDiagram" class="hidden mb-5 p-3 sm:p-4 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200/90 dark:border-slate-800 svg-diagram shadow-2xs"></div>
@@ -1087,7 +260,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         <div id="explanationBox" class="hidden mt-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-r from-emerald-50/90 to-teal-50/70 dark:from-emerald-950/40 dark:to-teal-950/30 border border-emerald-200 dark:border-emerald-800/60">
                             <div class="flex items-center gap-2 font-bold text-emerald-800 dark:text-emerald-300 text-sm mb-1.5">
                                 <span>💡</span>
-                                <span>Đáp án chuẩn &amp; Lời giải chi tiết:</span>
+                                <span>Đáp án chuẩn & Lời giải chi tiết:</span>
                             </div>
                             <div id="explanationText" class="text-sm text-slate-700 dark:text-slate-200 leading-relaxed space-y-1.5"></div>
                         </div>
@@ -1095,7 +268,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
 
                     <!-- Bottom Card Navigation -->
                     <div class="px-4 sm:px-6 py-3.5 bg-slate-50/70 dark:bg-slate-900/50 border-t border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-2">
-                        <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-xs sm:text-sm transition disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5" disabled="">
+                        <button id="prevBtn" onclick="prevQuestion()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-300 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-700 font-semibold text-xs sm:text-sm transition disabled:opacity-40 disabled:pointer-events-none flex items-center gap-1.5">
                             <span>←</span>
                             <span>Câu trước</span>
                         </button>
@@ -1124,7 +297,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                         Đã hoàn thành: <strong id="examAnsweredCount" class="text-indigo-600 dark:text-indigo-400">0</strong>/<strong id="examTotalCount">40</strong> câu
                     </div>
                     <button id="submitExamBtn" onclick="confirmSubmitExam()" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition shadow-sm">
-                        Nộp bài &amp; Chấm điểm
+                        Nộp bài & Chấm điểm
                     </button>
                 </div>
             </div>
@@ -1201,7 +374,7 @@ url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMExce
                 <label class="block text-xs font-semibold text-slate-700 dark:text-slate-300">Chọn cấu trúc đề thi:</label>
                 <select id="examCountSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-semibold outline-none">
                     <option value="30">Đề nhanh: 30 câu — 30 phút</option>
-                    <option value="40" selected="">Đề chuẩn thi học phần: 40 câu — 45 phút</option>
+                    <option value="40" selected>Đề chuẩn thi học phần: 40 câu — 45 phút</option>
                     <option value="60">Đề tổng hợp: 60 câu — 60 phút</option>
                     <option value="141">Thử thách toàn bộ: 141 câu — 90 phút</option>
                 </select>
@@ -3640,96 +2813,30 @@ function saveState() {
 }
 
 // ==========================================
-// 4. COPY SOURCE TO GITHUB & EXPORT HTML
+// 4. TOAST NOTIFICATIONS
 // ==========================================
-function getFullCleanHtmlSource() {
-    // Reconstruct clean standalone HTML document from current source
-    const doctype = "<!DOCTYPE html>\n";
-    const clone = document.documentElement.cloneNode(true);
-    // Clean transient runtime states in the cloned DOM so copied file starts fresh & clean
-    clone.classList.remove("dark");
-    const toast = clone.querySelector("#toastContainer");
-    if (toast) toast.innerHTML = "";
-    const paletteGrid = clone.querySelector("#paletteGrid");
-    if (paletteGrid) paletteGrid.innerHTML = "";
-    const optionsContainer = clone.querySelector("#optionsContainer");
-    if (optionsContainer) optionsContainer.innerHTML = "";
-    return doctype + clone.outerHTML;
-}
-
-function copySourceToGitHub() {
-    const fullCode = getFullCleanHtmlSource();
-    const btn = document.getElementById("copyGithubBtn");
-    const origHtml = btn.innerHTML;
-
-    const onCopied = () => {
-        btn.innerHTML = `<span>✅</span><span>Đã Copy toàn bộ code!</span>`;
-        btn.classList.remove("bg-slate-900", "dark:bg-indigo-600");
-        btn.classList.add("bg-emerald-600");
-        showToast("📋 Đã sao chép toàn bộ mã nguồn (141 câu + SVG) vào Clipboard! Bạn chỉ cần mở GitHub → Add file → Create new file → đặt tên index.html và Ctrl+V.", "success");
-        setTimeout(() => {
-            btn.innerHTML = origHtml;
-            btn.classList.remove("bg-emerald-600");
-            btn.classList.add("bg-slate-900", "dark:bg-indigo-600");
-        }, 2800);
-    };
-
-    if (navigator.clipboard && window.isSecureContext) {
-        navigator.clipboard.writeText(fullCode).then(onCopied).catch(() => fallbackCopyText(fullCode, onCopied));
-    } else {
-        fallbackCopyText(fullCode, onCopied);
-    }
-}
-
-function fallbackCopyText(text, callback) {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.style.position = "fixed";
-    ta.style.left = "-9999px";
-    document.body.appendChild(ta);
-    ta.focus();
-    ta.select();
-    try {
-        document.execCommand("copy");
-        if (callback) callback();
-    } catch (err) {
-        showToast("❌ Trình duyệt chặn tự động copy. Hãy dùng nút Tải index.html bên cạnh nhé!", "error");
-    }
-    document.body.removeChild(ta);
-}
-
-function downloadHtmlFile() {
-    const fullCode = getFullCleanHtmlSource();
-    const blob = new Blob([fullCode], { type: "text/html;charset=utf-8" });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "index.html";
-    a.click();
-    URL.revokeObjectURL(url);
-    showToast("⬇️ Đã tải xuống file index.html sẵn sàng đẩy lên GitHub Pages!", "success");
-}
-
 function showToast(message, type = "info") {
     const container = document.getElementById("toastContainer");
-    const toast = document.createElement("div");
-    const colors = type === "success"
-        ? "bg-slate-900 dark:bg-emerald-950 text-white border-emerald-500/60"
-        : type === "error"
-        ? "bg-rose-900 text-white border-rose-500/60"
-        : "bg-slate-900 text-white border-indigo-500/60";
-    toast.className = `pointer-events-auto p-3.5 rounded-2xl border shadow-xl text-xs sm:text-sm leading-relaxed transition-all duration-300 ${colors}`;
-    toast.innerHTML = message;
-    container.appendChild(toast);
+    if (!container) return;
+    const el = document.createElement("div");
+    const styles = {
+        info: "bg-slate-900 dark:bg-slate-800 text-white border-slate-700",
+        success: "bg-emerald-600 text-white border-emerald-500",
+        error: "bg-rose-600 text-white border-rose-500",
+        warning: "bg-amber-500 text-slate-950 border-amber-400"
+    };
+    el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-lg text-xs sm:text-sm font-medium flex items-center justify-between gap-3 transition-all duration-200 ${styles[type] || styles.info}`;
+    el.innerHTML = `<span>${message}</span><button onclick="this.parentElement.remove()" class="opacity-70 hover:opacity-100 text-xs">✕</button>`;
+    container.appendChild(el);
     setTimeout(() => {
-        toast.style.opacity = "0";
-        toast.style.transform = "translateY(8px)";
-        setTimeout(() => toast.remove(), 300);
-    }, 5200);
+        el.style.opacity = "0";
+        el.style.transform = "translateY(6px)";
+        setTimeout(() => el.remove(), 200);
+    }, 3200);
 }
 
 // ==========================================
-// 5. FILTERING, RENDERING & STUDY MODES
+// 5. THEME & MODALS
 // ==========================================
 function toggleDarkMode() {
     state.darkMode = !state.darkMode;
@@ -3739,101 +2846,118 @@ function toggleDarkMode() {
 }
 
 function toggleMobilePalette() {
-    document.getElementById("paletteSidebar").classList.toggle("hidden");
+    const sidebar = document.getElementById("paletteSidebar");
+    sidebar.classList.toggle("hidden");
 }
 
-function switchMode(newMode) {
-    if (state.mode === "exam" && !state.exam.submitted && newMode !== "exam") {
-        showCustomModal(
-            "⚠️",
-            "Thoát chế độ Thi thử?",
-            "Bài thi thử hiện tại chưa nộp. Nếu rời khỏi chế độ này, kết quả bài thi sẽ không được lưu.",
-            [
-                { label: "Ở lại thi tiếp", cls: "px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm", fn: closeCustomModal },
-                { label: "Thoát", cls: "px-4 py-2 rounded-xl bg-rose-600 text-white font-semibold text-sm", fn: () => {
-                    closeCustomModal();
-                    clearInterval(state.exam.timerId);
-                    activateMode(newMode);
-                }}
-            ]
-        );
-        return;
+function openModal(id) {
+    const el = document.getElementById(id);
+    if (el) {
+        el.classList.remove("hidden");
+        el.classList.add("flex");
     }
-    activateMode(newMode);
 }
 
-function activateMode(newMode) {
-    state.mode = newMode;
-    const tabs = ["tabPractice", "tabExam", "tabQuick"];
-    tabs.forEach(id => {
-        const el = document.getElementById(id);
-        el.className = "flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
+function closeModal(id) {
+    const el = document.getElementById(id);
+    if (el) {
+        el.classList.add("hidden");
+        el.classList.remove("flex");
+    }
+}
+
+function showCustomDialog({ icon = "🎯", title = "Thông báo", body = "", actions = [] }) {
+    document.getElementById("modalIcon").textContent = icon;
+    document.getElementById("modalTitle").textContent = title;
+    document.getElementById("modalBody").innerHTML = body;
+    const actionBox = document.getElementById("modalActions");
+    actionBox.innerHTML = "";
+    actions.forEach(act => {
+        const btn = document.createElement("button");
+        btn.className = act.className || "px-4 py-2 rounded-xl bg-indigo-600 text-white font-semibold text-sm";
+        btn.textContent = act.label;
+        btn.onclick = () => {
+            closeModal("customModal");
+            if (act.onClick) act.onClick();
+        };
+        actionBox.appendChild(btn);
     });
-    const activeTabId = newMode === "practice" ? "tabPractice" : newMode === "exam" ? "tabExam" : "tabQuick";
-    document.getElementById(activeTabId).className = "flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-sm";
+    openModal("customModal");
+}
 
-    if (newMode === "exam") {
-        document.getElementById("practiceToolbar").classList.add("hidden");
-        document.getElementById("examActionBar").classList.remove("hidden");
-        document.getElementById("timerBox").classList.remove("hidden");
-        document.getElementById("timerBox").classList.add("flex");
-        state.currentPos = 0;
-        renderCurrentQuestion();
-        renderPalette();
-    } else {
-        clearInterval(state.exam.timerId);
-        document.getElementById("practiceToolbar").classList.remove("hidden");
-        document.getElementById("examActionBar").classList.add("hidden");
-        document.getElementById("timerBox").classList.add("hidden");
-        document.getElementById("timerBox").classList.remove("flex");
-        applyFilters(true);
+// ==========================================
+// 6. MATHJAX / KATEX RENDER HELPER
+// ==========================================
+function renderMath(targetEl) {
+    if (typeof renderMathInElement === "function" && targetEl) {
+        try {
+            renderMathInElement(targetEl, {
+                delimiters: [
+                    { left: "$$", right: "$$", display: true },
+                    { left: "$", right: "$", display: false }
+                ],
+                throwOnError: false
+            });
+        } catch (e) {
+            console.warn("KaTeX render warning:", e);
+        }
     }
 }
 
-function applyFilters(preserveQuestion = false) {
-    const prevQNum = (!preserveQuestion && state.filteredIndices.length > 0 && state.mode !== "exam")
-        ? QUESTIONS[state.filteredIndices[state.currentPos]]?.num
+// ==========================================
+// 7. FILTERING & NAVIGATION (PRACTICE / QUICK)
+// ==========================================
+function applyFilters() {
+    const searchVal = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+    const topicVal = document.getElementById("topicFilter").value;
+    const statusVal = document.getElementById("statusFilter").value;
+
+    document.getElementById("clearSearchBtn").classList.toggle("hidden", !searchVal);
+
+    const prevQNum = state.filteredIndices.length > 0 && QUESTIONS[state.filteredIndices[state.currentPos]]
+        ? QUESTIONS[state.filteredIndices[state.currentPos]].num
         : null;
 
-    const query = document.getElementById("searchInput").value.trim().toLowerCase();
-    const topic = document.getElementById("topicFilter").value;
-    const status = document.getElementById("statusFilter").value;
+    state.filteredIndices = [];
+    QUESTIONS.forEach((item, idx) => {
+        if (topicVal !== "all" && item.topic !== topicVal) return;
+        if (state.onlyDiagrams && !item.diagram) return;
 
-    document.getElementById("clearSearchBtn").classList.toggle("hidden", query.length === 0);
+        const record = state.saved[item.num];
+        const isBookmarked = state.bookmarks.includes(item.num);
 
-    state.filteredIndices = QUESTIONS.map((item, idx) => ({ item, idx }))
-        .filter(({ item }) => {
-            if (topic !== "all" && item.topic !== topic) return false;
-            if (state.onlyDiagrams && !item.diagram) return false;
+        if (statusVal === "unanswered" && record) return;
+        if (statusVal === "wrong" && (!record || record.isCorrect)) return;
+        if (statusVal === "correct" && (!record || !record.isCorrect)) return;
+        if (statusVal === "bookmarked" && !isBookmarked) return;
 
-            const rec = state.saved[item.num];
-            const isBookmarked = state.bookmarks.includes(item.num);
+        if (searchVal) {
+            const numMatch = String(item.num) === searchVal || `câu ${item.num}`.includes(searchVal);
+            const textMatch = item.q.toLowerCase().includes(searchVal) ||
+                item.options.some(opt => opt.toLowerCase().includes(searchVal)) ||
+                (item.exp && item.exp.toLowerCase().includes(searchVal));
+            if (!numMatch && !textMatch) return;
+        }
 
-            if (status === "unanswered" && rec) return false;
-            if (status === "wrong" && (!rec || rec.isCorrect)) return false;
-            if (status === "correct" && (!rec || !rec.isCorrect)) return false;
-            if (status === "bookmarked" && !isBookmarked) return false;
+        state.filteredIndices.push(idx);
+    });
 
-            if (query) {
-                const numStr = String(item.num);
-                const fullText = `câu ${numStr} ${item.q} ${item.options.join(" ")} ${item.exp}`.toLowerCase();
-                if (!fullText.includes(query)) return false;
-            }
-            return true;
-        })
-        .map(x => x.idx);
+    document.getElementById("filterSummaryText").textContent = `Hiển thị ${state.filteredIndices.length}/${QUESTIONS.length} câu`;
 
-    document.getElementById("filterSummaryText").textContent = `Hiển thị ${state.filteredIndices.length}/141 câu`;
-
-    if (prevQNum) {
-        const foundPos = state.filteredIndices.findIndex(idx => QUESTIONS[idx].num === prevQNum);
-        state.currentPos = foundPos >= 0 ? foundPos : 0;
-    } else if (state.currentPos >= state.filteredIndices.length) {
+    if (state.filteredIndices.length === 0) {
         state.currentPos = 0;
+        document.getElementById("emptyState").classList.remove("hidden");
+        document.getElementById("questionCard").classList.add("hidden");
+    } else {
+        document.getElementById("emptyState").classList.add("hidden");
+        document.getElementById("questionCard").classList.remove("hidden");
+        const foundNewPos = prevQNum !== null
+            ? state.filteredIndices.findIndex(idx => QUESTIONS[idx].num === prevQNum)
+            : -1;
+        state.currentPos = foundNewPos >= 0 ? foundNewPos : 0;
     }
 
-    renderCurrentQuestion();
-    renderPalette();
+    renderAll();
 }
 
 function clearSearch() {
@@ -3842,14 +2966,16 @@ function clearSearch() {
 }
 
 function filterWrongOnly() {
+    document.getElementById("topicFilter").value = "all";
     document.getElementById("statusFilter").value = "wrong";
+    state.onlyDiagrams = false;
     applyFilters();
 }
 
 function filterDiagramOnly() {
     state.onlyDiagrams = !state.onlyDiagrams;
     applyFilters();
-    showToast(state.onlyDiagrams ? "📐 Đang lọc các câu có hình vẽ sơ đồ mạch & dao động ký" : "Đã tắt lọc riêng câu có sơ đồ", "info");
+    showToast(state.onlyDiagrams ? "Đang lọc các câu có sơ đồ mạch / dao động ký" : "Đã tắt lọc riêng sơ đồ", "info");
 }
 
 function resetAllFilters() {
@@ -3860,156 +2986,80 @@ function resetAllFilters() {
     applyFilters();
 }
 
-function renderCurrentQuestion() {
-    const emptyEl = document.getElementById("emptyState");
-    const cardEl = document.getElementById("questionCard");
-
-    const listLen = state.mode === "exam" ? state.exam.questions.length : state.filteredIndices.length;
-
-    if (listLen === 0) {
-        emptyEl.classList.remove("hidden");
-        cardEl.classList.add("hidden");
-        return;
+function prevQuestion() {
+    if (state.currentPos > 0) {
+        state.currentPos--;
+        renderAll();
     }
-
-    emptyEl.classList.add("hidden");
-    cardEl.classList.remove("hidden");
-
-    // Trigger subtle entrance animation
-    cardEl.classList.remove("animate-card");
-    void cardEl.offsetWidth;
-    cardEl.classList.add("animate-card");
-
-    let qObj, userChoice, showSolution;
-
-    if (state.mode === "exam") {
-        qObj = state.exam.questions[state.currentPos];
-        userChoice = state.exam.answers[state.currentPos];
-        showSolution = state.exam.submitted;
-        document.getElementById("qBadge").textContent = `Câu ${state.currentPos + 1}/${listLen} (Đề gốc C.${qObj.num})`;
-    } else {
-        const realIdx = state.filteredIndices[state.currentPos];
-        qObj = QUESTIONS[realIdx];
-        const rec = state.saved[qObj.num];
-        userChoice = rec ? rec.selected : undefined;
-        showSolution = state.mode === "quick" ? true : (userChoice !== undefined);
-        document.getElementById("qBadge").textContent = `Câu ${qObj.num}`;
-    }
-
-    document.getElementById("qTopicTag").textContent = TOPIC_META[qObj.topic].short;
-    document.getElementById("qFixedTag").classList.toggle("hidden", !qObj.fixed);
-
-    // Bookmark status
-    const isBookmarked = state.bookmarks.includes(qObj.num);
-    document.getElementById("bookmarkIcon").textContent = isBookmarked ? "⭐" : "☆";
-    document.getElementById("bookmarkBtn").classList.toggle("text-amber-500", isBookmarked);
-
-    // Prompt
-    document.getElementById("qText").innerHTML = qObj.q;
-
-    // SVG Diagram
-    const diagEl = document.getElementById("qDiagram");
-    if (qObj.diagram && DIAGRAMS[qObj.diagram]) {
-        diagEl.innerHTML = DIAGRAMS[qObj.diagram];
-        diagEl.classList.remove("hidden");
-    } else {
-        diagEl.innerHTML = "";
-        diagEl.classList.add("hidden");
-    }
-
-    // Options
-    const letters = ["A", "B", "C", "D"];
-    const optionsContainer = document.getElementById("optionsContainer");
-    optionsContainer.innerHTML = "";
-
-    qObj.options.forEach((optText, idx) => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => selectOption(idx);
-
-        let baseClass = "w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition-all flex items-start gap-3 text-sm sm:text-[15px] cursor-pointer ";
-        let badgeClass = "w-7 h-7 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 mt-0.5 transition-colors ";
-
-        if (state.mode === "exam" && !state.exam.submitted) {
-            if (userChoice === idx) {
-                baseClass += "border-indigo-600 bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-950 dark:text-indigo-100 shadow-2xs";
-                badgeClass += "bg-indigo-600 text-white";
-            } else {
-                baseClass += "border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 bg-white/80 dark:bg-slate-800/70";
-                badgeClass += "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
-            }
-        } else if (showSolution) {
-            if (idx === qObj.ans) {
-                baseClass += "border-emerald-500 bg-emerald-50/90 dark:bg-emerald-950/50 text-emerald-950 dark:text-emerald-100 font-medium";
-                badgeClass += "bg-emerald-600 text-white";
-            } else if (userChoice === idx && idx !== qObj.ans) {
-                baseClass += "border-rose-500 bg-rose-50/90 dark:bg-rose-950/50 text-rose-950 dark:text-rose-100";
-                badgeClass += "bg-rose-600 text-white";
-            } else {
-                baseClass += "border-slate-200/70 dark:border-slate-800 opacity-65 bg-white/50 dark:bg-slate-900/40";
-                badgeClass += "bg-slate-100 dark:bg-slate-800 text-slate-500";
-            }
-        } else {
-            baseClass += "border-slate-200 dark:border-slate-700/80 hover:border-indigo-400 hover:bg-indigo-50/30 dark:hover:bg-slate-800 bg-white/80 dark:bg-slate-800/70";
-            badgeClass += "bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200";
-        }
-
-        btn.className = baseClass;
-        btn.innerHTML = `
-            <span class="${badgeClass}">${letters[idx]}</span>
-            <span class="flex-1 leading-relaxed">${optText}</span>
-        `;
-        optionsContainer.appendChild(btn);
-    });
-
-    // Explanation Box
-    const expBox = document.getElementById("explanationBox");
-    if (showSolution) {
-        expBox.classList.remove("hidden");
-        document.getElementById("explanationText").innerHTML = `
-            <div><strong>Đáp án đúng: ${letters[qObj.ans]}</strong></div>
-            <div>${qObj.exp}</div>
-        `;
-    } else {
-        expBox.classList.add("hidden");
-    }
-
-    // Prev/Next Buttons
-    document.getElementById("prevBtn").disabled = state.currentPos <= 0;
-    document.getElementById("nextBtn").disabled = state.currentPos >= listLen - 1;
-    document.getElementById("mobileProgressBadge").textContent = `${state.currentPos + 1}/${listLen}`;
-
-    renderMath();
 }
 
-function selectOption(idx) {
-    if (state.mode === "quick") return;
+function nextQuestion() {
+    const total = state.mode === "exam" ? state.exam.questions.length : state.filteredIndices.length;
+    if (state.currentPos < total - 1) {
+        state.currentPos++;
+        renderAll();
+    }
+}
+
+function jumpToPos(pos) {
+    state.currentPos = pos;
+    renderAll();
+    const sidebar = document.getElementById("paletteSidebar");
+    if (!sidebar.classList.contains("hidden") && window.innerWidth < 1024) {
+        sidebar.classList.add("hidden");
+    }
+}
+
+function toggleBookmark() {
+    const qObj = getCurrentQuestionObject();
+    if (!qObj) return;
+    const idx = state.bookmarks.indexOf(qObj.num);
+    if (idx >= 0) {
+        state.bookmarks.splice(idx, 1);
+        showToast(`Đã bỏ đánh dấu Câu ${qObj.num}`, "info");
+    } else {
+        state.bookmarks.push(qObj.num);
+        showToast(`Đã đánh dấu sao Câu ${qObj.num} ⭐`, "warning");
+    }
+    saveState();
+    renderAll();
+}
+
+function getCurrentQuestionObject() {
+    if (state.mode === "exam") {
+        return state.exam.questions[state.currentPos] || null;
+    }
+    const realIdx = state.filteredIndices[state.currentPos];
+    return realIdx !== undefined ? QUESTIONS[realIdx] : null;
+}
+
+// ==========================================
+// 8. ANSWER SELECTION & EXAM LOGIC
+// ==========================================
+function selectOption(optIdx) {
+    const qObj = getCurrentQuestionObject();
+    if (!qObj) return;
 
     if (state.mode === "exam") {
         if (state.exam.submitted) return;
-        state.exam.answers[state.currentPos] = idx;
-        updateExamProgressBar();
-        renderCurrentQuestion();
-        renderPalette();
+        state.exam.answers[state.currentPos] = optIdx;
+        renderAll();
         return;
     }
 
-    // Practice Mode
-    const realIdx = state.filteredIndices[state.currentPos];
-    const qObj = QUESTIONS[realIdx];
-    const isCorrect = (idx === qObj.ans);
-    const prevRec = state.saved[qObj.num];
+    if (state.mode === "quick") return;
 
-    state.saved[qObj.num] = { selected: idx, isCorrect };
+    const isCorrect = optIdx === qObj.ans;
+    const prevRecord = state.saved[qObj.num];
+    state.saved[qObj.num] = { selected: optIdx, isCorrect };
 
-    // Update Streak only on newly answered or changed status
-    if (!prevRec || prevRec.isCorrect !== isCorrect) {
+    if (!prevRecord || prevRecord.selected !== optIdx) {
         if (isCorrect) {
-            state.streak += 1;
+            state.streak++;
             if (state.streak > state.bestStreak) state.bestStreak = state.streak;
             if (state.streak > 0 && state.streak % 5 === 0 && typeof confetti === "function") {
                 confetti({ particleCount: 55, spread: 60, origin: { y: 0.7 } });
-                showToast(`🔥 Tuyệt vời! Chuỗi ${state.streak} câu trả lời đúng liên tiếp!`, "success");
+                showToast(`🔥 Tuyệt vời! Chuỗi ${state.streak} câu đúng liên tiếp!`, "success");
             }
         } else {
             state.streak = 0;
@@ -4017,341 +3067,414 @@ function selectOption(idx) {
     }
 
     saveState();
-    updateAnalyticsKPIs();
-    renderCurrentQuestion();
-    renderPalette();
+    renderAll();
 }
 
-function prevQuestion() {
-    if (state.currentPos > 0) {
-        state.currentPos--;
-        renderCurrentQuestion();
-        renderPalette();
-    }
-}
-
-function nextQuestion() {
-    const maxLen = state.mode === "exam" ? state.exam.questions.length : state.filteredIndices.length;
-    if (state.currentPos < maxLen - 1) {
-        state.currentPos++;
-        renderCurrentQuestion();
-        renderPalette();
-    }
-}
-
-function jumpToPos(pos) {
-    state.currentPos = pos;
-    renderCurrentQuestion();
-    renderPalette();
-    if (window.innerWidth < 1024) {
-        document.getElementById("paletteSidebar").classList.add("hidden");
-    }
-}
-
-function toggleBookmark() {
-    let qObj;
-    if (state.mode === "exam") {
-        qObj = state.exam.questions[state.currentPos];
-    } else {
-        if (state.filteredIndices.length === 0) return;
-        qObj = QUESTIONS[state.filteredIndices[state.currentPos]];
-    }
-    const idx = state.bookmarks.indexOf(qObj.num);
-    if (idx >= 0) {
-        state.bookmarks.splice(idx, 1);
-    } else {
-        state.bookmarks.push(qObj.num);
-    }
-    saveState();
-    renderCurrentQuestion();
-    renderPalette();
-}
-
-function renderPalette() {
-    const grid = document.getElementById("paletteGrid");
-    grid.innerHTML = "";
-
-    if (state.mode === "exam") {
-        state.exam.questions.forEach((q, idx) => {
-            const btn = document.createElement("button");
-            btn.type = "button";
-            btn.onclick = () => jumpToPos(idx);
-
-            const ans = state.exam.answers[idx];
-            const isCurrent = idx === state.currentPos;
-            const isBookmarked = state.bookmarks.includes(q.num);
-
-            let cls = "relative h-9 rounded-xl font-bold text-xs transition flex items-center justify-center border ";
-            if (state.exam.submitted) {
-                if (ans === q.ans) cls += "bg-emerald-500 text-white border-emerald-600";
-                else if (ans !== undefined) cls += "bg-rose-500 text-white border-rose-600";
-                else cls += "bg-slate-100 dark:bg-slate-800 text-slate-500 border-slate-200 dark:border-slate-700";
-            } else {
-                if (ans !== undefined) cls += "bg-indigo-600 text-white border-indigo-600";
-                else cls += "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400";
-            }
-            if (isCurrent) cls += " ring-2 ring-amber-400 ring-offset-1 dark:ring-offset-slate-900";
-
-            btn.className = cls;
-            btn.innerHTML = `${idx + 1}${isBookmarked ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400"></span>' : ''}`;
-            grid.appendChild(btn);
+function switchMode(newMode) {
+    if (state.mode === "exam" && !state.exam.submitted && newMode !== "exam") {
+        showCustomDialog({
+            icon: "⚠️",
+            title: "Thoát chế độ Thi thử?",
+            body: "Bài thi thử hiện tại chưa nộp sẽ không được tính điểm. Bạn có chắc muốn chuyển chế độ?",
+            actions: [
+                { label: "Ở lại thi", className: "px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm" },
+                {
+                    label: "Thoát chế độ thi",
+                    className: "px-4 py-2 rounded-xl bg-rose-600 text-white font-semibold text-sm",
+                    onClick: () => {
+                        stopExamTimer();
+                        applyModeUI(newMode);
+                    }
+                }
+            ]
         });
         return;
     }
-
-    state.filteredIndices.forEach((realIdx, pos) => {
-        const q = QUESTIONS[realIdx];
-        const rec = state.saved[q.num];
-        const isCurrent = pos === state.currentPos;
-        const isBookmarked = state.bookmarks.includes(q.num);
-
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.onclick = () => jumpToPos(pos);
-
-        let cls = "relative h-9 rounded-xl font-bold text-xs transition flex items-center justify-center border ";
-        if (rec) {
-            if (rec.isCorrect) cls += "bg-emerald-500 text-white border-emerald-600";
-            else cls += "bg-rose-500 text-white border-rose-600";
-        } else {
-            cls += "bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400";
-        }
-        if (isCurrent) cls += " ring-2 ring-indigo-500 ring-offset-1 dark:ring-offset-slate-900";
-
-        btn.className = cls;
-        btn.innerHTML = `${q.num}${isBookmarked ? '<span class="absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400"></span>' : ''}`;
-        grid.appendChild(btn);
-    });
+    stopExamTimer();
+    applyModeUI(newMode);
 }
 
-function updateAnalyticsKPIs() {
-    const total = QUESTIONS.length;
-    let correct = 0;
-    let wrong = 0;
+function applyModeUI(newMode) {
+    state.mode = newMode;
+    const tabPractice = document.getElementById("tabPractice");
+    const tabExam = document.getElementById("tabExam");
+    const tabQuick = document.getElementById("tabQuick");
 
-    QUESTIONS.forEach(q => {
-        const rec = state.saved[q.num];
-        if (rec) {
-            if (rec.isCorrect) correct++;
-            else wrong++;
-        }
-    });
+    const activeClass = "flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 bg-indigo-600 text-white shadow-sm";
+    const inactiveClass = "flex-1 py-2.5 px-3 rounded-xl font-semibold text-xs sm:text-sm transition flex items-center justify-center gap-1.5 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800";
 
-    const answered = correct + wrong;
-    const unanswered = total - answered;
-    const pct = Math.round((answered / total) * 100);
-    const acc = answered > 0 ? Math.round((correct / answered) * 100) : null;
+    tabPractice.className = newMode === "practice" ? activeClass : inactiveClass;
+    tabExam.className = newMode === "exam" ? activeClass : inactiveClass;
+    tabQuick.className = newMode === "quick" ? activeClass : inactiveClass;
 
-    document.getElementById("statCorrect").textContent = correct;
-    document.getElementById("statWrong").textContent = wrong;
-    document.getElementById("statUnanswered").textContent = unanswered;
-    document.getElementById("wrongPillCount").textContent = wrong;
+    document.getElementById("practiceToolbar").classList.toggle("hidden", newMode === "exam");
+    document.getElementById("examActionBar").classList.toggle("hidden", newMode !== "exam");
+    document.getElementById("timerBox").classList.toggle("hidden", newMode !== "exam");
+    if (newMode === "exam") document.getElementById("timerBox").classList.add("flex");
 
-    document.getElementById("kpiProgressText").textContent = `${pct}%`;
-    document.getElementById("kpiProgressBar").style.width = `${pct}%`;
-    document.getElementById("kpiDoneCount").textContent = `${answered}/${total} câu`;
-    document.getElementById("kpiAccuracy").textContent = acc !== null ? `${acc}%` : "--%";
-    document.getElementById("kpiStreak").textContent = state.streak;
-    document.getElementById("kpiBestStreak").textContent = `Kỷ lục: ${state.bestStreak}`;
+    if (newMode !== "exam") {
+        applyFilters();
+    } else {
+        state.currentPos = 0;
+        document.getElementById("emptyState").classList.add("hidden");
+        document.getElementById("questionCard").classList.remove("hidden");
+        renderAll();
+    }
 }
 
-// ==========================================
-// 6. EXAM SIMULATION MODE
-// ==========================================
 function openExamSetupModal() {
-    document.getElementById("examSetupModal").classList.remove("hidden");
-    document.getElementById("examSetupModal").classList.add("flex");
+    openModal("examSetupModal");
 }
 
-function closeModal(id) {
-    document.getElementById(id).classList.add("hidden");
-    document.getElementById(id).classList.remove("flex");
+function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
 }
 
 function startExamMode() {
     closeModal("examSetupModal");
-    const count = parseInt(document.getElementById("examCountSelect").value, 10);
-    const minutesMap = { 30: 30, 40: 45, 60: 60, 141: 90 };
-    const seconds = (minutesMap[count] || 45) * 60;
+    const count = parseInt(document.getElementById("examCountSelect").value, 10) || 40;
+    const timeMap = { 30: 30 * 60, 40: 45 * 60, 60: 60 * 60, 141: 90 * 60 };
 
-    // Shuffle questions and shuffle options A/B/C/D
-    const shuffled = [...QUESTIONS].sort(() => Math.random() - 0.5).slice(0, count).map(q => {
-        const indexedOpts = q.options.map((text, idx) => ({ text, isAns: idx === q.ans }));
-        indexedOpts.sort(() => Math.random() - 0.5);
+    const picked = shuffleArray(QUESTIONS).slice(0, count).map(q => {
+        const indexedOpts = q.options.map((text, idx) => ({ text, isTarget: idx === q.ans }));
+        const shuffledOpts = shuffleArray(indexedOpts);
         return {
             ...q,
-            options: indexedOpts.map(o => o.text),
-            ans: indexedOpts.findIndex(o => o.isAns)
+            options: shuffledOpts.map(o => o.text),
+            ans: shuffledOpts.findIndex(o => o.isTarget)
         };
     });
 
-    clearInterval(state.exam.timerId);
     state.exam = {
-        questions: shuffled,
+        questions: picked,
         answers: {},
         submitted: false,
-        secondsLeft: seconds,
+        secondsLeft: timeMap[count] || 2700,
         timerId: null
     };
 
     document.getElementById("examTotalCount").textContent = count;
     document.getElementById("submitExamBtn").disabled = false;
     document.getElementById("submitExamBtn").textContent = "Nộp bài & Chấm điểm";
-    updateExamProgressBar();
-    updateTimerDisplay();
 
+    applyModeUI("exam");
+    startExamTimer();
+    showToast(`Bắt đầu bài thi thử ${count} câu. Chúc bạn làm bài tốt!`, "info");
+}
+
+function startExamTimer() {
+    stopExamTimer();
+    updateTimerDisplay();
     state.exam.timerId = setInterval(() => {
         state.exam.secondsLeft--;
         updateTimerDisplay();
         if (state.exam.secondsLeft <= 0) {
-            clearInterval(state.exam.timerId);
-            submitExam(true);
+            stopExamTimer();
+            gradeExam(true);
         }
     }, 1000);
+}
 
-    activateMode("exam");
+function stopExamTimer() {
+    if (state.exam.timerId) {
+        clearInterval(state.exam.timerId);
+        state.exam.timerId = null;
+    }
 }
 
 function updateTimerDisplay() {
-    const m = Math.floor(state.exam.secondsLeft / 60);
-    const s = state.exam.secondsLeft % 60;
-    document.getElementById("timerText").textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-}
-
-function updateExamProgressBar() {
-    const answered = Object.keys(state.exam.answers).length;
-    document.getElementById("examAnsweredCount").textContent = answered;
+    const sec = Math.max(0, state.exam.secondsLeft);
+    const m = String(Math.floor(sec / 60)).padStart(2, "0");
+    const s = String(sec % 60).padStart(2, "0");
+    document.getElementById("timerText").textContent = `${m}:${s}`;
 }
 
 function confirmSubmitExam() {
+    if (state.exam.submitted) return;
     const total = state.exam.questions.length;
     const answered = Object.keys(state.exam.answers).length;
-    const msg = answered < total
-        ? `Bạn mới hoàn thành <strong>${answered}/${total}</strong> câu. Bạn vẫn muốn nộp bài ngay bây giờ?`
-        : `Bạn đã hoàn thành tất cả <strong>${total}/${total}</strong> câu. Xác nhận nộp bài và chấm điểm?`;
-
-    showCustomModal(
-        "📝",
-        "Xác nhận nộp bài thi thử",
-        msg,
-        [
-            { label: "Làm tiếp", cls: "px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm", fn: closeCustomModal },
-            { label: "Nộp bài ngay", cls: "px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm", fn: () => {
-                closeCustomModal();
-                submitExam(false);
-            }}
+    showCustomDialog({
+        icon: "📝",
+        title: "Xác nhận nộp bài thi?",
+        body: `Bạn đã trả lời <strong>${answered}/${total}</strong> câu hỏi. Sau khi nộp bài, hệ thống sẽ chấm điểm và hiển thị lời giải chi tiết.`,
+        actions: [
+            { label: "Tiếp tục làm", className: "px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm" },
+            { label: "Nộp bài ngay", className: "px-5 py-2 rounded-xl bg-emerald-600 text-white font-bold text-sm", onClick: () => gradeExam(false) }
         ]
-    );
+    });
 }
 
-function submitExam(autoTimeUp) {
-    clearInterval(state.exam.timerId);
+function gradeExam(isTimeUp) {
+    stopExamTimer();
     state.exam.submitted = true;
-    document.getElementById("submitExamBtn").disabled = true;
-    document.getElementById("submitExamBtn").textContent = "Đã nộp bài";
-
     const total = state.exam.questions.length;
-    let correct = 0;
+    let correctCount = 0;
 
     state.exam.questions.forEach((q, idx) => {
         const userAns = state.exam.answers[idx];
-        const isCorrect = (userAns === q.ans);
-        if (isCorrect) correct++;
-
+        const isRight = userAns === q.ans;
+        if (isRight) correctCount++;
         if (userAns !== undefined) {
-            // Map shuffled choice back to original question option index for persistent tracking
-            const chosenText = q.options[userAns];
-            const origQ = QUESTIONS.find(item => item.num === q.num);
-            const origOptIdx = origQ ? origQ.options.indexOf(chosenText) : -1;
-            if (origOptIdx >= 0) {
-                state.saved[q.num] = { selected: origOptIdx, isCorrect };
-            }
+            state.saved[q.num] = { selected: userAns, isCorrect: isRight };
         }
     });
 
     saveState();
-    updateAnalyticsKPIs();
-    renderCurrentQuestion();
-    renderPalette();
+    const score10 = ((correctCount / total) * 10).toFixed(2);
+    document.getElementById("submitExamBtn").disabled = true;
+    document.getElementById("submitExamBtn").textContent = `Điểm: ${score10}/10 (${correctCount}/${total})`;
 
-    const score10 = ((correct / total) * 10).toFixed(2);
-    if (parseFloat(score10) >= 8.0 && typeof confetti === "function") {
+    if (parseFloat(score10) >= 8 && typeof confetti === "function") {
         confetti({ particleCount: 90, spread: 75, origin: { y: 0.6 } });
     }
 
-    showCustomModal(
-        parseFloat(score10) >= 5 ? "🎉" : "📚",
-        autoTimeUp ? "Hết giờ làm bài!" : "Kết quả bài thi thử",
-        `<div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 my-2">${score10} / 10 điểm</div>
-         <p>Số câu trả lời đúng: <strong>${correct}/${total}</strong> câu (${Math.round((correct / total) * 100)}%).</p>
-         <p class="text-xs text-slate-400 mt-1">Bạn có thể bấm vào từng ô trên Bảng điều hướng để xem lời giải chi tiết.</p>`,
-        [
-            { label: "Xem chi tiết bài làm", cls: "px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm", fn: closeCustomModal }
+    showCustomDialog({
+        icon: parseFloat(score10) >= 5 ? "🎉" : "📚",
+        title: isTimeUp ? "Hết giờ làm bài!" : "Kết quả bài thi thử",
+        body: `
+            <div class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400 my-2">${score10} / 10 điểm</div>
+            <p>Số câu trả lời đúng: <strong class="text-emerald-600">${correctCount}</strong> / <strong>${total}</strong> câu</p>
+            <p class="text-xs text-slate-500 mt-2">Bạn có thể bấm vào từng ô câu hỏi bên phải để xem lại đáp án đúng và công thức giải chi tiết.</p>
+        `,
+        actions: [
+            { label: "Xem lại bài làm", className: "px-5 py-2.5 rounded-xl bg-indigo-600 text-white font-bold text-sm" }
         ]
-    );
+    });
+
+    renderAll();
 }
 
 // ==========================================
-// 7. TOPIC ANALYTICS, JSON BACKUP & MODALS
+// 9. RENDER UI (CARD, PALETTE, ANALYTICS)
+// ==========================================
+function renderAll() {
+    updateAnalyticsKPIs();
+    renderPalette();
+    renderQuestionCard();
+}
+
+function updateAnalyticsKPIs() {
+    const total = QUESTIONS.length;
+    const records = Object.values(state.saved);
+    const done = records.length;
+    const correct = records.filter(r => r.isCorrect).length;
+    const wrong = done - correct;
+
+    const pct = Math.round((done / total) * 100);
+    document.getElementById("kpiProgressText").textContent = `${pct}%`;
+    document.getElementById("kpiProgressBar").style.width = `${pct}%`;
+    document.getElementById("kpiDoneCount").textContent = `${done}/${total} câu`;
+
+    document.getElementById("kpiAccuracy").textContent = done > 0 ? `${Math.round((correct / done) * 100)}%` : "--%";
+    document.getElementById("kpiStreak").textContent = state.streak;
+    document.getElementById("kpiBestStreak").textContent = `Kỷ lục: ${state.bestStreak}`;
+
+    document.getElementById("statCorrect").textContent = correct;
+    document.getElementById("statWrong").textContent = wrong;
+    document.getElementById("statUnanswered").textContent = total - done;
+    document.getElementById("wrongPillCount").textContent = wrong;
+}
+
+function renderPalette() {
+    const grid = document.getElementById("paletteGrid");
+    grid.innerHTML = "";
+
+    const list = state.mode === "exam"
+        ? state.exam.questions.map((q, i) => ({ q, pos: i }))
+        : state.filteredIndices.map((realIdx, i) => ({ q: QUESTIONS[realIdx], pos: i }));
+
+    const totalCount = list.length;
+    document.getElementById("mobileProgressBadge").textContent = totalCount > 0 ? `${state.currentPos + 1}/${totalCount}` : "0/0";
+
+    if (state.mode === "exam") {
+        document.getElementById("examAnsweredCount").textContent = Object.keys(state.exam.answers).length;
+    }
+
+    list.forEach(({ q, pos }) => {
+        const btn = document.createElement("button");
+        const isCurrent = pos === state.currentPos;
+        const isBookmarked = state.bookmarks.includes(q.num);
+
+        let bgClass = "bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border-transparent";
+
+        if (state.mode === "exam") {
+            const ans = state.exam.answers[pos];
+            if (!state.exam.submitted) {
+                if (ans !== undefined) {
+                    bgClass = "bg-indigo-600 text-white border-indigo-600";
+                }
+            } else {
+                if (ans === q.ans) bgClass = "bg-emerald-500 text-white border-emerald-500";
+                else if (ans !== undefined) bgClass = "bg-rose-500 text-white border-rose-500";
+            }
+        } else {
+            const rec = state.saved[q.num];
+            if (rec) {
+                bgClass = rec.isCorrect
+                    ? "bg-emerald-500 text-white border-emerald-500"
+                    : "bg-rose-500 text-white border-rose-500";
+            }
+        }
+
+        const ringClass = isCurrent ? "ring-2 ring-indigo-500 ring-offset-2 dark:ring-offset-slate-900 scale-105 font-extrabold" : "font-semibold";
+        btn.className = `relative h-9 rounded-xl border text-xs transition flex items-center justify-center ${bgClass} ${ringClass}`;
+        btn.textContent = q.num;
+        btn.onclick = () => jumpToPos(pos);
+
+        if (isBookmarked) {
+            const dot = document.createElement("span");
+            dot.className = "absolute -top-1 -right-1 w-2.5 h-2.5 rounded-full bg-amber-400 border border-white dark:border-slate-900";
+            btn.appendChild(dot);
+        }
+
+        grid.appendChild(btn);
+    });
+}
+
+function renderQuestionCard() {
+    const qObj = getCurrentQuestionObject();
+    if (!qObj) return;
+
+    const total = state.mode === "exam" ? state.exam.questions.length : state.filteredIndices.length;
+    document.getElementById("prevBtn").disabled = state.currentPos <= 0;
+    document.getElementById("nextBtn").disabled = state.currentPos >= total - 1;
+
+    document.getElementById("qBadge").textContent = state.mode === "exam"
+        ? `Câu ${state.currentPos + 1}/${total} (Gốc: C${qObj.num})`
+        : `Câu ${qObj.num}`;
+    document.getElementById("qTopicTag").textContent = TOPIC_META[qObj.topic]?.short || qObj.topic;
+    document.getElementById("qFixedTag").classList.toggle("hidden", !qObj.fixed);
+
+    const isBookmarked = state.bookmarks.includes(qObj.num);
+    document.getElementById("bookmarkIcon").textContent = isBookmarked ? "⭐" : "☆";
+
+    const qTextEl = document.getElementById("qText");
+    qTextEl.innerHTML = qObj.q;
+
+    const diagramBox = document.getElementById("qDiagram");
+    if (qObj.diagram && DIAGRAMS[qObj.diagram]) {
+        diagramBox.innerHTML = DIAGRAMS[qObj.diagram];
+        diagramBox.classList.remove("hidden");
+    } else {
+        diagramBox.innerHTML = "";
+        diagramBox.classList.add("hidden");
+    }
+
+    const optionsBox = document.getElementById("optionsContainer");
+    optionsBox.innerHTML = "";
+
+    let selectedIdx = null;
+    let revealAnswer = false;
+
+    if (state.mode === "exam") {
+        selectedIdx = state.exam.answers[state.currentPos] !== undefined ? state.exam.answers[state.currentPos] : null;
+        revealAnswer = state.exam.submitted;
+    } else if (state.mode === "quick") {
+        revealAnswer = true;
+    } else {
+        const rec = state.saved[qObj.num];
+        if (rec) {
+            selectedIdx = rec.selected;
+            revealAnswer = true;
+        }
+    }
+
+    const letters = ["A", "B", "C", "D"];
+    qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        let cardStyle = "bg-white hover:bg-slate-50 dark:bg-slate-900/70 dark:hover:bg-slate-800/90 border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-100";
+        let badgeStyle = "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300";
+
+        if (state.mode === "exam" && !revealAnswer) {
+            if (selectedIdx === idx) {
+                cardStyle = "bg-indigo-50/90 dark:bg-indigo-950/60 border-indigo-500 text-indigo-950 dark:text-indigo-100 shadow-xs";
+                badgeStyle = "bg-indigo-600 text-white";
+            }
+        } else if (revealAnswer) {
+            if (idx === qObj.ans) {
+                cardStyle = "bg-emerald-50/95 dark:bg-emerald-950/50 border-emerald-500 text-emerald-950 dark:text-emerald-100 font-medium";
+                badgeStyle = "bg-emerald-600 text-white";
+            } else if (selectedIdx === idx && idx !== qObj.ans) {
+                cardStyle = "bg-rose-50/95 dark:bg-rose-950/50 border-rose-500 text-rose-950 dark:text-rose-100";
+                badgeStyle = "bg-rose-600 text-white";
+            }
+        }
+
+        btn.className = `w-full text-left p-3.5 sm:p-4 rounded-2xl border-2 transition flex items-start gap-3 ${cardStyle}`;
+        btn.onclick = () => selectOption(idx);
+        btn.innerHTML = `
+            <span class="w-7 h-7 rounded-xl font-bold text-xs flex items-center justify-center shrink-0 mt-0.5 ${badgeStyle}">${letters[idx]}</span>
+            <span class="flex-1 text-sm sm:text-[15px] leading-relaxed">${optText}</span>
+            ${revealAnswer && idx === qObj.ans ? '<span class="text-emerald-600 dark:text-emerald-400 font-bold text-base shrink-0">✓</span>' : ''}
+            ${revealAnswer && selectedIdx === idx && idx !== qObj.ans ? '<span class="text-rose-600 dark:text-rose-400 font-bold text-base shrink-0">✕</span>' : ''}
+        `;
+        optionsBox.appendChild(btn);
+    });
+
+    const expBox = document.getElementById("explanationBox");
+    const expText = document.getElementById("explanationText");
+    if (revealAnswer && qObj.exp) {
+        expText.innerHTML = `<div><strong>Đáp án đúng: ${letters[qObj.ans]}</strong></div><div>${qObj.exp}</div>`;
+        expBox.classList.remove("hidden");
+    } else {
+        expBox.classList.add("hidden");
+    }
+
+    renderMath(document.getElementById("questionCard"));
+}
+
+// ==========================================
+// 10. TOPIC BREAKDOWN & JSON BACKUP
 // ==========================================
 function openStatsModal() {
     const container = document.getElementById("topicBreakdownList");
     container.innerHTML = "";
 
-    Object.keys(TOPIC_META).forEach(key => {
+    Object.entries(TOPIC_META).forEach(([key, meta]) => {
         const topicQs = QUESTIONS.filter(q => q.topic === key);
-        const total = topicQs.length;
-        let correct = 0;
-        let wrong = 0;
+        const doneQs = topicQs.filter(q => state.saved[q.num]);
+        const rightQs = doneQs.filter(q => state.saved[q.num].isCorrect);
+        const acc = doneQs.length > 0 ? Math.round((rightQs.length / doneQs.length) * 100) : 0;
 
-        topicQs.forEach(q => {
-            const rec = state.saved[q.num];
-            if (rec) {
-                if (rec.isCorrect) correct++;
-                else wrong++;
-            }
-        });
-
-        const pct = Math.round((correct / total) * 100);
         const row = document.createElement("div");
         row.className = "p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700";
         row.innerHTML = `
             <div class="flex items-center justify-between text-xs sm:text-sm font-bold mb-1.5">
-                <span>${TOPIC_META[key].name}</span>
-                <span class="text-indigo-600 dark:text-indigo-400">${correct}/${total} đúng (${pct}%)</span>
+                <span>${meta.name}</span>
+                <span class="text-indigo-600 dark:text-indigo-400">${rightQs.length}/${topicQs.length} đúng (${acc}%)</span>
             </div>
-            <div class="w-full h-2.5 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden mb-1.5">
-                <div class="h-full bg-emerald-500 rounded-full transition-all" style="width: ${pct}%"></div>
-            </div>
-            <div class="flex items-center justify-between text-[11px] text-slate-500 dark:text-slate-400">
-                <span>Đúng: ${correct} • Sai: ${wrong} • Chưa làm: ${total - correct - wrong}</span>
-                <button onclick="closeModal('statsModal'); document.getElementById('topicFilter').value='${key}'; applyFilters();" class="text-indigo-600 dark:text-indigo-400 font-semibold hover:underline">Luyện chuyên đề này →</button>
+            <div class="w-full h-2 rounded-full bg-slate-200 dark:bg-slate-700 overflow-hidden">
+                <div class="h-full bg-emerald-500 rounded-full transition-all duration-300" style="width: ${Math.round((rightQs.length / topicQs.length) * 100)}%"></div>
             </div>
         `;
         container.appendChild(row);
     });
 
-    document.getElementById("statsModal").classList.remove("hidden");
-    document.getElementById("statsModal").classList.add("flex");
+    openModal("statsModal");
 }
 
 function exportProgressJson() {
-    const data = {
-        app: "KTĐL Studio",
+    const payload = {
+        app: "KTDL_Studio",
         exportedAt: new Date().toISOString(),
         saved: state.saved,
         bookmarks: state.bookmarks,
         streak: state.streak,
         bestStreak: state.bestStreak
     };
-    const blob = new Blob([JSON.stringify(data, null, 2)], { type: "application/json" });
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
     const url = URL.createObjectURL(blob);
     const a = document.createElement("a");
     a.href = url;
     a.download = `ktdl_tiendo_${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(url);
-    showToast("📤 Đã xuất file sao lưu tiến độ JSON thành công!", "success");
+    showToast("Đã xuất file tiến độ JSON thành công!", "success");
 }
 
 function triggerImportJson() {
@@ -4364,103 +3487,74 @@ function handleImportJson(event) {
     const reader = new FileReader();
     reader.onload = (e) => {
         try {
-            const parsed = JSON.parse(e.target.result);
-            if (parsed && typeof parsed.saved === "object") {
-                state.saved = parsed.saved;
-                state.bookmarks = Array.isArray(parsed.bookmarks) ? parsed.bookmarks : [];
-                state.streak = parsed.streak || 0;
-                state.bestStreak = parsed.bestStreak || 0;
+            const data = JSON.parse(e.target.result);
+            if (data && typeof data.saved === "object") {
+                state.saved = data.saved || {};
+                state.bookmarks = Array.isArray(data.bookmarks) ? data.bookmarks : [];
+                state.streak = data.streak || 0;
+                state.bestStreak = data.bestStreak || 0;
                 saveState();
-                updateAnalyticsKPIs();
-                applyFilters(true);
-                showToast("📥 Đã khôi phục tiến độ ôn tập từ file JSON!", "success");
+                applyFilters();
+                showToast("Đã khôi phục tiến độ học tập từ file JSON!", "success");
             } else {
-                showToast("❌ File JSON không đúng định dạng dữ liệu KTĐL Studio.", "error");
+                showToast("File JSON không hợp lệ.", "error");
             }
         } catch (err) {
-            showToast("❌ Lỗi đọc file JSON.", "error");
+            showToast("Lỗi đọc file JSON.", "error");
         }
+        event.target.value = "";
     };
     reader.readAsText(file);
-    event.target.value = "";
 }
 
 function openResetConfirm() {
-    showCustomModal(
-        "🗑️",
-        "Đặt lại toàn bộ tiến độ?",
-        "Tất cả lịch sử câu đúng, câu sai, chuỗi Streak và dấu sao sẽ bị xóa sạch để bắt đầu lại từ đầu.",
-        [
-            { label: "Hủy", cls: "px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 font-semibold text-sm", fn: closeCustomModal },
-            { label: "Xóa tiến độ", cls: "px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm", fn: () => {
-                state.saved = {};
-                state.bookmarks = [];
-                state.streak = 0;
-                saveState();
-                updateAnalyticsKPIs();
-                applyFilters();
-                closeCustomModal();
-                showToast("🗑️ Đã đặt lại toàn bộ tiến độ ôn tập.", "info");
-            }}
+    showCustomDialog({
+        icon: "🗑️",
+        title: "Xóa toàn bộ tiến độ ôn tập?",
+        body: "Toàn bộ lịch sử đúng/sai, chuỗi Streak và các câu đánh dấu sao sẽ bị xóa về mặc định.",
+        actions: [
+            { label: "Hủy", className: "px-4 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm" },
+            {
+                label: "Xóa tiến độ",
+                className: "px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-sm",
+                onClick: () => {
+                    state.saved = {};
+                    state.bookmarks = [];
+                    state.streak = 0;
+                    state.bestStreak = 0;
+                    saveState();
+                    applyFilters();
+                    showToast("Đã đặt lại toàn bộ tiến độ về 0.", "info");
+                }
+            }
         ]
-    );
-}
-
-function showCustomModal(icon, title, bodyHtml, actions) {
-    document.getElementById("modalIcon").textContent = icon;
-    document.getElementById("modalTitle").textContent = title;
-    document.getElementById("modalBody").innerHTML = bodyHtml;
-
-    const actContainer = document.getElementById("modalActions");
-    actContainer.innerHTML = "";
-    actions.forEach(act => {
-        const btn = document.createElement("button");
-        btn.type = "button";
-        btn.className = act.cls;
-        btn.textContent = act.label;
-        btn.onclick = act.fn;
-        actContainer.appendChild(btn);
     });
-
-    document.getElementById("customModal").classList.remove("hidden");
-    document.getElementById("customModal").classList.add("flex");
 }
 
-function closeCustomModal() {
-    document.getElementById("customModal").classList.add("hidden");
-    document.getElementById("customModal").classList.remove("flex");
-}
-
-function renderMath() {
-    if (window.renderMathInElement) {
-        renderMathInElement(document.body, {
-            delimiters: [
-                { left: "$$", right: "$$", display: true },
-                { left: "$", right: "$", display: false }
-            ],
-            throwOnError: false
-        });
-    }
-}
-
-// Keyboard Shortcuts
+// ==========================================
+// 11. KEYBOARD SHORTCUTS & INIT
+// ==========================================
 document.addEventListener("keydown", (e) => {
-    if (e.target.tagName === "INPUT" || e.target.tagName === "SELECT") return;
-    if (e.key === "ArrowLeft") prevQuestion();
-    else if (e.key === "ArrowRight") nextQuestion();
-    else if (e.key.toLowerCase() === "f") toggleBookmark();
-    else if (["1", "a", "A"].includes(e.key)) selectOption(0);
-    else if (["2", "b", "B"].includes(e.key)) selectOption(1);
-    else if (["3", "c", "C"].includes(e.key)) selectOption(2);
-    else if (["4", "d", "D"].includes(e.key)) selectOption(3);
+    if (["INPUT", "SELECT", "TEXTAREA"].includes(document.activeElement.tagName)) return;
+    if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        prevQuestion();
+    } else if (e.key === "ArrowRight") {
+        e.preventDefault();
+        nextQuestion();
+    } else if (["1", "2", "3", "4"].includes(e.key)) {
+        selectOption(parseInt(e.key, 10) - 1);
+    } else if (["a", "b", "c", "d", "A", "B", "C", "D"].includes(e.key)) {
+        selectOption(e.key.toUpperCase().charCodeAt(0) - 65);
+    } else if (e.key === "f" || e.key === "F") {
+        toggleBookmark();
+    }
 });
 
-// Initialize on load
-window.addEventListener("DOMContentLoaded", () => {
+window.onload = function () {
     loadState();
-    updateAnalyticsKPIs();
     applyFilters();
-});
+};
 </script>
-
-</body></html>
+</body>
+</html>
