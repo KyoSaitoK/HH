@@ -1,10 +1,9 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="vi" data-theme="light">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ôn Tập Kỹ Thuật Đo Lường - Đại Học Sao Đỏ</title>
-    <!-- MathJax để hiển thị công thức toán học và kỹ thuật điện -->
+    <title>KTĐL Master Pro - Ôn Thi Kỹ Thuật Đo Lường</title>
     <script>
         window.MathJax = {
             tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] },
@@ -15,617 +14,834 @@
     <style>
         :root {
             --primary: #2563eb;
+            --primary-light: #dbeafe;
             --primary-hover: #1d4ed8;
-            --success: #16a34a;
-            --danger: #dc2626;
+            --success: #10b981;
+            --success-bg: #d1fae5;
+            --danger: #ef4444;
+            --danger-bg: #fee2e2;
             --warning: #f59e0b;
-            --bg: #f8fafc;
+            --warning-bg: #fef3c7;
+            --bg: #f1f5f9;
             --card: #ffffff;
-            --text: #1e293b;
+            --text: #0f172a;
+            --text-muted: #64748b;
             --border: #e2e8f0;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.06);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background-color: var(--bg); color: var(--text); line-height: 1.6; padding-bottom: 50px; }
+        [data-theme="dark"] {
+            --primary: #3b82f6;
+            --primary-light: #1e3a8a;
+            --primary-hover: #60a5fa;
+            --success: #10b981;
+            --success-bg: #064e3b;
+            --danger: #f87171;
+            --danger-bg: #7f1d1d;
+            --warning: #fbbf24;
+            --warning-bg: #78350f;
+            --bg: #0f172a;
+            --card: #1e293b;
+            --text: #f8fafc;
+            --text-muted: #94a3b8;
+            --border: #334155;
+            --shadow: 0 4px 20px -2px rgba(0, 0, 0, 0.4);
+        }
 
-        /* Header */
-        header {
-            background: linear-gradient(135deg, #1e3a8a, #2563eb);
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); transition: background 0.3s, color 0.3s; padding-bottom: 60px; }
+
+        /* Navbar */
+        .navbar {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
             color: white;
-            padding: 1.2rem;
-            text-align: center;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 14px 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            position: sticky;
+            top: 0;
+            z-index: 100;
         }
-        header h1 { font-size: 1.4rem; margin-bottom: 0.3rem; }
-        header p { font-size: 0.9rem; opacity: 0.9; }
+        .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 1.15rem; }
+        .badge-vip { background: #f59e0b; color: #000; font-size: 0.7rem; padding: 2px 7px; border-radius: 99px; font-weight: 800; text-transform: uppercase; }
 
-        /* Container */
-        .container { max-width: 1100px; margin: 20px auto; padding: 0 15px; display: grid; grid-template-columns: 1fr 300px; gap: 20px; }
-        @media (max-width: 850px) { .container { grid-template-columns: 1fr; } }
+        /* Layout */
+        .wrapper { max-width: 1200px; margin: 20px auto; padding: 0 16px; display: grid; grid-template-columns: 1fr 320px; gap: 20px; }
+        @media (max-width: 900px) { .wrapper { grid-template-columns: 1fr; } }
 
-        /* Control Bar */
-        .controls-bar {
+        /* Toolbar */
+        .toolbar {
             grid-column: 1 / -1;
             background: var(--card);
-            padding: 15px;
-            border-radius: 10px;
+            padding: 14px 18px;
+            border-radius: 12px;
             border: 1px solid var(--border);
+            box-shadow: var(--shadow);
             display: flex;
             flex-wrap: wrap;
-            gap: 10px;
+            gap: 12px;
             justify-content: space-between;
             align-items: center;
         }
+        .toolbar-group { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-        .btn {
-            padding: 8px 16px;
-            border: none;
-            border-radius: 6px;
-            cursor: pointer;
+        select, .btn {
+            padding: 8px 14px;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            background: var(--card);
+            color: var(--text);
             font-weight: 600;
-            font-size: 0.9rem;
+            font-size: 0.88rem;
+            cursor: pointer;
             transition: all 0.2s;
             display: inline-flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
-        .btn-primary { background: var(--primary); color: white; }
-        .btn-primary:hover { background: var(--primary-hover); }
-        .btn-outline { background: white; border: 1px solid var(--border); color: var(--text); }
-        .btn-outline:hover { background: #f1f5f9; }
-        .btn-success { background: var(--success); color: white; }
-        .btn-warning { background: var(--warning); color: white; }
-        .btn-danger { background: var(--danger); color: white; }
+        .btn:hover:not(:disabled) { transform: translateY(-1px); border-color: var(--primary); }
+        .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .btn-primary { background: var(--primary); color: white; border-color: var(--primary); }
+        .btn-primary:hover:not(:disabled) { background: var(--primary-hover); }
+        .btn-success { background: var(--success); color: white; border-color: var(--success); }
+        .btn-danger { background: var(--danger); color: white; border-color: var(--danger); }
+        .btn-warning { background: var(--warning); color: #000; border-color: var(--warning); }
 
-        .timer {
-            font-size: 1.1rem;
-            font-weight: bold;
+        .timer-pill {
+            background: var(--danger-bg);
             color: var(--danger);
-            background: #fef2f2;
-            padding: 5px 12px;
-            border-radius: 6px;
-            border: 1px solid #fecaca;
+            border: 1px solid var(--danger);
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-weight: 800;
+            font-variant-numeric: tabular-nums;
+            font-size: 1rem;
         }
 
-        /* Quiz Card */
-        .quiz-box {
+        /* Progress Bar */
+        .progress-container { width: 100%; height: 6px; background: var(--border); border-radius: 99px; overflow: hidden; margin-bottom: 18px; }
+        .progress-bar { height: 100%; background: linear-gradient(90deg, #2563eb, #10b981); width: 0%; transition: width 0.3s ease; }
+
+        /* Question Card */
+        .card {
             background: var(--card);
-            padding: 25px;
-            border-radius: 12px;
+            border-radius: 14px;
+            padding: 26px;
             border: 1px solid var(--border);
-            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05);
+            box-shadow: var(--shadow);
         }
-
-        .q-header {
+        .q-meta {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            margin-bottom: 15px;
-            padding-bottom: 10px;
+            margin-bottom: 14px;
+            padding-bottom: 12px;
             border-bottom: 1px solid var(--border);
         }
-        .q-number { font-weight: bold; color: var(--primary); font-size: 1.1rem; }
-        .q-note { font-size: 0.85rem; color: #64748b; font-style: italic; }
+        .q-tag { background: var(--primary-light); color: var(--primary); padding: 4px 10px; border-radius: 6px; font-weight: 700; font-size: 0.85rem; }
+        .q-chapter { font-size: 0.8rem; color: var(--text-muted); font-weight: 600; }
 
-        .q-text { font-size: 1.1rem; font-weight: 500; margin-bottom: 20px; }
+        .q-title { font-size: 1.12rem; font-weight: 600; line-height: 1.65; margin-bottom: 16px; }
 
-        .options-list { display: flex; flex-direction: column; gap: 12px; }
-        .option-item {
+        /* SVG Diagram Box */
+        .diagram-box {
+            background: #ffffff;
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 12px;
+            margin-bottom: 18px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: auto;
+        }
+        .diagram-box svg { max-width: 100%; height: auto; }
+
+        /* Options */
+        .options { display: flex; flex-direction: column; gap: 12px; }
+        .opt {
             padding: 14px 18px;
             border: 2px solid var(--border);
-            border-radius: 8px;
+            border-radius: 10px;
             cursor: pointer;
-            transition: all 0.15s;
-            display: flex;
-            align-items: flex-start;
-            gap: 12px;
-        }
-        .option-item:hover { border-color: var(--primary); background: #eff6ff; }
-        .option-item.selected { border-color: var(--primary); background: #dbeafe; font-weight: 600; }
-        .option-item.correct { border-color: var(--success); background: #dcfce7; color: #14532d; }
-        .option-item.wrong { border-color: var(--danger); background: #fee2e2; color: #7f1d1d; }
-
-        .opt-prefix {
-            font-weight: bold;
-            min-width: 24px;
-            height: 24px;
-            border-radius: 50%;
-            background: #e2e8f0;
             display: flex;
             align-items: center;
-            justify-content: center;
-            font-size: 0.85rem;
+            gap: 14px;
+            transition: all 0.15s;
+            background: var(--card);
         }
-        .selected .opt-prefix { background: var(--primary); color: white; }
-        .correct .opt-prefix { background: var(--success); color: white; }
-        .wrong .opt-prefix { background: var(--danger); color: white; }
+        .opt:hover { border-color: var(--primary); background: var(--primary-light); }
+        .opt.selected { border-color: var(--primary); background: var(--primary-light); }
+        .opt.correct { border-color: var(--success); background: var(--success-bg); }
+        .opt.wrong { border-color: var(--danger); background: var(--danger-bg); }
 
-        .nav-buttons {
+        .opt-key {
+            width: 30px; height: 30px; border-radius: 8px;
+            background: var(--bg); border: 1px solid var(--border);
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.9rem; flex-shrink: 0;
+        }
+        .selected .opt-key { background: var(--primary); color: white; border-color: var(--primary); }
+        .correct .opt-key { background: var(--success); color: white; border-color: var(--success); }
+        .wrong .opt-key { background: var(--danger); color: white; border-color: var(--danger); }
+
+        /* Explanation Box */
+        .explain-box {
+            margin-top: 18px;
+            padding: 16px;
+            border-radius: 10px;
+            background: var(--primary-light);
+            border-left: 4px solid var(--primary);
+            font-size: 0.95rem;
+            line-height: 1.6;
+            display: none;
+        }
+        .explain-box.show { display: block; animation: fadeIn 0.25s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* Navigation */
+        .nav-footer {
             display: flex;
             justify-content: space-between;
-            margin-top: 25px;
-            padding-top: 15px;
+            align-items: center;
+            margin-top: 24px;
+            padding-top: 16px;
             border-top: 1px solid var(--border);
         }
 
-        /* Sidebar Grid */
-        .sidebar {
+        /* Sidebar */
+        .sidebar-card {
             background: var(--card);
-            padding: 20px;
-            border-radius: 12px;
+            border-radius: 14px;
+            padding: 18px;
             border: 1px solid var(--border);
-            height: fit-content;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 76px;
         }
-        .sidebar h3 { font-size: 1rem; margin-bottom: 12px; }
-        .q-grid {
+        .stats-mini {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 8px;
+            margin-bottom: 14px;
+            text-align: center;
+        }
+        .stat-pill { background: var(--bg); padding: 8px 4px; border-radius: 8px; font-size: 0.8rem; }
+        .stat-pill strong { display: block; font-size: 1.05rem; }
+
+        .grid-map {
             display: grid;
             grid-template-columns: repeat(5, 1fr);
-            gap: 8px;
-            max-height: 400px;
+            gap: 6px;
+            max-height: 380px;
             overflow-y: auto;
-            padding-right: 5px;
+            padding-right: 4px;
         }
-        .grid-btn {
+        .g-item {
             aspect-ratio: 1;
+            border-radius: 7px;
             border: 1px solid var(--border);
-            background: white;
-            border-radius: 6px;
-            cursor: pointer;
-            font-size: 0.85rem;
+            background: var(--bg);
+            color: var(--text);
             font-weight: 600;
+            font-size: 0.82rem;
+            cursor: pointer;
+            position: relative;
         }
-        .grid-btn.active { border: 2px solid var(--primary); transform: scale(1.05); }
-        .grid-btn.answered { background: #dbeafe; color: var(--primary); border-color: #93c5fd; }
-        .grid-btn.flagged { background: #fef3c7; border-color: var(--warning); color: #b45309; }
-        .grid-btn.res-correct { background: var(--success); color: white; }
-        .grid-btn.res-wrong { background: var(--danger); color: white; }
+        .g-item.current { outline: 2px solid var(--primary); outline-offset: 1px; font-weight: 800; }
+        .g-item.done { background: var(--primary-light); color: var(--primary); border-color: var(--primary); }
+        .g-item.ok { background: var(--success); color: white; border-color: var(--success); }
+        .g-item.err { background: var(--danger); color: white; border-color: var(--danger); }
+        .g-item.star::after {
+            content: ''; position: absolute; top: 2px; right: 2px;
+            width: 6px; height: 6px; border-radius: 50%; background: var(--warning);
+        }
 
-        /* Result Modal / Summary */
-        .result-card {
-            background: #f0fdf4;
+        /* Result Banner */
+        .result-banner {
+            background: var(--card);
             border: 2px solid var(--success);
+            border-radius: 14px;
             padding: 20px;
-            border-radius: 10px;
             margin-bottom: 20px;
             display: none;
         }
-        .result-stats { display: flex; gap: 20px; flex-wrap: wrap; margin: 15px 0; }
-        .stat-box { background: white; padding: 10px 20px; border-radius: 8px; border: 1px solid var(--border); }
+        .shortcut-hint { font-size: 0.78rem; color: var(--text-muted); margin-top: 12px; text-align: center; }
     </style>
 </head>
 <body>
 
-<header>
-    <h1>ÔN TẬP TRẮC NGHIỆM KỸ THUẬT ĐO LƯỜNG</h1>
-    <p>Ngân hàng câu hỏi ôn thi học kỳ • ĐH Sao Đỏ</p>
-</header>
+<nav class="navbar">
+    <div class="brand">
+        <span>⚡ KỸ THUẬT ĐO LƯỜNG</span>
+        <span class="badge-vip">VIP PRO</span>
+    </div>
+    <button class="btn" onclick="toggleTheme()" id="themeBtn" style="background: rgba(255,255,255,0.15); color: white; border: none;">🌙 Giao diện tối</button>
+</nav>
 
-<div class="container">
-    <!-- Thanh điều khiển -->
-    <div class="controls-bar">
-        <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-            <button class="btn btn-primary" id="btnModePractice" onclick="setMode('practice')">Chế độ Ôn tập</button>
-            <button class="btn btn-outline" id="btnModeExam" onclick="setMode('exam')">Chế độ Thi thử</button>
-            <button class="btn btn-outline" onclick="shuffleQuestions()">🔀 Trộn câu hỏi</button>
+<div class="wrapper">
+    <!-- Thanh công cụ -->
+    <div class="toolbar">
+        <div class="toolbar-group">
+            <button class="btn btn-primary" id="modePractice" onclick="switchMode('practice')">📖 Ôn luyện (Hiện đáp án)</button>
+            <button class="btn" id="modeExam" onclick="switchMode('exam')">⏱️ Thi thử (60 phút)</button>
+            
+            <select id="chapterFilter" onchange="filterByChapter()">
+                <option value="all">📚 Tất cả chuyên đề (141 câu)</option>
+                <option value="1">Chuyên đề 1: Ampe mét & Vôn mét (1 - 50)</option>
+                <option value="2">Chuyên đề 2: Công suất & Công tơ (51 - 82)</option>
+                <option value="3">Chuyên đề 3: Tần số & Cầu đo R-L-C (84 - 120)</option>
+                <option value="4">Chuyên đề 4: Dao động ký điện tử (121 - 142)</option>
+            </select>
         </div>
-        <div style="display: flex; gap: 10px; align-items: center;">
-            <span class="timer" id="timerDisplay" style="display:none;">60:00</span>
-            <button class="btn btn-success" onclick="submitQuiz()">Nộp bài & Chấm điểm</button>
-            <button class="btn btn-danger" onclick="resetQuiz()">Làm lại</button>
+
+        <div class="toolbar-group">
+            <span class="timer-pill" id="timerBox" style="display:none;">60:00</span>
+            <button class="btn" onclick="shuffleAll()">🔀 Trộn đề</button>
+            <button class="btn btn-success" onclick="finishExam()">✅ Nộp bài</button>
+            <button class="btn btn-danger" onclick="resetAll()">🔄 Đặt lại</button>
         </div>
     </div>
 
-    <!-- Khu vực hiển thị câu hỏi -->
+    <!-- Khu vực câu hỏi chính -->
     <main>
-        <div class="result-card" id="resultCard">
-            <h2 style="color: var(--success);">🎉 Kết Quả Bài Làm</h2>
-            <div class="result-stats">
-                <div class="stat-box">Điểm số: <strong id="scoreText" style="font-size:1.3rem; color:var(--primary);">0.0</strong>/10</div>
-                <div class="stat-box">Số câu đúng: <strong id="correctCount" style="color:var(--success);">0</strong></div>
-                <div class="stat-box">Số câu sai: <strong id="wrongCount" style="color:var(--danger);">0</strong></div>
+        <div class="result-banner" id="resultBanner">
+            <h3 style="color: var(--success); margin-bottom: 10px;">🏆 KẾT QUẢ BÀI THI</h3>
+            <div style="display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 14px;">
+                <div class="stat-pill" style="padding: 10px 18px;">Điểm hệ 10<strong id="finalScore" style="color:var(--primary); font-size:1.4rem;">0.0</strong></div>
+                <div class="stat-pill" style="padding: 10px 18px;">Đúng<strong id="finalOk" style="color:var(--success); font-size:1.4rem;">0</strong></div>
+                <div class="stat-pill" style="padding: 10px 18px;">Sai / Chưa làm<strong id="finalErr" style="color:var(--danger); font-size:1.4rem;">0</strong></div>
             </div>
-            <button class="btn btn-warning" onclick="filterWrongQuestions()">Ôn tập lại các câu sai</button>
-            <button class="btn btn-outline" onclick="restoreAllQuestions()">Hiển thị tất cả câu hỏi</button>
+            <div class="toolbar-group">
+                <button class="btn btn-warning" onclick="practiceWrongOnly()">🎯 Luyện lại các câu sai</button>
+                <button class="btn" onclick="filterByChapter()">📋 Xem lại toàn bộ</button>
+            </div>
         </div>
 
-        <div class="quiz-box">
-            <div class="q-header">
-                <span class="q-number" id="qNumber">Câu 1 / 141</span>
-                <button class="btn btn-outline" id="btnFlag" onclick="toggleFlag()" style="padding: 4px 10px; font-size: 0.8rem;">🚩 Đánh dấu</button>
-            </div>
+        <div class="card">
+            <div class="progress-container"><div class="progress-bar" id="progressBar"></div></div>
             
-            <div class="q-text" id="qText">Đang tải câu hỏi...</div>
-            <div id="qImageNote" class="q-note" style="margin-bottom: 15px;"></div>
+            <div class="q-meta">
+                <div>
+                    <span class="q-tag" id="qIndexLabel">Câu 1 / 141</span>
+                    <span class="q-chapter" id="qChapterLabel" style="margin-left: 8px;">Chuyên đề 1</span>
+                </div>
+                <button class="btn" id="starBtn" onclick="toggleStar()" style="padding: 5px 10px; font-size: 0.82rem;">⭐ Lưu câu khó</button>
+            </div>
 
-            <div class="options-list" id="optionsList"></div>
+            <div class="q-title" id="qText">Đang tải...</div>
+            <div class="diagram-box" id="diagramBox" style="display:none;"></div>
 
-            <div class="nav-buttons">
-                <button class="btn btn-outline" id="btnPrev" onclick="prevQuestion()">⬅ Câu trước</button>
-                <button class="btn btn-primary" id="btnNext" onclick="nextQuestion()">Câu tiếp theo ➡</button>
+            <div class="options" id="optionsBox"></div>
+
+            <div class="explain-box" id="explainBox"></div>
+
+            <div class="nav-footer">
+                <button class="btn" id="btnPrev" onclick="goPrev()">⬅ Câu trước</button>
+                <span style="font-size: 0.82rem; color: var(--text-muted);" id="rawIdTag">Mã đề cương: #1</span>
+                <button class="btn btn-primary" id="btnNext" onclick="goNext()">Câu tiếp ➡</button>
             </div>
         </div>
+        <div class="shortcut-hint">💡 Mẹo: Dùng phím <b>1, 2, 3, 4</b> (hoặc <b>A, B, C, D</b>) để chọn nhanh đáp án và phím mũi tên <b>← / →</b> để chuyển câu.</div>
     </main>
 
-    <!-- Bảng danh sách câu hỏi -->
-    <aside class="sidebar">
-        <h3>Danh sách câu hỏi (<span id="answeredCounter">0</span>/<span id="totalCounter">0</span>)</h3>
-        <div class="q-grid" id="qGrid"></div>
+    <!-- Bảng điều hướng bên phải -->
+    <aside class="sidebar-card">
+        <div class="stats-mini">
+            <div class="stat-pill">Đã làm<strong id="statDone" style="color:var(--primary)">0</strong></div>
+            <div class="stat-pill">Đúng<strong id="statOk" style="color:var(--success)">0</strong></div>
+            <div class="stat-pill">Sai<strong id="statErr" style="color:var(--danger)">0</strong></div>
+        </div>
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <strong style="font-size:0.9rem;">Bảng câu hỏi</strong>
+            <button class="btn" onclick="filterStarred()" style="padding:3px 8px; font-size:0.75rem;">⭐ Câu đã lưu</button>
+        </div>
+        <div class="grid-map" id="gridMap"></div>
     </aside>
 </div>
 
 <script>
-// Dữ liệu câu hỏi được trích xuất chuẩn từ Đề cương KTĐL (141 câu - PDF không có câu 83)
-const rawQuestions = [
-    { id: 1, q: "Yêu cầu với ampe mét là:", opts: ["$R \\rightarrow \\infty$", "$R \\approx 0$", "Mắc song song với tải", "Công suất tiêu thụ lớn"], ans: 1 },
-    { id: 2, q: "Phát biểu nào sau đây là sai?", opts: ["Ampe mét được mắc nối tiếp với tải", "Công suất tiêu thụ của ampe mét nhỏ", "Điện trở của ampe mét nhỏ", "Điện trở của ampe mét lớn"], ans: 3 },
-    { id: 3, q: "Công suất tiêu thụ của ampe mét được tính như sau:", opts: ["$P_A = I_A^2 \\cdot R_A$", "$P_A = I_A^2 \\cdot R^2$", "$P_A = U_A \\cdot R_A^2$", "$P_A = U_A \\cdot R_A$"], ans: 0 },
-    { id: 4, q: "Mạch mở rộng giới hạn đo cho ampe mét từ điện có dạng như hình vẽ (mắc phân dòng hình vòng), công thức tính các điện trở để mở rộng giới hạn đo tương ứng là:", opts: ["$R_{S1}=\\frac{R_{ct}+R_3+R_2}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}+R_3}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}}{I_3/I_{ct}-1}$", "$R_{S1}=\\frac{R_{ct}+R_1}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}+R_1+R_2}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}+R_1+R_2+R_3}{I_3/I_{ct}-1}$", "$R_{S1}=\\frac{R_{ct}}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}}{I_3/I_{ct}-1}$", "$R_{S1}=\\frac{R_{ct}+R_3}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}+R_2}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}+R_1}{I_3/I_{ct}-1}$"], ans: 0 },
-    { id: 5, q: "Mạch mở rộng giới hạn đo cho ampe mét từ điện mắc phân dòng hình vòng, cho biết các điện trở sun tương ứng:", opts: ["$R_{s1}=R_1+R_2$; $R_{s2}=R_2+R_3$; $R_{s3}=R_1+R_3$", "$R_{s1}=R_1+R_2+R_3$; $R_{s2}=R_2+R_3$; $R_{s3}=R_1+R_2$", "$R_{s1}=R_1$; $R_{s2}=R_1+R_2$; $R_{s3}=R_1+R_2+R_3$", "$R_{s1}=R_1+R_2+R_3$; $R_{s2}=R_1+R_2$; $R_{s3}=R_1$"], ans: 2 },
-    { id: 6, q: "Công thức xác định điện trở mở rộng giới hạn đo cho ampe mét từ điện là:", opts: ["$R_s = R_{ct}(n-1)$; $n = I_{ct}/I$", "$R_s = \\frac{R_{ct}}{n-1}$; $n = I_{ct}/I$", "$R_s = R_{ct}(n-1)$; $n = I/I_{ct}$", "$R_s = \\frac{R_{ct}}{n-1}$; $n = I/I_{ct}$"], ans: 3 },
-    { id: 7, q: "Điện kế từ điện có khung quay có phương trình đặc trưng là:", opts: ["$\\alpha = \\frac{BSW}{DI}$", "$\\alpha = \\frac{BSW}{D} \\cdot I$", "$\\alpha = \\frac{SW}{D} \\cdot I$", "$\\alpha = \\frac{BW}{D} \\cdot I$"], ans: 1 },
-    { id: 8, q: "Khuếch đại điện kế bao gồm:", opts: ["Cảm ứng, quang điện, nhiệt điện, tĩnh điện", "Quang điện, nhiệt điện, tĩnh điện, cảm biến", "Cảm ứng, cảm biến, nhiệt điện, tĩnh điện", "Cảm ứng, quang điện, cảm biến, tĩnh điện"], ans: 0 },
-    { id: 9, q: "Đo dòng điện một chiều lớn không dùng phương pháp nào?", opts: ["Ghép song song các điện trở sun", "Sử dụng biến đổi điện áp một chiều", "Đo từ trường sinh ra quanh dây dẫn", "Sử dụng biến đổi dòng một chiều"], ans: 1 },
-    { id: 10, q: "Hệ số máy biến dòng được tính như sau:", opts: ["$\\frac{I_1}{I_2} = \\frac{W_1}{W_2} = k_I$", "$\\frac{I_1}{I_2} = \\frac{W_2}{W_1} = k_I$", "$\\frac{I_2}{I_1} = \\frac{W_1}{W_2} = k_I$", "$\\frac{I_2}{I_1} = \\frac{W_2}{W_1} = k_I$"], ans: 1 },
-    { id: 11, q: "Ampe mét xoay chiều bao gồm:", opts: ["Ampe mét điện động; ampe mét điện từ; ampe mét chỉnh lưu", "Ampe mét từ điện; ampe mét điện từ; ampe mét chỉnh lưu", "Ampe mét điện động; ampe mét từ điện; ampe mét chỉnh lưu", "Ampe mét điện động; ampe mét điện từ; ampe mét từ điện"], ans: 0 },
-    { id: 12, q: "Ampe mét một chiều với cấp chính xác 1,5; 1; 0,5; 0,2 cao nhất có thể đạt tới cấp 0,05 được chế tạo từ cơ cấu chỉ thị:", opts: ["Điện từ", "Từ điện", "Điện động", "Cảm ứng"], ans: 1 },
-    { id: 13, q: "Điện trở sun được chế tạo từ:", opts: ["Đồng", "Constantan", "Manganin", "Nhôm"], ans: 2 },
-    { id: 14, q: "Mở rộng giới hạn đo của ampe mét từ điện bằng cách sử dụng:", opts: ["Máy biến dòng", "Điện trở phụ", "Điện trở sun", "Cả ba phương án trên"], ans: 2 },
-    { id: 15, q: "Ampe mét điện từ loại có cuộn dây tròn có số A.vòng cực đại là:", opts: ["200 (A.vòng)", "50 (A.vòng)", "1000 (A.vòng)", "1500 (A.vòng)"], ans: 0 },
-    { id: 16, q: "Ampe mét điện từ loại có cuộn dây dẹt có số A.vòng cực đại là:", opts: ["10 (A.vòng)", "150 (A.vòng)", "1000 (A.vòng)", "1500 (A.vòng)"], ans: 1 },
-    { id: 17, q: "Mở rộng giới hạn đo cho ampe mét điện từ bằng cách:", opts: ["Sử dụng điện trở sun; dùng máy biến điện áp", "Sử dụng điện trở sun; dùng máy biến dòng", "Thay đổi cách đấu nối hai phân đoạn cuộn tĩnh; sử dụng điện trở sun", "Thay đổi cách đấu nối hai phân đoạn cuộn tĩnh; dùng máy biến dòng"], ans: 3 },
-    { id: 18, q: "Ampe mét nào sau đây được sử dụng để đo dòng điện ở tần số cỡ 2000 (Hz)?", opts: ["Ampe mét điện động; ampe mét chỉnh lưu", "Ampe mét điện động; ampe mét từ điện", "Ampe mét chỉnh lưu; ampe mét điện từ", "Ampe mét từ điện; ampe mét điện từ"], ans: 0 },
-    { id: 19, q: "Sử dụng linh kiện nào sau đây để bù sai số tần số trong ampe mét chỉnh lưu?", opts: ["L, C", "R, L", "R, C", "R, L, C"], ans: 0 },
-    { id: 20, q: "Trong sơ đồ ampe mét chỉnh lưu, vai trò của $R_{Cu}$ và C là:", opts: ["Bù sai số do áp suất và tần số", "Bù sai số do nhiệt độ và tần số", "Mở rộng giới hạn thang đo", "Tất cả các phương án trên đều đúng"], ans: 1 },
-    { id: 21, q: "Phương trình đặc tính thang đo của ampe mét chỉnh lưu là:", opts: ["$\\alpha = \\frac{B.S.W.I}{D.k_d}$", "$\\alpha = \\frac{B.S.W.I}{k_d}$", "$\\alpha = \\frac{B.S.W.I}{D}$", "$\\alpha = \\frac{B.S.I}{D.k_d}$"], ans: 0 },
-    { id: 22, q: "Sơ đồ của ampe mét chỉnh lưu gồm các phần tử nào?", opts: ["Mạch chỉnh lưu cầu/nửa chu kỳ nối với cơ cấu từ điện", "Mạch chỉnh lưu cầu mắc nối tiếp điện trở phụ $R_p$", "Mạch chỉnh lưu mắc song song tụ bù", "Tất cả các phương án đều đúng"], ans: 0, note: "(Xem sơ đồ ampe mét chỉnh lưu trang 5 PDF)" },
-    { id: 23, q: "Hình ảnh gồm: (1) Sợi dây được đốt nóng, (2) Cặp nhiệt ngẫu, (3) Chỉ thị từ điện là minh họa của:", opts: ["Ampe mét từ điện", "Ampe mét nhiệt điện", "Ampe mét điện động", "Ampe mét điện từ"], ans: 1 },
-    { id: 24, q: "Phát biểu nào sau đây là sai đối với ampe mét nhiệt điện?", opts: ["Công suất tổn hao lớn", "Khả năng quá tải kém", "Sai số nhỏ", "Cho phép đo dòng điện ở tần số cao"], ans: 2 },
-    { id: 25, q: "Phát biểu nào sau đây là sai đối với mạch khuếch đại điện tử?", opts: ["Nâng cao đặc tính tần của thiết bị", "Tăng độ nhạy về dòng điện", "Tăng độ nhạy về điện áp", "Tăng điện trở khi đo dòng điện"], ans: 3 },
-    { id: 26, q: "Các bộ phận có trong khuếch đại điện kế theo thứ tự (1)(2)(3) là:", opts: ["Khâu sơ cấp; bộ biến đổi đo lường; khuếch đại điện tử", "Bộ biến đổi đo lường; khuếch đại điện tử; khâu sơ cấp", "Khâu sơ cấp; khuếch đại điện tử; bộ biến đổi đo lường", "Khuếch đại điện tử; bộ biến đổi đo lường; khâu sơ cấp"], ans: 0 },
-    { id: 27, q: "Miliampe mét từ điện có thang đo 150 vạch, với giá trị độ chia $0,1\\text{ (mA/vạch)}$, $R_{cc}=10(\\Omega)$. Tính giá trị điện trở Sun tương ứng để đo dòng điện 10A?", opts: ["$R_s = 0,150(\\Omega)$", "$R_s = 0,015(\\Omega)$", "$R_s = 0,501(\\Omega)$", "$R_s = 0,105(\\Omega)$"], ans: 1 },
-    { id: 28, q: "Miliampe mét từ điện có thang đo 100 vạch, độ chia $0,2\\text{ (mA/vạch)}$, $R_{cc}=20(\\Omega)$. Tính giá trị điện trở Sun để đo dòng điện hai thang đo 10(A) và 5(A)?", opts: ["$R_{s1}=0,0402(\\Omega)$; $R_{s2}=0,0402(\\Omega)$", "$R_{s1}=0,0402(\\Omega)$; $R_{s2}=0,0804(\\Omega)$", "$R_{s1}=0,0804(\\Omega)$; $R_{s2}=0,0402(\\Omega)$", "$R_{s1}=0,0402(\\Omega)$; $R_{s2}=0,0201(\\Omega)$"], ans: 1 },
-    { id: 29, q: "Miliampe mét từ điện có thang đo 200 vạch, độ chia $0,2\\text{ (mA/vạch)}$, $R_{cc}=20(\\Omega)$. Tính giá trị điện trở Sun để đo dòng điện 5(A)?", opts: ["$R_s = 3,161(\\Omega)$", "$R_s = 1,161(\\Omega)$", "$R_s = 2,161(\\Omega)$", "$R_s = 0,161(\\Omega)$"], ans: 3 },
-    { id: 30, q: "Miliampe mét đo được dòng cực đại 600 (mA). Nếu dùng dụng cụ này đo dòng điện $I=30(A)$ cần $R_s$ bao nhiêu, biết $R_A=0,4(\\Omega)$?", opts: ["$R_s = 8,61\\cdot 10^{-3}(\\Omega)$", "$R_s = 1,86\\cdot 10^{-3}(\\Omega)$", "$R_s = 8,16\\cdot 10^{-3}(\\Omega)$", "$R_s = 6,81\\cdot 10^{-3}(\\Omega)$"], ans: 2 },
-    { id: 31, q: "Yêu cầu với vôn mét là:", opts: ["$R \\rightarrow \\infty$", "$R \\approx 0$", "Mắc nối tiếp với tải", "Công suất tiêu thụ lớn"], ans: 0 },
-    { id: 32, q: "Phát biểu nào sau đây là sai đối với vôn mét?", opts: ["Mắc song song với tải", "Điện trở rất lớn", "Chỉ sử dụng trong mạch xoay chiều", "Công suất tiêu thụ nhỏ"], ans: 2 },
-    { id: 33, q: "Công thức xác định giá trị điện trở phụ mở rộng giới hạn thang đo cho vôn mét từ điện là:", opts: ["$R_p = R_{cc}(\\frac{U_x}{U_{cc}} - 1)$", "$R_p = R_{cc}(\\frac{U_x}{U_{cc}} + 1)$", "$R_p = R_{cc}(\\frac{U_{cc}}{U_x} + 1)$", "$R_p = R_{cc}(\\frac{U_{cc}}{U_x} - 1)$"], ans: 0 },
-    { id: 34, q: "Công thức tính điện trở mở rộng giới hạn thang đo cho thang đo điện áp $U_3$ (mắc nối tiếp các $R_p$) là:", opts: ["$R_{P3} = R_{p3}$", "$R_{P3} = R_{p1} + R_{p2} + R_{p3}$", "$R_{P3} = R_{p2} + R_{p3}$", "$R_{P3} = R_{p1} + R_{p2}$"], ans: 1 },
-    { id: 35, q: "Công thức tính điện trở mở rộng giới hạn thang đo cho thang đo điện áp $U_2$ (mắc nối tiếp các $R_p$) là:", opts: ["$R_{P2} = R_{p1} + R_{p3}$", "$R_{P2} = R_{p2}$", "$R_{P2} = R_{p1} + R_{p2}$", "$R_{P2} = R_{p1} + R_{p2} + R_{p3}$"], ans: 2 },
-    { id: 36, q: "Vôn mét chỉnh lưu có $R_1$ nối tiếp với cụm ($R_2 // C$), vai trò của $R_1$ và C là:", opts: ["Mở rộng giới hạn đo cho vôn mét", "Bù sai số do nhiệt độ", "Bù sai số do tần số", "Bù sai số do nhiệt độ và tần số"], ans: 3 },
-    { id: 37, q: "Vôn mét chỉnh lưu có sơ đồ gồm $R_1$ nối tiếp ($R_2 // C$), điện trở nào có vai trò là điện trở mở rộng giới hạn thang đo của vôn mét?", opts: ["$R_1 + R_2$", "$R_1$", "$R_2$", "$R_1 \\cdot R_2$"], ans: 0 },
-    { id: 38, q: "Vôn mét điện từ có sơ đồ điện trở phụ mắc nối tiếp, điện trở mở rộng giới hạn cho thang đo $U_3$ là:", opts: ["$R_2 + R_3$", "$R_{cc} + R_1 + R_2 + R_3$", "$R_1 + R_2 + R_3$", "$R_3$"], ans: 2 },
-    { id: 39, q: "Phương trình đặc tính thang đo của vôn mét điện động là:", opts: ["$\\alpha = \\frac{U^2}{D Z_v^2} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{U}{D Z_v} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{U^2}{Z_v^2} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{U}{D Z_v^2} \\frac{dM_{12}}{d\\alpha}$"], ans: 0 },
-    { id: 40, q: "Trong vôn mét điện động các cuộn dây được mắc như sau:", opts: ["Hai phân đoạn cuộn tĩnh mắc nối tiếp với nhau và mắc nối tiếp với cuộn động.", "Hai phân đoạn cuộn tĩnh mắc nối tiếp với nhau và mắc song song với cuộn động.", "Hai phân đoạn cuộn tĩnh mắc song song với nhau và mắc nối tiếp với cuộn động.", "Hai phân đoạn cuộn tĩnh mắc song song với nhau và mắc song song với cuộn động."], ans: 0 },
-    { id: 41, q: "Vôn mét từ điện có ba thang đo với điện trở các bậc $R_1=1000(\\Omega)$; $R_2=2000(\\Omega)$; $R_3=2000(\\Omega)$. Xác định giá trị điện trở phụ tổng tương ứng với ba thang đo:", opts: ["$R_{p1}=5000(\\Omega)$; $R_{p2}=3000(\\Omega)$; $R_{p3}=1000(\\Omega)$", "$R_{p1}=3000(\\Omega)$; $R_{p2}=1000(\\Omega)$; $R_{p3}=5000(\\Omega)$", "$R_{p1}=1000(\\Omega)$; $R_{p2}=3000(\\Omega)$; $R_{p3}=5000(\\Omega)$", "$R_{p1}=3000(\\Omega)$; $R_{p2}=5000(\\Omega)$; $R_{p3}=1000(\\Omega)$"], ans: 2 },
-    { id: 42, q: "Xác định giá trị các điện trở phụ độc lập $R_{p1}, R_{p2}, R_{p3}$ để mở rộng thang đo điện áp $U_1=7,5(V)$; $U_2=15(V)$; $U_3=30(V)$ biết $I_V=50(\\mu A)$, $R_V=1(k\\Omega)$:", opts: ["$R_{p1}=149000(\\Omega)$; $R_{p2}=299000(\\Omega)$; $R_{p3}=599000(\\Omega)$", "$R_{p1}=599000(\\Omega)$; $R_{p2}=299000(\\Omega)$; $R_{p3}=149000(\\Omega)$", "$R_{p1}=149000(\\Omega)$; $R_{p2}=150000(\\Omega)$; $R_{p3}=300000(\\Omega)$", "$R_{p1}=300000(\\Omega)$; $R_{p2}=150000(\\Omega)$; $R_{p3}=149000(\\Omega)$"], ans: 0 },
-    { id: 43, q: "Vôn mét có $I_V=100(\\mu A)$, $R_V=1(k\\Omega)$. Sử dụng điện trở $R_1$ và $R_2$ (độc lập) để mở rộng thang đo $U_1=50(V)$; $U_2=100(V)$. Xác định $R_1, R_2$:", opts: ["$R_1=999000(\\Omega)$; $R_2=499000(\\Omega)$", "$R_1=499000(\\Omega)$; $R_2=999000(\\Omega)$", "$R_1=500000(\\Omega)$; $R_2=499000(\\Omega)$", "$R_1=499000(\\Omega)$; $R_2=500000(\\Omega)$"], ans: 1 },
-    { id: 44, q: "Vôn mét có $I_V=10(\\mu A)$, $R_V=100(k\\Omega)$. Xác định giá trị điện trở phụ tương ứng để mở rộng thang đo $U_1=15(V)$; $U_2=50(V)$?", opts: ["$R_{p1}=1400(k\\Omega)$; $R_{p2}=4900(k\\Omega)$", "$R_{p1}=4900(k\\Omega)$; $R_{p2}=1400(k\\Omega)$", "$R_{p1}=1400(k\\Omega)$; $R_{p2}=3500(k\\Omega)$", "$R_{p1}=3500(k\\Omega)$; $R_{p2}=1400(k\\Omega)$"], ans: 0 },
-    { id: 45, q: "Cơ cấu đo từ điện chịu được dòng $I_{cc}=25(mA)$. Mắc thêm $R_s=0,02(\\Omega)$ sẽ đo được dòng cực đại $250(mA)$. Tính điện trở phụ nối với cơ cấu mới này để đo điện áp $100(V)$?", opts: ["$R_p = 299,982(\\Omega)$", "$R_p = 399,982(\\Omega)$", "$R_p = 999,982(\\Omega)$", "$R_p = 899,982(\\Omega)$"], ans: 1 },
-    { id: 46, q: "Cơ cấu đo từ điện chịu được dòng $I_{cc}=10(mA)$. Mắc thêm $R_s=0,01(\\Omega)$ sẽ đo được dòng cực đại $200(mA)$. Tính điện trở phụ nối với cơ cấu mới này để đo điện áp $150(V)$?", opts: ["$R_p = 479,991(\\Omega)$", "$R_p = 794,991(\\Omega)$", "$R_p = 749,991(\\Omega)$", "$R_p = 947,991(\\Omega)$"], ans: 2 },
-    { id: 47, q: "Vôn mét có $I_V=100(\\mu A)$, $R_V=1(k\\Omega)$. Sử dụng $R_1$ và $R_2$ (mắc nối tiếp phân cấp) với $R_1=199000(\\Omega)$; $R_2=200000(\\Omega)$. Xác định giá trị các thang đo điện áp tương ứng?", opts: ["$U_1=20(V)$; $U_2=60(V)$", "$U_1=20(V)$; $U_2=40(V)$", "$U_1=40(V)$; $U_2=20(V)$", "$U_1=60(V)$; $U_2=20(V)$"], ans: 1 },
-    { id: 48, q: "Vôn mét có $I_V=10(\\mu A)$, $R_V=1(k\\Omega)$. Mở rộng giới hạn đo tới điện áp $U=10(V)$. Tính giá trị điện trở phụ và công suất tiêu thụ của vôn mét ở thang đo $10(V)$?", opts: ["$R_p=999000(\\Omega)$; $P_v=0,0001(W)$", "$R_p=199000(\\Omega)$; $P_v=0,0001(W)$", "$R_p=991000(\\Omega)$; $P_v=0,0001(W)$", "$R_p=919000(\\Omega)$; $P_v=0,0002(W)$"], ans: 0 },
-    { id: 49, q: "Sơ đồ có điện kế G, điện trở trượt $D_1, D_2$, ampe mét $I_p$, $R_{đc}$ và Bộ điều chỉnh pha là điện thế kế nào?", opts: ["Điện thế kế một chiều tự động cân bằng", "Điện thế kế xoay chiều tọa độ Đề-các", "Điện thế kế xoay chiều tọa độ vuông góc", "Điện thế kế xoay chiều tọa độ cực"], ans: 3 },
-    { id: 50, q: "Cho biết các khối liên tiếp nhau có trong sơ đồ của vôn mét điện tử (từ đầu vào $\\sim U_x$ đến chỉ thị CT):", opts: ["Khuếch đại xoay chiều; chỉnh lưu; chỉ thị", "Chỉnh lưu; chỉ thị; khuếch đại xoay chiều", "Chỉ thị; chỉnh lưu; khuếch đại xoay chiều", "Chỉ thị; khuếch đại xoay chiều; chỉnh lưu"], ans: 0 },
-    { id: 51, q: "Công thức tính nào là sai khi thực hiện đo công suất mạch một chiều?", opts: ["$P = U^2 R$", "$P = UI$", "$P = I^2 R$", "$P = \\frac{U^2}{R}$"], ans: 0 },
-    { id: 52, q: "Oát mét điện động có ghi: 5A - 150V - 150 vạch, nếu dùng oát mét trên để đo công suất của tải 500W, kim của oát mét chỉ ở vạch thứ:", opts: ["50", "100", "150", "75"], ans: 1 },
-    { id: 53, q: "Để đo công suất tiêu thụ trong mạch 3 pha 4 dây đối xứng thường dùng:", opts: ["Một oát mét 3 pha 3 phần tử", "Ba oát mét 1 pha", "Một oát mét 1 pha", "Tất cả các phương án đều đúng"], ans: 2 },
-    { id: 54, q: "Phương trình đặc tính của oát mét điện động khi dùng trong mạch một chiều là:", opts: ["$\\alpha = \\frac{1}{D} \\frac{UI}{R_u+R_p} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} \\frac{UI}{R_u+R_p}$", "$\\alpha = \\frac{1}{2} \\frac{UI}{R_u+R_p} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} \\frac{UI}{R_p} \\frac{dM_{12}}{d\\alpha}$"], ans: 0 },
-    { id: 55, q: "Phương trình đặc tính của oát mét điện động khi dùng trong mạch xoay chiều là:", opts: ["$\\alpha = \\frac{1}{D} I \\cdot I_u \\cos\\delta \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} I \\cdot I \\cos\\delta \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} I \\cdot I_u \\sin\\delta \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{2} I \\cdot I_u \\cos\\delta \\frac{dM_{12}}{d\\alpha}$"], ans: 0 },
-    { id: 56, q: "Sức điện động của oát mét chuyển đổi Hall là:", opts: ["$e_x = k_x i_x$", "$e_x = k_x B i_x$", "$e_x = B i_x$", "$e_x = k_x B i_x^2$"], ans: 1 },
-    { id: 57, q: "Oát mét điện động thường có các thang đo dòng điện và điện áp như sau:", opts: ["Thang đo dòng điện: 5A, 10A; thang đo điện áp 30V, 150V, 300V.", "Thang đo dòng điện: 10A, 20A, 30A; thang đo điện áp 30V, 150V, 300V.", "Thang đo dòng điện: 5A, 10A, 20A; thang đo điện áp 30V, 150V, 300V.", "Thang đo dòng điện: 5A, 10A; thang đo điện áp 30V, 150V, 300V, 500V."], ans: 0 },
-    { id: 58, q: "Thiết bị đo có buồng cách nhiệt, điện trở đốt nóng $R_x$, cặp nhiệt ngẫu đo chênh lệch nhiệt độ $\\theta_1, \\theta_2$ là:", opts: ["Oát mét nhiệt lượng kế", "Oát mét nhiệt điện", "Oát mét chỉnh lưu", "Oát mét với chuyển đổi Hall"], ans: 0 },
-    { id: 59, q: "Lựa chọn oát mét theo các thông số sau:", opts: ["Điện áp, công suất trên tải.", "Dòng điện, công suất trên tải.", "Dòng điện, điện áp, công suất trên tải.", "Dòng điện, điện áp, điện năng tiêu thụ của tải."], ans: 2 },
-    { id: 60, q: "Đo công suất mạch ba pha bằng hai oát mét có bao nhiêu cách mắc?", opts: ["4 cách mắc", "2 cách mắc", "3 cách mắc", "1 cách mắc"], ans: 2 },
-    { id: 61, q: "Các cách đo công suất cho mạch ba pha cân bằng là:", opts: ["Sử dụng 1 oát mét điện động 1 pha, 2 oát mét 1 pha, 3 oát mét 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng 2 oát mét 1 pha, 3 oát mét 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng 1 oát mét 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử."], ans: 0 },
-    { id: 62, q: "Các cách đo công suất cho mạch ba pha không cân bằng (3 pha 4 dây) là:", opts: ["Sử dụng 3 oát mét điện động một pha; oát mét 3 pha 3 phần tử.", "Sử dụng 2 oát mét điện động một pha, 3 oát mét điện động một pha", "Sử dụng oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng 2 oát mét 1 pha, 3 oát mét 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử."], ans: 0 },
-    { id: 63, q: "Đo công suất phản kháng mạch ba pha bằng một oát mét: cuộn dòng mắc vào pha A, cuộn áp mắc vào hai dây B và C. Xác định số chỉ oát mét?", opts: ["$P_A = U_{BC}I_A\\cos(I_A,U_{BC}) = U_d I_d \\sin\\phi = Q_A$", "$P_A = U_{CA}I_B\\cos(I_B,U_{CA}) = U_d I_d \\sin\\phi = Q_A$", "$P_A = U_{AB}I_C\\cos(I_C,U_{AB}) = U_d I_d \\sin\\phi = Q_A$", "$P_A = U_{BC}I_A\\sin(I_A,U_{BC}) = U_d I_d \\sin\\phi = Q_A$"], ans: 0 },
-    { id: 64, q: "Đo công suất phản kháng mạch ba pha bằng một oát mét: cuộn dòng mắc vào pha B, cuộn áp mắc vào hai dây C và A. Xác định số chỉ oát mét?", opts: ["$P_B = U_{BC}I_A\\cos(I_A,U_{BC}) = U_d I_d \\sin\\phi$", "$P_B = U_{CA}I_B\\cos(I_B,U_{CA}) = U_d I_d \\sin\\phi$", "$P_B = U_{AB}I_C\\cos(I_C,U_{AB}) = U_d I_d \\sin\\phi$", "$P_B = U_{BC}I_A\\sin(I_A,U_{BC}) = U_d I_d \\sin\\phi$"], ans: 1 },
-    { id: 65, q: "Đo công suất phản kháng mạch ba pha bằng một oát mét: cuộn dòng mắc vào pha C, cuộn áp mắc vào hai dây A và B. Xác định số chỉ oát mét?", opts: ["$P_C = U_{CA}I_B\\cos(I_B,U_{CA}) = U_d I_d \\sin\\phi$", "$P_C = U_{BC}I_A\\cos(I_A,U_{BC}) = U_d I_d \\sin\\phi$", "$P_C = U_{AB}I_C\\cos(I_C,U_{AB}) = U_d I_d \\sin\\phi$", "$P_C = U_{BC}I_A\\sin(I_A,U_{BC}) = U_d I_d \\sin\\phi$"], ans: 2 },
-    { id: 66, q: "Điện năng trong mạch xoay chiều một pha được tính như sau:", opts: ["$W = \\int_{t_1}^{t_2} UI\\cos\\varphi dt$", "$W = \\int_{t_1}^{t_2} UI\\sin\\varphi dt$", "$W = \\int_{t_1}^{t_2} UI dt$", "$W = \\int_{t_1}^{t_2} RI\\cos\\varphi dt$"], ans: 0 },
-    { id: 67, q: "Một công tơ có ghi $2000\\text{ vòng/kWh}$ được dùng để đo điện năng của tải. Trong 15 phút đĩa công tơ quay được 150 vòng thì công suất của tải là:", opts: ["200W", "400W", "100W", "300W"], ans: 3 },
-    { id: 68, q: "Số lượng nam châm (nam châm điện và vĩnh cửu / hoặc nam châm hãm) trong công tơ điện một pha thường xét là:", opts: ["2", "1", "3", "4"], ans: 0, note: "(Gồm 2 nam châm điện: cuộn áp & cuộn dòng; hoặc 1 nam châm vĩnh cửu hãm)" },
-    { id: 69, q: "Số vòng quay của công tơ được tính như sau:", opts: ["$N = C_p S t$", "$N = C_p Q t$", "$N = C_p P^2 t$", "$N = C_p P t$"], ans: 3 },
-    { id: 70, q: "Công tơ được chế tạo từ cơ cấu chỉ thị:", opts: ["Cảm ứng", "Điện từ", "Điện động", "Từ điện"], ans: 0 },
-    { id: 71, q: "Công tơ 01 pha có 4 đầu đấu dây được đánh số theo thứ tự 1, 2, 3, 4. Cách đấu dây đúng là:", opts: ["1, 2 đấu lên nguồn; 3, 4 đấu về tải", "1, 3 đấu lên nguồn; 2, 4 đấu về tải", "1, 4 đấu lên nguồn; 2, 3 đấu về tải", "Tất cả các phương án trên đều đúng"], ans: 1 },
-    { id: 72, q: "Sai số của công tơ được tính như sau:", opts: ["$\\gamma_c\\% = \\frac{C_N - C_{đo}}{C_{đo}} 100$", "$\\gamma_c\\% = \\frac{C_N}{C_{đo}} 100$", "$\\gamma_c\\% = \\frac{C_{đo}}{C_N} 100$", "$\\gamma_c\\% = \\frac{C_N + C_{đo}}{C_{đo}} 100$"], ans: 0 },
-    { id: 73, q: "Công tơ một pha trên mặt thang đo có ghi 1kWh - 1500 vòng. Trong thời gian 4 phút công tơ quay được 100 vòng. Tính công suất tiêu thụ của tải?", opts: ["$P = 1500(W)$", "$P = 1000(W)$", "$P = 2000(W)$", "$P = 2500(W)$"], ans: 1 },
-    { id: 74, q: "Công tơ một pha trên mặt thang đo có ghi 1kWh - 1500 vòng. Khi công tơ quay được 3000 vòng tính năng lượng tiêu hao của tải trong thời gian đó:", opts: ["$A = 2,0(Ws)$", "$A = 0,2(Wh)$", "$A = 2,0(kWh)$", "$A = 0,2(kWs)$"], ans: 2 },
-    { id: 75, q: "Sử dụng oát mét điện động một pha có $U_{đm}=300(V)$; $I_{đm}=20(A)$. Thang chia độ có 150 vạch. Khi đo kim oát mét lệch đi 100 vạch. Xác định công suất tiêu thụ của tải?", opts: ["$P = 3000(W)$", "$P = 6000(W)$", "$P = 4500(W)$", "$P = 4000(W)$"], ans: 3 },
-    { id: 76, q: "Phương trình Mômen quay trong công tơ một pha là:", opts: ["$M_q = UI\\cos\\varphi$", "$M_q = kUI\\cos\\varphi$", "$M_q = kUI\\sin\\varphi$", "$M_q = kUI\\cos\\beta$"], ans: 1 },
-    { id: 77, q: "Đơn vị của hằng số công tơ $C_p$ là:", opts: ["vòng/kWh", "vòng.kWh", "vòng/kWs", "vòng/Wh"], ans: 0 },
-    { id: 78, q: "Phát biểu nào sau đây là sai?", opts: ["Mômen cản trong công tơ không phụ thuộc vào từ thông của nam châm vĩnh cửu.", "Mômen cản trong công tơ một pha phụ thuộc vào từ thông của nam châm vĩnh cửu và dòng điện xoáy sinh ra ở trong đĩa nhôm.", "Dòng điện xoáy sinh ra trong đĩa nhôm phụ thuộc vào từ thông của nam châm vĩnh cửu và tốc độ quay của đĩa nhôm.", "Số vòng quay của công tơ sau một thời gian t tỷ lệ với năng lượng tiêu thụ của phụ tải trong thời gian ấy."], ans: 0 },
-    { id: 79, q: "Ý nghĩa của hằng số công tơ $C_p$ là?", opts: ["Số vòng quay của công tơ khi tiêu hao công suất 1W trong 1 phút.", "Số vòng quay của công tơ khi tiêu hao công suất 1W trong 1 giờ.", "Số vòng quay của công tơ khi tiêu hao công suất 1kW trong 1 phút.", "Số vòng quay của công tơ khi tiêu hao công suất 1kW trong 1 giờ."], ans: 3 },
-    { id: 80, q: "Quy trình kiểm tra hằng số công tơ là:", opts: ["Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=0$. Khi đó $P=U_{đm}I_{đm}$. Trong khoảng thời gian t công tơ quay được N vòng ta có $C_p = N/(P_{đm}t)$", "Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=90^\\circ$. Trong thời gian t quay được N vòng ta có $C_p = N/(P_{đm}t)$", "Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=45^\\circ$. Trong thời gian t quay được N vòng ta có $C_p = N/(P_{đm}t)$", "Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=60^\\circ$. Trong thời gian t quay được N vòng ta có $C_p = N/(P_{đm}t)$"], ans: 0 },
-    { id: 81, q: "Quy trình hiệu chỉnh tự quay của công tơ là:", opts: ["Điều chỉnh $U = U_{đm}$; $I=0$. Nếu công tơ quay ta phải điều chỉnh vị trí của vít chỉnh cho đến khi công tơ đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=0$. Nếu công tơ quay ta phải điều chỉnh vị trí của vít chỉnh cho đến khi công tơ đứng yên.", "Điều chỉnh $U = U_{đm}$; $I=0$; $\\varphi=45^\\circ$. Điều chỉnh vít chỉnh đến khi đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=60^\\circ$. Điều chỉnh vít chỉnh đến khi đứng yên."], ans: 0 },
-    { id: 82, q: "Quy trình hiệu chỉnh góc lệch pha $90^\\circ$ (hiệu chỉnh góc) của công tơ là:", opts: ["Điều chỉnh $U = U_{đm}$; $I=I_{đm}$; $\\varphi=90^\\circ$. Nếu công tơ quay ta điều chỉnh bộ phân nhánh từ của cuộn áp hoặc vòng ngắn mạch của cuộn dòng cho đến khi công tơ đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=90^\\circ$. Điều chỉnh bộ phân nhánh từ đến khi đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=I_{đm}$; $\\varphi=0$. Điều chỉnh bộ phân nhánh từ đến khi đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=0$. Điều chỉnh bộ phân nhánh từ đến khi đứng yên."], ans: 0 },
-    { id: 84, q: "Đo tần số bằng phương pháp biến đổi thẳng bao gồm:", opts: ["Tần số kế cơ điện tương tự; tần số kế điện dung tương tự; tần số kế chỉ thị số.", "Tần số kế cơ điện tương tự; tần số kế điện dung tương tự; tần số kế trộn tần", "Tần số kế điện dung tương tự; tần số kế chỉ thị số; tần số kế trộn tần", "Tần số kế cơ điện tương tự; tần số kế trộn tần; tần số kế chỉ thị số."], ans: 0 },
-    { id: 85, q: "Đo tần số bằng phương pháp so sánh bao gồm:", opts: ["Tần số kế trộn tần; tần số kế cộng hưởng; cầu xoay chiều phụ thuộc tần số.", "Tần số kế trộn tần; tần số kế cộng hưởng; tần số kế cơ điện tương tự.", "Tần số kế cơ điện tương tự; tần số kế cộng hưởng; cầu xoay chiều phụ thuộc tần số.", "Tần số kế trộn tần; tần số kế cơ điện tương tự; cầu xoay chiều phụ thuộc tần số."], ans: 0 },
-    { id: 86, q: "Trong tần số kế cộng hưởng điện từ quan hệ giữa tần số dao động riêng của mỗi thanh kim loại $f$ và tần số cần đo $f_x$ là:", opts: ["$f = f_x$", "$f = 2 \\cdot f_x$", "$f = f_x / 2$", "$f = 3 f_x$"], ans: 1 },
-    { id: 87, q: "Phát biểu nào sau đây là đúng đối với tần số kế cộng hưởng điện từ?", opts: ["Giới hạn đo hẹp", "Cấu tạo đơn giản, bền", "Không sử dụng được ở nơi có độ rung lớn", "Tất cả các phương án trên đều đúng"], ans: 3 },
-    { id: 88, q: "Số lượng cuộn dây trong cơ cấu chỉ thị lô gô mét điện động là:", opts: ["4 cuộn dây", "2 cuộn dây", "1 cuộn dây", "3 cuộn dây"], ans: 3, note: "(Gồm 1 cuộn tĩnh A và 2 cuộn động B1, B2)" },
-    { id: 89, q: "Tần số kế dùng lô gô mét kết hợp mạch cộng hưởng $L_2, C_2$ và nhánh tụ $C_1$ là:", opts: ["Tần số kế điện tử", "Tần số kế điện từ", "Tần số kế điện động", "Tần số kế điện dung"], ans: 2 },
-    { id: 90, q: "Cách đấu nối các cuộn dây trong tần số kế điện động là:", opts: ["Cuộn $B_1$ đấu với $C_1$; cuộn $B_2$ đấu nối tiếp với cuộn A và đấu với $R_2, L_2, C_2$", "Cuộn $B_1$ đấu với $R_2, L_2, C_2$; cuộn $B_2$ đấu nối tiếp với cuộn A và đấu với $C_1$.", "Cuộn $B_1$ đấu nối tiếp với cuộn A và $C_1$; cuộn $B_2$ đấu với $R_2, L_2, C_2$", "Cuộn $B_1$ đấu nối tiếp với cuộn A và đấu với $R_2, L_2, C_2$; cuộn $B_2$ đấu với $C_1$"], ans: 0 },
-    { id: 91, q: "Tần số kế phóng nạp tụ điện có dạng sơ đồ khóa K chuyển mạch tần số $f_x$, xác định công thức tính tần số:", opts: ["$f_x = \\frac{I}{C(U_1 - U_2)}$", "$f_x = \\frac{I}{U_1 - U_2}$", "$f_x = \\frac{C}{U_1 - U_2}$", "$f_x = \\frac{I}{C(U_1 + U_2)}$"], ans: 0 },
-    { id: 92, q: "Đo điện trở bằng ampe mét và vôn mét (sơ đồ vôn mét mắc trực tiếp sau ampe mét, đo trực tiếp điện áp trên $R_x$) có sai số phương pháp được tính như sau:", opts: ["$\\beta\\% = -\\frac{R_x}{R_x - R_v} \\cdot 100$", "$\\beta\\% = -\\frac{R_v - R_x}{R_x + R_v} \\cdot 100$", "$\\beta\\% = -\\frac{R_x}{R_x + R_v} \\cdot 100$", "$\\beta\\% = -\\frac{R_v}{R_x} \\cdot 100$"], ans: 2 },
-    { id: 93, q: "Đo điện trở bằng ampe mét và vôn mét (sơ đồ ampe mét mắc nối tiếp trực tiếp với $R_x$, vôn mét đo tổng điện áp trên cả A và $R_x$) có sai số được tính như sau:", opts: ["$\\beta\\% = \\frac{R_x}{R_A} \\cdot 100$", "$\\beta\\% = \\frac{R_A}{R_x} \\cdot 100$", "$\\beta\\% = \\frac{R_A}{R_A + R_x} \\cdot 100$", "$\\beta\\% = \\frac{R_A}{R_x - R_A} \\cdot 100$"], ans: 1 },
-    { id: 94, q: "Đo điện trở bằng vôn mét và điện trở mẫu $R_0$ mắc nối tiếp với $R_x$. Công thức tính điện trở cần đo là:", opts: ["$R_x = \\frac{U_x}{U_0} R_0$", "$R_x = \\frac{U_0}{U_x} R_0$", "$R_x = \\frac{U_x}{U_0 R_0}$", "$R_x = \\frac{U_0}{U_x R_0}$"], ans: 0 },
-    { id: 95, q: "Đo điện trở $R_x$ bằng phương pháp vôn mét và điện trở mẫu, biết $U_0=100(V)$; $U_x=50(V)$; $R_0=100(\\Omega)$, điện trở cần đo là:", opts: ["$R_x = 250(\\Omega)$", "$R_x = 150(\\Omega)$", "$R_x = 200(\\Omega)$", "$R_x = 50(\\Omega)$"], ans: 3 },
-    { id: 96, q: "Đo điện trở bằng ampe mét và điện trở mẫu $R_0$ mắc song song với $R_x$. Công thức tính điện trở cần đo là:", opts: ["$R_x = \\frac{I_x}{I_0} R_0$", "$R_x = \\frac{I_0}{I_x} R_0$", "$R_x = \\frac{I_0}{I_x R_0}$", "$R_x = \\frac{I_x}{I_0 R_0}$"], ans: 1 },
-    { id: 97, q: "Đo điện trở $R_x$ bằng ampe mét và điện trở mẫu, biết $I_0=10(A)$; $I_x=5(A)$; $R_0=100(\\Omega)$, điện trở cần đo là:", opts: ["$R_x = 10(\\Omega)$", "$R_x = 100(\\Omega)$", "$R_x = 50(\\Omega)$", "$R_x = 200(\\Omega)$"], ans: 3 },
-    { id: 98, q: "Đo điện trở $R=400(\\Omega)$ sử dụng ampe mét có $R_A=0,5(\\Omega)$; vôn mét có $R_V=100(k\\Omega)$. Lựa chọn sơ đồ mắc và tính toán sai số của phép đo? (Sơ đồ a: V đo trực tiếp R; Sơ đồ b: A mắc nối tiếp trực tiếp R)", opts: ["Sơ đồ b, sai số $\\gamma\\% = 0,125\\%$", "Sơ đồ a, sai số $\\gamma\\% = -0,4\\%$", "Sơ đồ a, sai số $\\gamma\\% = 0,125\\%$", "Sơ đồ b, sai số $\\gamma\\% = -0,4\\%$"], ans: 0 },
-    { id: 99, q: "Ôm mét nối tiếp và ôm mét song song được chế tạo từ cơ cấu chỉ thị là:", opts: ["Điện động", "Từ điện", "Điện từ", "Cảm ứng"], ans: 1 },
-    { id: 100, q: "Dòng điện qua cơ cấu chỉ thị của ôm mét nối tiếp là:", opts: ["$I_{ct} = \\frac{U_0}{r_{ct} + R_p + R_x}$", "$I_{ct} = \\frac{U_0}{r_{ct} + R_p}$", "$I_{ct} = \\frac{U_0}{r_{ct} + R_x}$", "$I_{ct} = \\frac{U_0}{R_p + R_x}$"], ans: 0 },
-    { id: 101, q: "Nhận định nào là sai đối với ôm mét nối tiếp:", opts: ["Khi $R_x \\rightarrow \\infty$ thì $I_{ct} \\rightarrow \\max$", "$I_{ct} = \\frac{U_0}{r_{ct} + R_p + R_x}$", "Ôm mét có thang đo ngược", "Không câu nào đúng (Tất cả A, D đều sai)"], ans: 0 },
-    { id: 102, q: "Nhận định nào là sai đối với ôm mét song song (mắc $R_x$ song song với cơ cấu CT):", opts: ["Khi $R_x \\rightarrow \\infty$ thì $I_{ct} \\rightarrow 0$", "$R_\\Omega = \\frac{r_{ct}}{1 + \\frac{r_{ct}}{R_p + R}}$", "Ôm mét có thang đo thuận", "Khi $R_x \\rightarrow \\infty$ thì $I_{ct} \\rightarrow \\max$"], ans: 0 },
-    { id: 103, q: "Đặc điểm về thang đo của ôm mét nối tiếp là:", opts: ["Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo thuận.", "Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo ngược.", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo thuận.", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo ngược."], ans: 1 },
-    { id: 104, q: "Điện trở trong tương đương của ôm mét song song là:", opts: ["$R_\\Omega = \\frac{(R_p + R)}{R_p + R + r_{ct}}$", "$R_\\Omega = \\frac{(R_p + R) r_{ct}}{R_p + R + r_{ct}}$", "$R_\\Omega = \\frac{R_p r_{ct}}{R_p + R + r_{ct}}$", "$R_\\Omega = \\frac{R r_{ct}}{R_p + R + r_{ct}}$"], ans: 1 },
-    { id: 105, q: "Đặc điểm về thang đo của ôm mét song song là:", opts: ["Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo thuận", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo thuận", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo ngược", "Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo ngược"], ans: 1 },
-    { id: 106, q: "Cơ cấu chỉ thị sử dụng trong ôm mét nhiều thang đo là:", opts: ["Cơ cấu chỉ thị điện động", "Cơ cấu chỉ thị điện từ", "Cơ cấu chỉ thị từ điện", "Cơ cấu chỉ thị cảm ứng"], ans: 2 },
-    { id: 107, q: "Ôm mét kiểu lô gô mét (Mêgôm mét) có phương trình góc quay là:", opts: ["$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_2 + R_3 + r_2 + R_x}{R_1 + r_1})$", "$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_2 + R_3 + r_2}{R_1 + r_1})$", "$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_2 + r_2 + R_x}{R_1 + r_1})$", "$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_3 + r_2 + R_x}{R_1 + r_1})$"], ans: 0 },
-    { id: 108, q: "Sử dụng cầu đơn (cầu Wheatstone) đo điện trở. Xác định $R_x$ biết: $R_3=2000(\\Omega)$; $R_2=100(\\Omega)$; $R_1=15(\\Omega)$ (với điều kiện cân bằng $R_x R_2 = R_1 R_3$):", opts: ["$R_x = 200(\\Omega)$", "$R_x = 300(\\Omega)$", "$R_x = 150(\\Omega)$", "$R_x = 100(\\Omega)$"], ans: 1 },
-    { id: 109, q: "Sử dụng cầu đơn đo điện trở như hình vẽ, công thức tính $R_x$ là:", opts: ["$R_x = \\frac{R_3}{R_1} R_2 (\\Omega)$", "$R_x = \\frac{R_2}{R_3} R_1 (\\Omega)$", "$R_x = \\frac{R_3}{R_2} R_1 (\\Omega)$", "$R_x = \\frac{R_1}{R_3} R_2 (\\Omega)$"], ans: 2 },
-    { id: 110, q: "Tụ điện tổn hao nhỏ được mô tả bằng các phần tử sau:", opts: ["C mắc nối tiếp với R", "C mắc song song với R", "(C mắc nối tiếp với $R_1$) song song với $R_2$", "(C mắc song song với $R_1$) nối tiếp với $R_2$"], ans: 0 },
-    { id: 111, q: "Tụ điện tổn hao lớn được mô tả bằng các phần tử sau:", opts: ["C mắc song song với R", "C mắc nối tiếp với R", "(C mắc nối tiếp với $R_1$) song song với $R_2$", "(C mắc song song với $R_1$) nối tiếp với $R_2$"], ans: 0 },
-    { id: 112, q: "Hệ số tổn hao của tụ điện được ký hiệu là:", opts: ["$\\text{tg}\\gamma$", "$\\text{tg}\\alpha$", "$\\text{tg}\\beta$", "$\\text{tg}\\delta$"], ans: 3 },
-    { id: 113, q: "Cầu đo tụ điện tổn hao nhỏ (nhánh 1 gồm $R_x$ nối tiếp $C_x$; nhánh đối diện là $R_2$; nhánh mẫu $R_M$ nối tiếp $C_M$, nhánh đối diện là $R_1$). Công thức xác định thành phần điện trở và điện dung là:", opts: ["$R_x = R_M \\frac{R_2}{R_1}$; $C_x = C_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_1}{R_2}$", "$R_x = C_M \\frac{R_1}{R_2}$; $C_x = R_M \\frac{R_1}{R_2}$"], ans: 1 },
-    { id: 114, q: "Cầu đo tụ điện tổn hao nhỏ. Xác định hệ số tổn hao điện môi $\\text{tg}\\delta$ ở tần số $f=100(Hz)$ biết $R_M=1(\\Omega)$; $C_M=1000(\\mu F)$?", opts: ["$\\text{tg}\\delta = 1,1$", "$\\text{tg}\\delta = 0,1$", "$\\text{tg}\\delta = 0,628$", "$\\text{tg}\\delta = 3,1$"], ans: 2 },
-    { id: 115, q: "Cầu đo tụ điện tổn hao nhỏ như hình vẽ. Công thức xác định tổn hao điện môi là:", opts: ["$\\text{tg}\\delta = \\omega R_M C_M$", "$\\text{tg}\\delta = 1 / (\\omega R_M C_M)$", "$\\text{tg}\\delta = \\omega R_M / C_M$", "$\\text{tg}\\delta = \\omega C_M / R_M$"], ans: 0 },
-    { id: 116, q: "Cầu đo tụ điện tổn hao lớn ($R_x // C_x$ và $R_M // C_M$). Công thức xác định thành phần điện trở và điện dung là:", opts: ["$R_x = R_M \\frac{R_2}{R_1}$; $C_x = C_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_2}{R_1}$; $C_x = C_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_2}{R_1}$"], ans: 3 },
-    { id: 117, q: "Cầu đo tụ điện tổn hao lớn. Xác định hệ số tổn hao điện môi $\\text{tg}\\delta$ ở tần số $f=50(Hz)$ biết $R_M=1000(\\Omega)$; $C_M=100(\\mu F)$?", opts: ["$\\text{tg}\\delta = 0,3180$", "$\\text{tg}\\delta = 0,0318$", "$\\text{tg}\\delta = 0,1308$", "$\\text{tg}\\delta = 0,1803$"], ans: 1 },
-    { id: 118, q: "Cầu đo tụ điện tổn hao lớn như hình vẽ. Công thức xác định tổn hao điện môi là:", opts: ["$\\text{tg}\\delta = \\omega R_M C_M$", "$\\text{tg}\\delta = \\frac{R_M C_M}{\\omega}$", "$\\text{tg}\\delta = \\frac{1}{\\omega R_M C_M}$", "$\\text{tg}\\delta = \\frac{\\omega}{R_M C_M}$"], ans: 2 },
-    { id: 119, q: "Cầu đo điện cảm dùng điện cảm mẫu như hình vẽ. Công thức xác định thành phần điện trở và điện cảm là:", opts: ["$R_x = R_M \\frac{R_1}{R_2}$; $L_x = L_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $L_x = L_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_2}{R_1}$; $L_x = L_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_2}{R_1}$; $L_x = L_M \\frac{R_2}{R_1}$"], ans: 1 },
-    { id: 120, q: "Cầu đo điện cảm dùng tụ điện mẫu (Cầu Maxwell) như hình vẽ. Công thức xác định thành phần điện trở và điện cảm là:", opts: ["$R_x = R_1 \\frac{R_3}{R_M}$; $L_x = C_M R_1 R_3$", "$R_x = R_1 \\frac{R_M}{R_3}$; $L_x = C_M R_1 R_3$", "$R_x = R_1 \\frac{R_3}{R_M}$; $L_x = C_M \\frac{R_1}{R_3}$", "$R_x = R_1 \\frac{R_3}{R_M}$; $L_x = \\frac{C_M}{R_1 R_3}$"], ans: 0 },
-    { id: 121, q: "Phát biểu nào sau đây là sai? Dao động ký có thể xác định được:", opts: ["Giá trị điện áp của tín hiệu.", "Mức độ ồn của tín hiệu.", "Tần số dao động của tín hiệu.", "Góc lệch pha giữa hai tín hiệu."], ans: 1 },
-    { id: 122, q: "Để điều chỉnh sự hội tụ của chùm tia điện tử cần điều chỉnh:", opts: ["Điện áp đặt vào bản lệch dọc", "Điện áp đặt vào các Cathode", "Điện áp đặt vào lưới điều khiển", "Điện áp đặt vào Anode"], ans: 3 },
-    { id: 123, q: "Lớp than chì xung quanh ống CRT màn huỳnh quang dùng để:", opts: ["Hấp thụ các điện tử phát xạ thứ cấp", "Trung hòa điện tích", "Hấp thụ các điện tích gây nhiễu", "Triệt tiêu độ dư quang"], ans: 0 },
-    { id: 124, q: "Điều chỉnh VOLT/DIV = 5(V/DIV), TIME/DIV = 0,2 (s/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét trên màn hình được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định chu kỳ của tín hiệu trên?", opts: ["$T = 2(s)$", "$T = 1(s)$", "$T = 0,5(s)$", "$T = 0,2(s)$"], ans: 1 },
-    { id: 125, q: "Phần điều khiển màn hình của dao động ký bao gồm:", opts: ["Điều khiển độ sáng của sóng (INTENSITY); điều chỉnh độ nét của dạng sóng (FOCUS); điều khiển độ lệch của trục ngang (TRACE).", "Điều khiển độ sáng (INTENSITY); điều chỉnh độ nét (FOCUS); điều khiển vị trí và tỷ lệ theo chiều ngang (TIME/DIV).", "Điều chỉnh độ nét (FOCUS); điều khiển độ lệch trục ngang (TRACE); điều khiển tỷ lệ chiều ngang (TIME/DIV).", "Điều khiển độ sáng (INTENSITY); điều khiển tỷ lệ chiều ngang (TIME/DIV); điều khiển độ lệch trục ngang (TRACE)."], ans: 0 },
-    { id: 126, q: "Để điều khiển vị trí và tỷ lệ của dạng sóng theo chiều ngang sử dụng núm điều khiển:", opts: ["TIME/DIV", "INTENSITY", "VOLT/DIV", "TRACE"], ans: 0 },
-    { id: 127, q: "Phần điều khiển theo trục đứng của dao động ký sử dụng lựa chọn nào sau đây để hiển thị tín hiệu của cả hai kênh?", opts: ["DC/AC/GND", "INVERT", "DUAL", "ADD"], ans: 2 },
-    { id: 128, q: "Để điều khiển độ nét của vạch sáng trên màn hình dao động ký điều khiển nút nào sau đây:", opts: ["FOCUS", "INTENSITY", "Y-POSITION", "TRACE"], ans: 0 },
-    { id: 129, q: "Điều chỉnh núm VOLT/DIV = 1(VOLT/DIV). Trên hình màn hình dao động ký (biên độ đỉnh 3 ô), xác định giá trị điện áp hiệu dụng của tín hiệu?", opts: ["$U = 2(V)$", "$U = 3/\\sqrt{2}(V)$", "$U = 2\\sqrt{2}(V)$", "$U = 1/\\sqrt{2}(V)$"], ans: 1, note: "(Hình trang 34-35 PDF: Sóng sin có đỉnh cao 3 ô, 1 chu kỳ chiếm 4 ô ngang)" },
-    { id: 130, q: "Điều chỉnh núm TIME/DIV = 1(ms/DIV). Trên hình màn hình dao động ký (1 chu kỳ chiếm 4 ô ngang), xác định chu kỳ của tín hiệu điện áp?", opts: ["$T = 8(ms)$", "$T = 2(ms)$", "$T = 4(ms)$", "$T = 16(ms)$"], ans: 2 },
-    { id: 131, q: "Điều chỉnh núm có TIME/DIV = 0,5(ms/DIV) (1 chu kỳ chiếm 4 ô ngang). Xác định tần số của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$f = 500(Hz)$", "$f = 250(Hz)$", "$f = 520(Hz)$", "$f = 1000(Hz)$"], ans: 0 },
-    { id: 132, q: "Điều chỉnh núm TIME/DIV = 2(ms/DIV) (1 chu kỳ chiếm 4 ô ngang). Xác định tần số của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$f = 152(Hz)$", "$f = 25(Hz)$", "$f = 45(Hz)$", "$f = 125(Hz)$"], ans: 3 },
-    { id: 133, q: "Điều chỉnh VOLT/DIV = 5(V/DIV), TIME/DIV = 0,2(s/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được một chu kỳ với biên độ cực đại là 3 ô đứng. Xác định giá trị điện áp hiệu dụng của tín hiệu trên?", opts: ["$U = \\frac{15}{\\sqrt{2}}(V)$", "$U = 15\\sqrt{2}(V)$", "$U = 3\\sqrt{2}(V)$", "$U = 15(V)$"], ans: 0 },
-    { id: 134, q: "Điều chỉnh VOLT/DIV = 5(V/DIV), TIME/DIV = 0,2(s/DIV). Màn hình có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định chu kỳ của tín hiệu trên?", opts: ["$T = 1(s)$", "$T = 2(s)$", "$T = 0,5(s)$", "$T = 0,2(s)$"], ans: 0 },
-    { id: 135, q: "Điều chỉnh VOLT/DIV = 0,5(V/DIV), TIME/DIV = 0,1(ms/DIV). Màn hình có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được bốn chu kỳ với biên độ cực đại là 2 ô đứng. Xác định tần số của tín hiệu trên?", opts: ["$f = 4000(Hz)$", "$f = 2000(Hz)$", "$f = 1000(Hz)$", "$f = 500(Hz)$"], ans: 0 },
-    { id: 136, q: "Yêu cầu của bộ khuếch đại trong dao động ký là:", opts: ["Có độ méo về pha là ít trong dải tần số rộng", "Có độ méo về biên độ ít trong dải tần số rộng", "Hệ số khuếch đại ổn định", "Tất cả các phương án trên là đúng"], ans: 3 },
-    { id: 137, q: "Điều chỉnh VOLT/DIV = 5(V/DIV), TIME/DIV = 0,1(s/DIV). Màn hình có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định chu kỳ của tín hiệu trên?", opts: ["$T = 0,5(s)$", "$T = 0,2(s)$", "$T = 0,1(s)$", "$T = 2(s)$"], ans: 0 },
-    { id: 138, q: "Điều chỉnh VOLT/DIV = 5(V/DIV), TIME/DIV = 0,1(s/DIV). Màn hình có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định tần số của tín hiệu trên?", opts: ["$f = 1(Hz)$", "$f = 2(Hz)$", "$f = 3(Hz)$", "$f = 4(Hz)$"], ans: 1 },
-    { id: 139, q: "Điều chỉnh núm TIME/DIV = 2(ms/DIV) (1 chu kỳ chiếm 4 ô ngang). Xác định chu kỳ của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$T = 8(ms)$", "$T = 2(ms)$", "$T = 4(ms)$", "$T = 16(ms)$"], ans: 0 },
-    { id: 140, q: "Ứng dụng của dao động ký:", opts: ["Đo dòng điện; đo điện áp; đo tần số; đo góc pha", "Quan sát tín hiệu; đo điện áp; đo tần số; đo dòng điện", "Quan sát tín hiệu; đo điện áp; đo tần số; đo góc pha", "Quan sát tín hiệu; đo điện áp; đo dòng điện; đo góc pha"], ans: 2 },
-    { id: 141, q: "Tín hiệu quét của dao động ký được đưa vào từ bộ khuếch đại X (hoặc tạo ra trong mạch quét) có dạng nào sau đây?", opts: ["Xung răng cưa", "Hình sin", "Xung vuông", "Xung tam giác đều"], ans: 0, note: "(Lưu ý: Đề gốc in nhầm 'bộ khuếch đại Y', bản chất tín hiệu quét ngang là xung răng cưa)" },
-    { id: 142, q: "Điều chỉnh núm TIME/DIV = 0,1(ms/DIV) (1 chu kỳ chiếm 4 ô ngang). Xác định chu kỳ của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$T = 4(ms)$", "$T = 40(ms)$", "$T = 0,1(ms)$", "$T = 0,4(ms)$"], ans: 3 }
+// Kho hình vẽ SVG chuẩn kỹ thuật cho các câu hỏi có sơ đồ trong đề cương
+const diagrams = {
+    shunt_ring: `<svg width="360" height="150" viewBox="0 0 360 150">
+        <rect x="60" y="20" width="90" height="24" fill="none" stroke="#000" stroke-width="1.5"/>
+        <text x="92" y="36" font-size="12" font-family="serif">Rct</text>
+        <circle cx="195" cy="32" r="16" fill="none" stroke="#000" stroke-width="1.5"/>
+        <text x="184" y="36" font-size="12" font-family="serif">Ict</text>
+        <line x1="30" y1="32" x2="60" y2="32" stroke="#000" stroke-width="1.5"/>
+        <line x1="150" y1="32" x2="179" y2="32" stroke="#000" stroke-width="1.5"/>
+        <line x1="211" y1="32" x2="310" y2="32" stroke="#000" stroke-width="1.5"/>
+        <line x1="30" y1="32" x2="30" y2="95" stroke="#000" stroke-width="1.5"/>
+        <rect x="60" y="85" width="55" height="20" fill="none" stroke="#000" stroke-width="1.5"/>
+        <text x="80" y="99" font-size="12">R1</text>
+        <rect x="145" y="85" width="55" height="20" fill="none" stroke="#000" stroke-width="1.5"/>
+        <text x="165" y="99" font-size="12">R2</text>
+        <rect x="230" y="85" width="55" height="20" fill="none" stroke="#000" stroke-width="1.5"/>
+        <text x="250" y="99" font-size="12">R3</text>
+        <line x1="30" y1="95" x2="60" y2="95" stroke="#000" stroke-width="1.5"/>
+        <line x1="115" y1="95" x2="145" y2="95" stroke="#000" stroke-width="1.5"/>
+        <line x1="200" y1="95" x2="230" y2="95" stroke="#000" stroke-width="1.5"/>
+        <line x1="285" y1="95" x2="310" y2="95" stroke="#000" stroke-width="1.5"/>
+        <line x1="310" y1="32" x2="310" y2="95" stroke="#000" stroke-width="1.5"/>
+        <line x1="130" y1="95" x2="130" y2="125" stroke="#000" stroke-width="1.5"/><text x="124" y="140" font-size="12">I1</text>
+        <line x1="215" y1="95" x2="215" y2="125" stroke="#000" stroke-width="1.5"/><text x="209" y="140" font-size="12">I2</text>
+        <line x1="310" y1="95" x2="310" y2="125" stroke="#000" stroke-width="1.5"/><text x="304" y="140" font-size="12">I3</text>
+    </svg>`,
+    volt_series: `<svg width="380" height="120" viewBox="0 0 380 120">
+        <circle cx="45" cy="40" r="16" fill="none" stroke="#000" stroke-width="1.5"/><text x="37" y="44" font-size="12">cc</text>
+        <rect x="85" y="30" width="55" height="20" fill="none" stroke="#000" stroke-width="1.5"/><text x="103" y="44" font-size="12">Rp1</text>
+        <rect x="165" y="30" width="55" height="20" fill="none" stroke="#000" stroke-width="1.5"/><text x="183" y="44" font-size="12">Rp2</text>
+        <rect x="245" y="30" width="55" height="20" fill="none" stroke="#000" stroke-width="1.5"/><text x="263" y="44" font-size="12">Rp3</text>
+        <line x1="15" y1="40" x2="29" y2="40" stroke="#000" stroke-width="1.5"/>
+        <line x1="61" y1="40" x2="85" y2="40" stroke="#000" stroke-width="1.5"/>
+        <line x1="140" y1="40" x2="165" y2="40" stroke="#000" stroke-width="1.5"/>
+        <line x1="220" y1="40" x2="245" y2="40" stroke="#000" stroke-width="1.5"/>
+        <line x1="300" y1="40" x2="330" y2="40" stroke="#000" stroke-width="1.5"/>
+        <line x1="73" y1="40" x2="73" y2="85" stroke="#000"/><text x="64" y="102" font-size="12">Ucc</text>
+        <line x1="152" y1="40" x2="152" y2="85" stroke="#000"/><text x="145" y="102" font-size="12">U1</text>
+        <line x1="232" y1="40" x2="232" y2="85" stroke="#000"/><text x="225" y="102" font-size="12">U2</text>
+        <line x1="330" y1="40" x2="330" y2="85" stroke="#000"/><text x="323" y="102" font-size="12">U3</text>
+    </svg>`,
+    osc_screen: `<svg width="340" height="220" viewBox="0 0 340 220">
+        <rect x="20" y="10" width="300" height="200" fill="#f8fafc" stroke="#334155" stroke-width="2"/>
+        <!-- Grid 10x8 (30px x 25px) -->
+        <g stroke="#cbd5e1" stroke-width="1">
+            <line x1="50" y1="10" x2="50" y2="210"/><line x1="80" y1="10" x2="80" y2="210"/>
+            <line x1="110" y1="10" x2="110" y2="210"/><line x1="140" y1="10" x2="140" y2="210"/>
+            <line x1="170" y1="10" x2="170" y2="210" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="200" y1="10" x2="200" y2="210"/><line x1="230" y1="10" x2="230" y2="210"/>
+            <line x1="260" y1="10" x2="260" y2="210"/><line x1="290" y1="10" x2="290" y2="210"/>
+            <line x1="20" y1="35" x2="320" y2="35"/><line x1="20" y1="60" x2="320" y2="60"/>
+            <line x1="20" y1="85" x2="320" y2="85"/>
+            <line x1="20" y1="110" x2="320" y2="110" stroke="#64748b" stroke-width="1.5"/>
+            <line x1="20" y1="135" x2="320" y2="135"/><line x1="20" y1="160" x2="320" y2="160"/>
+            <line x1="20" y1="185" x2="320" y2="185"/>
+        </g>
+        <!-- Sóng sin: Biên độ = 3 ô (75px), Chu kỳ = 4 ô (120px) -->
+        <path d="M 20 110 Q 50 -35, 80 110 T 140 110 T 200 110 T 260 110 T 320 110" fill="none" stroke="#1e293b" stroke-width="2.5"/>
+        <text x="24" y="26" font-size="11" fill="#475569">Biên độ đỉnh = 3 ô dọc | 1 Chu kỳ = 4 ô ngang</text>
+    </svg>`,
+    wheatstone: `<svg width="260" height="170" viewBox="0 0 260 170">
+        <polygon points="130,20 210,85 130,150 50,85" fill="none" stroke="#000" stroke-width="1.5"/>
+        <line x1="50" y1="85" x2="210" y2="85" stroke="#000" stroke-width="1.5"/>
+        <circle cx="130" cy="85" r="14" fill="#fff" stroke="#000" stroke-width="1.5"/><text x="121" y="89" font-size="11">CT</text>
+        <text x="65" y="48" font-size="12">R2</text><text x="180" y="48" font-size="12">R3</text>
+        <text x="65" y="132" font-size="12">R1</text><text x="180" y="132" font-size="12">Rx</text>
+    </svg>`
+};
+
+// Ngân hàng 141 câu hỏi đầy đủ + Lời giải chi tiết
+const bank = [
+    { id: 1, ch: 1, q: "Yêu cầu với ampe mét là:", opts: ["$R \\rightarrow \\infty$", "$R \\approx 0$", "Mắc song song với tải", "Công suất tiêu thụ lớn"], ans: 1, exp: "Ampe mét mắc nối tiếp với tải nên điện trở trong phải rất nhỏ ($R \\approx 0$) để không làm sụt áp và thay đổi dòng điện mạch cần đo." },
+    { id: 2, ch: 1, q: "Phát biểu nào sau đây là sai?", opts: ["Ampe mét được mắc nối tiếp với tải", "Công suất tiêu thụ của ampe mét nhỏ", "Điện trở của ampe mét nhỏ", "Điện trở của ampe mét lớn"], ans: 3 },
+    { id: 3, ch: 1, q: "Công suất tiêu thụ của ampe mét được tính như sau:", opts: ["$P_A = I_A^2 \\cdot R_A$", "$P_A = I_A^2 \\cdot R^2$", "$P_A = U_A \\cdot R_A^2$", "$P_A = U_A \\cdot R_A$"], ans: 0 },
+    { id: 4, ch: 1, diag: "shunt_ring", q: "Mạch mở rộng giới hạn đo cho ampe mét từ điện có dạng như hình vẽ, cho biết công thức tính các điện trở để mở rộng giới hạn đo của các thang đo tương ứng?", opts: ["$R_{S1}=\\frac{R_{ct}+R_3+R_2}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}+R_3}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}}{I_3/I_{ct}-1}$", "$R_{S1}=\\frac{R_{ct}+R_1}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}+R_1+R_2}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}+R_1+R_2+R_3}{I_3/I_{ct}-1}$", "$R_{S1}=\\frac{R_{ct}}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}}{I_3/I_{ct}-1}$", "$R_{S1}=\\frac{R_{ct}+R_3}{I_1/I_{ct}-1}$; $R_{S2}=\\frac{R_{ct}+R_2}{I_2/I_{ct}-1}$; $R_{S3}=\\frac{R_{ct}+R_1}{I_3/I_{ct}-1}$"], ans: 0, exp: "Ở thang $I_1$, điện trở nhánh cơ cấu gồm $R_{ct}+R_2+R_3$ mắc song song với $R_{S1}=R_1$." },
+    { id: 5, ch: 1, diag: "shunt_ring", q: "Mạch mở rộng giới hạn đo cho ampe mét từ điện có dạng như hình vẽ, cho biết các điện trở sun tương ứng?", opts: ["$R_{s1}=R_1+R_2$; $R_{s2}=R_2+R_3$; $R_{s3}=R_1+R_3$", "$R_{s1}=R_1+R_2+R_3$; $R_{s2}=R_2+R_3$; $R_{s3}=R_1+R_2$", "$R_{s1}=R_1$; $R_{s2}=R_1+R_2$; $R_{s3}=R_1+R_2+R_3$", "$R_{s1}=R_1+R_2+R_3$; $R_{s2}=R_1+R_2$; $R_{s3}=R_1$"], ans: 2 },
+    { id: 6, ch: 1, q: "Công thức xác định điện trở mở rộng giới hạn đo cho ampe mét từ điện là:", opts: ["$R_s = R_{ct}(n-1)$; $n = I_{ct}/I$", "$R_s = \\frac{R_{ct}}{n-1}$; $n = I_{ct}/I$", "$R_s = R_{ct}(n-1)$; $n = I/I_{ct}$", "$R_s = \\frac{R_{ct}}{n-1}$; $n = I/I_{ct}$"], ans: 3, exp: "Hệ số mở rộng thang đo dòng điện $n = \\frac{I}{I_{ct}} > 1$ và $R_s = \\frac{R_{ct}}{n-1}$." },
+    { id: 7, ch: 1, q: "Điện kế từ điện có khung quay có phương trình đặc trưng là:", opts: ["$\\alpha = \\frac{BSW}{DI}$", "$\\alpha = \\frac{BSW}{D} \\cdot I$", "$\\alpha = \\frac{SW}{D} \\cdot I$", "$\\alpha = \\frac{BW}{D} \\cdot I$"], ans: 1 },
+    { id: 8, ch: 1, q: "Khuếch đại điện kế bao gồm:", opts: ["Cảm ứng, quang điện, nhiệt điện, tĩnh điện", "Quang điện, nhiệt điện, tĩnh điện, cảm biến", "Cảm ứng, cảm biến, nhiệt điện, tĩnh điện", "Cảm ứng, quang điện, cảm biến, tĩnh điện"], ans: 0 },
+    { id: 9, ch: 1, q: "Đo dòng điện một chiều lớn không dùng phương pháp nào?", opts: ["Ghép song song các điện trở sun", "Sử dụng biến đổi điện áp một chiều", "Đo từ trường sinh ra quanh dây dẫn", "Sử dụng biến đổi dòng một chiều"], ans: 1 },
+    { id: 10, ch: 1, q: "Hệ số máy biến dòng được tính như sau:", opts: ["$\\frac{I_1}{I_2} = \\frac{W_1}{W_2} = k_I$", "$\\frac{I_1}{I_2} = \\frac{W_2}{W_1} = k_I$", "$\\frac{I_2}{I_1} = \\frac{W_1}{W_2} = k_I$", "$\\frac{I_2}{I_1} = \\frac{W_2}{W_1} = k_I$"], ans: 1, exp: "Sức từ động cân bằng $I_1 W_1 = I_2 W_2 \\Rightarrow k_I = \\frac{I_1}{I_2} = \\frac{W_2}{W_1}$." },
+    { id: 11, ch: 1, q: "Ampe mét xoay chiều bao gồm:", opts: ["Ampe mét điện động; ampe mét điện từ; ampe mét chỉnh lưu", "Ampe mét từ điện; ampe mét điện từ; ampe mét chỉnh lưu", "Ampe mét điện động; ampe mét từ điện; ampe mét chỉnh lưu", "Ampe mét điện động; ampe mét điện từ; ampe mét từ điện"], ans: 0 },
+    { id: 12, ch: 1, q: "Ampe mét một chiều với cấp chính xác 1,5; 1; 0,5; 0,2 cao nhất có thể đạt tới cấp 0,05 được chế tạo từ cơ cấu chỉ thị:", opts: ["Điện từ", "Từ điện", "Điện động", "Cảm ứng"], ans: 1 },
+    { id: 13, ch: 1, q: "Điện trở sun được chế tạo từ:", opts: ["Đồng", "Constantan", "Manganin", "Nhôm"], ans: 2, exp: "Manganin có hệ số nhiệt điện trở cực nhỏ và sức nhiệt điện động tiếp xúc với đồng rất nhỏ." },
+    { id: 14, ch: 1, q: "Mở rộng giới hạn đo của ampe mét từ điện bằng cách sử dụng:", opts: ["Máy biến dòng", "Điện trở phụ", "Điện trở sun", "Cả ba phương án trên"], ans: 2 },
+    { id: 15, ch: 1, q: "Ampe mét điện từ loại có cuộn dây tròn có số A.vòng cực đại là:", opts: ["200 (A.vòng)", "50 (A.vòng)", "1000 (A.vòng)", "1500 (A.vòng)"], ans: 0 },
+    { id: 16, ch: 1, q: "Ampe mét điện từ loại có cuộn dây dẹt có số A.vòng cực đại là:", opts: ["10 (A.vòng)", "150 (A.vòng)", "1000 (A.vòng)", "1500 (A.vòng)"], ans: 1 },
+    { id: 17, ch: 1, q: "Mở rộng giới hạn đo cho ampe mét điện từ bằng cách:", opts: ["Sử dụng điện trở sun; dùng máy biến điện áp", "Sử dụng điện trở sun; dùng máy biến dòng", "Thay đổi cách đấu nối hai phân đoạn cuộn tĩnh; sử dụng điện trở sun", "Thay đổi cách đấu nối hai phân đoạn cuộn tĩnh; dùng máy biến dòng"], ans: 3 },
+    { id: 18, ch: 1, q: "Ampe mét nào sau đây được sử dụng để đo dòng điện ở tần số cỡ 2000 (Hz)?", opts: ["Ampe mét điện động; ampe mét chỉnh lưu", "Ampe mét điện động; ampe mét từ điện", "Ampe mét chỉnh lưu; ampe mét điện từ", "Ampe mét từ điện; ampe mét điện từ"], ans: 0 },
+    { id: 19, ch: 1, q: "Sử dụng linh kiện nào sau đây để bù sai số tần số trong ampe mét chỉnh lưu?", opts: ["L, C", "R, L", "R, C", "R, L, C"], ans: 0 },
+    { id: 20, ch: 1, q: "Trong sơ đồ ampe mét chỉnh lưu, vai trò của $R_{Cu}$ và C là:", opts: ["Bù sai số do áp suất và tần số", "Bù sai số do nhiệt độ và tần số", "Mở rộng giới hạn thang đo", "Tất cả các phương án trên đều đúng"], ans: 1 },
+    { id: 21, ch: 1, q: "Phương trình đặc tính thang đo của ampe mét chỉnh lưu là:", opts: ["$\\alpha = \\frac{B.S.W.I}{D.k_d}$", "$\\alpha = \\frac{B.S.W.I}{k_d}$", "$\\alpha = \\frac{B.S.W.I}{D}$", "$\\alpha = \\frac{B.S.I}{D.k_d}$"], ans: 0 },
+    { id: 22, ch: 1, q: "Sơ đồ nào sau đây là của ampe mét chỉnh lưu?", opts: ["Cầu điốt chỉnh lưu kết hợp cơ cấu chỉ thị từ điện CT", "Cầu điốt nối tiếp biến áp đo lường", "Điốt mắc song song cuộn cảm", "Tất cả các phương án đều đúng"], ans: 0 },
+    { id: 23, ch: 1, q: "Hình ảnh gồm: (1) Sợi dây được đốt nóng, (2) Cặp nhiệt ngẫu, (3) Chỉ thị từ điện là minh họa của ampe mét...", opts: ["Ampe mét từ điện", "Ampe mét nhiệt điện", "Ampe mét điện động", "Ampe mét điện từ"], ans: 1 },
+    { id: 24, ch: 1, q: "Phát biểu nào sau đây là sai đối với ampe mét nhiệt điện?", opts: ["Công suất tổn hao lớn", "Khả năng quá tải kém", "Sai số nhỏ", "Cho phép đo dòng điện ở tần số cao"], ans: 2, exp: "Ampe mét nhiệt điện chịu ảnh hưởng lớn bởi nhiệt độ môi trường nên sai số tương đối lớn (cấp 1,5 - 2,5)." },
+    { id: 25, ch: 1, q: "Phát biểu nào sau đây là sai đối với mạch khuếch đại điện tử?", opts: ["Nâng cao đặc tính tần của thiết bị", "Tăng độ nhạy về dòng điện", "Tăng độ nhạy về điện áp", "Tăng điện trở khi đo dòng điện"], ans: 3 },
+    { id: 26, ch: 1, q: "Các bộ phận có trong khuếch đại điện kế theo thứ tự (1)(2)(3) là:", opts: ["Khâu sơ cấp; bộ biến đổi đo lường; khuếch đại điện tử", "Bộ biến đổi đo lường; khuếch đại điện tử; khâu sơ cấp", "Khâu sơ cấp; khuếch đại điện tử; bộ biến đổi đo lường", "Khuếch đại điện tử; bộ biến đổi đo lường; khâu sơ cấp"], ans: 0 },
+    { id: 27, ch: 1, q: "Miliampe mét từ điện có thang đo 150 vạch, với giá trị độ chia $0,1\\text{ (mA/vạch)}$, $R_{cc}=10(\\Omega)$. Tính giá trị điện trở Sun tương ứng để đo dòng điện 10A?", opts: ["$R_s = 0,150(\\Omega)$", "$R_s = 0,015(\\Omega)$", "$R_s = 0,501(\\Omega)$", "$R_s = 0,105(\\Omega)$"], ans: 1, exp: "$I_{cc} = 150 \\times 0,1 = 15\\text{ mA} = 0,015\\text{ A}$. Hệ số $n = \\frac{10}{0,015} = 666,67 \\Rightarrow R_s = \\frac{10}{666,67 - 1} \\approx 0,015(\\Omega)$." },
+    { id: 28, ch: 1, q: "Miliampe mét từ điện có thang đo 100 vạch, độ chia $0,2\\text{ (mA/vạch)}$, $R_{cc}=20(\\Omega)$. Tính giá trị điện trở Sun tương ứng để đo dòng điện hai thang đo 10(A) và 5(A)?", opts: ["$R_{s1}=0,0402(\\Omega)$; $R_{s2}=0,0402(\\Omega)$", "$R_{s1}=0,0402(\\Omega)$; $R_{s2}=0,0804(\\Omega)$", "$R_{s1}=0,0804(\\Omega)$; $R_{s2}=0,0402(\\Omega)$", "$R_{s1}=0,0402(\\Omega)$; $R_{s2}=0,0201(\\Omega)$"], ans: 1, exp: "$I_{cc} = 100 \\times 0,2 = 20\\text{ mA} = 0,02\\text{ A}$. Với 10A: $R_{s1} = \\frac{20}{10/0,02 - 1} = 0,04008\\Omega$. Với 5A: $R_{s2} = \\frac{20}{5/0,02 - 1} = 0,0803\\Omega$." },
+    { id: 29, ch: 1, q: "Miliampe mét từ điện có thang đo 200 vạch, độ chia $0,2\\text{ (mA/vạch)}$, $R_{cc}=20(\\Omega)$. Tính giá trị điện trở Sun để đo dòng điện 5(A)?", opts: ["$R_s = 3,161(\\Omega)$", "$R_s = 1,161(\\Omega)$", "$R_s = 2,161(\\Omega)$", "$R_s = 0,161(\\Omega)$"], ans: 3, exp: "$I_{cc} = 200 \\times 0,2 = 40\\text{ mA} = 0,04\\text{ A}$. $R_s = \\frac{20}{5/0,04 - 1} = \\frac{20}{124} = 0,161(\\Omega)$." },
+    { id: 30, ch: 1, q: "Miliampe mét đo được dòng cực đại 600 (mA). Nếu dùng dụng cụ này đo dòng điện $I=30(A)$ cần $R_s$ có giá trị bao nhiêu, biết $R_A=0,4(\\Omega)$?", opts: ["$R_s = 8,61\\cdot 10^{-3}(\\Omega)$", "$R_s = 1,86\\cdot 10^{-3}(\\Omega)$", "$R_s = 8,16\\cdot 10^{-3}(\\Omega)$", "$R_s = 6,81\\cdot 10^{-3}(\\Omega)$"], ans: 2, exp: "$n = \\frac{30}{0,6} = 50 \\Rightarrow R_s = \\frac{0,4}{50 - 1} = 8,16 \\cdot 10^{-3}(\\Omega)$." },
+    { id: 31, ch: 1, q: "Yêu cầu với vôn mét là:", opts: ["$R \\rightarrow \\infty$", "$R \\approx 0$", "Mắc nối tiếp với tải", "Công suất tiêu thụ lớn"], ans: 0 },
+    { id: 32, ch: 1, q: "Phát biểu nào sau đây là sai đối với vôn mét?", opts: ["Mắc song song với tải", "Điện trở rất lớn", "Chỉ sử dụng trong mạch xoay chiều", "Công suất tiêu thụ nhỏ"], ans: 2 },
+    { id: 33, ch: 1, q: "Công thức xác định giá trị điện trở phụ mở rộng giới hạn thang đo cho vôn mét từ điện là:", opts: ["$R_p = R_{cc}(\\frac{U_x}{U_{cc}} - 1)$", "$R_p = R_{cc}(\\frac{U_x}{U_{cc}} + 1)$", "$R_p = R_{cc}(\\frac{U_{cc}}{U_x} + 1)$", "$R_p = R_{cc}(\\frac{U_{cc}}{U_x} - 1)$"], ans: 0 },
+    { id: 34, ch: 1, diag: "volt_series", q: "Công thức tính điện trở mở rộng giới hạn thang đo cho thang đo điện áp $U_3$ là:", opts: ["$R_{P3} = R_{p3}$", "$R_{P3} = R_{p1} + R_{p2} + R_{p3}$", "$R_{P3} = R_{p2} + R_{p3}$", "$R_{P3} = R_{p1} + R_{p2}$"], ans: 1 },
+    { id: 35, ch: 1, diag: "volt_series", q: "Công thức tính điện trở mở rộng giới hạn thang đo cho thang đo điện áp $U_2$ là:", opts: ["$R_{P2} = R_{p1} + R_{p3}$", "$R_{P2} = R_{p2}$", "$R_{P2} = R_{p1} + R_{p2}$", "$R_{P2} = R_{p1} + R_{p2} + R_{p3}$"], ans: 2 },
+    { id: 36, ch: 1, q: "Vôn mét chỉnh lưu có sơ đồ $R_1$ nối tiếp ($R_2 // C$), vai trò của $R_1$ và C là:", opts: ["Mở rộng giới hạn đo cho vôn mét", "Bù sai số do nhiệt độ", "Bù sai số do tần số", "Bù sai số do nhiệt độ và tần số"], ans: 3 },
+    { id: 37, ch: 1, q: "Vôn mét chỉnh lưu có sơ đồ $R_1$ nối tiếp ($R_2 // C$), điện trở nào có vai trò là điện trở mở rộng giới hạn thang đo của vôn mét?", opts: ["$R_1 + R_2$", "$R_1$", "$R_2$", "$R_1 \\cdot R_2$"], ans: 0 },
+    { id: 38, ch: 1, q: "Vôn mét điện từ có sơ đồ điện trở phụ nối tiếp, điện trở mở rộng giới hạn cho thang đo $U_3$ là:", opts: ["$R_2 + R_3$", "$R_{cc} + R_1 + R_2 + R_3$", "$R_1 + R_2 + R_3$", "$R_3$"], ans: 2 },
+    { id: 39, ch: 1, q: "Phương trình đặc tính thang đo của vôn mét điện động là:", opts: ["$\\alpha = \\frac{U^2}{D Z_v^2} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{U}{D Z_v} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{U^2}{Z_v^2} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{U}{D Z_v^2} \\frac{dM_{12}}{d\\alpha}$"], ans: 0 },
+    { id: 40, ch: 1, q: "Trong vôn mét điện động các cuộn dây được mắc như sau:", opts: ["Hai phân đoạn cuộn tĩnh mắc nối tiếp với nhau và mắc nối tiếp với cuộn động.", "Hai phân đoạn cuộn tĩnh mắc nối tiếp với nhau và mắc song song với cuộn động.", "Hai phân đoạn cuộn tĩnh mắc song song với nhau và mắc nối tiếp với cuộn động.", "Hai phân đoạn cuộn tĩnh mắc song song với nhau và mắc song song với cuộn động."], ans: 0 },
+    { id: 41, ch: 1, q: "Vôn mét từ điện có ba thang đo với điện trở các bậc $R_1=1000(\\Omega)$; $R_2=2000(\\Omega)$; $R_3=2000(\\Omega)$. Xác định giá trị điện trở phụ tổng tương ứng với ba thang đo:", opts: ["$R_{p1}=5000(\\Omega)$; $R_{p2}=3000(\\Omega)$; $R_{p3}=1000(\\Omega)$", "$R_{p1}=3000(\\Omega)$; $R_{p2}=1000(\\Omega)$; $R_{p3}=5000(\\Omega)$", "$R_{p1}=1000(\\Omega)$; $R_{p2}=3000(\\Omega)$; $R_{p3}=5000(\\Omega)$", "$R_{p1}=3000(\\Omega)$; $R_{p2}=5000(\\Omega)$; $R_{p3}=1000(\\Omega)$"], ans: 2, exp: "$R_{p1}=1000\\Omega$; $R_{p2}=1000+2000=3000\\Omega$; $R_{p3}=1000+2000+2000=5000\\Omega$." },
+    { id: 42, ch: 1, q: "Xác định giá trị điện trở của các điện trở phụ tương ứng $R_{p1}, R_{p2}, R_{p3}$ để mở rộng thang đo điện áp với $U_1=7,5(V)$; $U_2=15(V)$; $U_3=30(V)$ biết $I_V=50(\\mu A)$, $R_V=1(k\\Omega)$:", opts: ["$R_{p1}=149000(\\Omega)$; $R_{p2}=299000(\\Omega)$; $R_{p3}=599000(\\Omega)$", "$R_{p1}=599000(\\Omega)$; $R_{p2}=299000(\\Omega)$; $R_{p3}=149000(\\Omega)$", "$R_{p1}=149000(\\Omega)$; $R_{p2}=150000(\\Omega)$; $R_{p3}=300000(\\Omega)$", "$R_{p1}=300000(\\Omega)$; $R_{p2}=150000(\\Omega)$; $R_{p3}=149000(\\Omega)$"], ans: 0, exp: "Áp dụng $R_{pi} = \\frac{U_i}{I_V} - R_V$: $R_{p1} = \\frac{7,5}{50\\cdot 10^{-6}} - 1000 = 149000\\Omega$; $R_{p2} = 299000\\Omega$; $R_{p3} = 599000\\Omega$." },
+    { id: 43, ch: 1, q: "Vôn mét có $I_V=100(\\mu A)$, $R_V=1(k\\Omega)$. Sử dụng $R_1$ và $R_2$ để mở rộng thang đo $U_1=50(V)$; $U_2=100(V)$. Xác định $R_1, R_2$ tương ứng?", opts: ["$R_1=999000(\\Omega)$; $R_2=499000(\\Omega)$", "$R_1=499000(\\Omega)$; $R_2=999000(\\Omega)$", "$R_1=500000(\\Omega)$; $R_2=499000(\\Omega)$", "$R_1=499000(\\Omega)$; $R_2=500000(\\Omega)$"], ans: 1, exp: "$R_1 = \\frac{50}{100\\cdot 10^{-6}} - 1000 = 499000\\Omega$; $R_2 = \\frac{100}{100\\cdot 10^{-6}} - 1000 = 999000\\Omega$." },
+    { id: 44, ch: 1, q: "Vôn mét có $I_V=10(\\mu A)$, $R_V=100(k\\Omega)$. Xác định giá trị điện trở phụ tương ứng để mở rộng thang đo $U_1=15(V)$; $U_2=50(V)$?", opts: ["$R_{p1}=1400(k\\Omega)$; $R_{p2}=4900(k\\Omega)$", "$R_{p1}=4900(k\\Omega)$; $R_{p2}=1400(k\\Omega)$", "$R_{p1}=1400(k\\Omega)$; $R_{p2}=3500(k\\Omega)$", "$R_{p1}=3500(k\\Omega)$; $R_{p2}=1400(k\\Omega)$"], ans: 0, exp: "$R_{p1} = \\frac{15}{10\\cdot 10^{-6}} - 100\\text{k} = 1400\\text{ k}\\Omega$; $R_{p2} = \\frac{50}{10\\cdot 10^{-6}} - 100\\text{k} = 4900\\text{ k}\\Omega$." },
+    { id: 45, ch: 1, q: "Cơ cấu đo từ điện chịu được dòng $I_{cc}=25(mA)$. Mắc thêm $R_s=0,02(\\Omega)$ sẽ đo được dòng cực đại $250(mA)$. Tính điện trở phụ nối với cơ cấu mới này để đo điện áp $100(V)$?", opts: ["$R_p = 299,982(\\Omega)$", "$R_p = 399,982(\\Omega)$", "$R_p = 999,982(\\Omega)$", "$R_p = 899,982(\\Omega)$"], ans: 1, exp: "$n = 250/25 = 10 \\Rightarrow R_{cc} = R_s(n-1) = 0,02 \\times 9 = 0,18\\Omega$. Điện trở tương đương $R_{td} = \\frac{0,18 \\times 0,02}{0,2} = 0,018\\Omega$. $R_p = \\frac{100}{0,25} - 0,018 = 399,982(\\Omega)$." },
+    { id: 46, ch: 1, q: "Cơ cấu đo từ điện chịu được dòng $I_{cc}=10(mA)$. Mắc thêm $R_s=0,01(\\Omega)$ sẽ đo được dòng cực đại $200(mA)$. Tính điện trở phụ nối với cơ cấu mới này để đo điện áp $150(V)$?", opts: ["$R_p = 479,991(\\Omega)$", "$R_p = 794,991(\\Omega)$", "$R_p = 749,991(\\Omega)$", "$R_p = 947,991(\\Omega)$"], ans: 2, exp: "$n = 200/10 = 20 \\Rightarrow R_{cc} = 0,01 \\times 19 = 0,19\\Omega \\Rightarrow R_{td} = 0,0095\\Omega$. $R_p = \\frac{150}{0,2} - 0,0095 = 749,991(\\Omega)$." },
+    { id: 47, ch: 1, q: "Vôn mét có $I_V=100(\\mu A)$, $R_V=1(k\\Omega)$. Sử dụng $R_1=199000(\\Omega)$ và $R_2=200000(\\Omega)$ mắc phân cấp nối tiếp. Xác định giá trị các thang đo điện áp tương ứng?", opts: ["$U_1=20(V)$; $U_2=60(V)$", "$U_1=20(V)$; $U_2=40(V)$", "$U_1=40(V)$; $U_2=20(V)$", "$U_1=60(V)$; $U_2=20(V)$"], ans: 1, exp: "$U_1 = I_V(R_V + R_1) = 10^{-4}(1000+199000) = 20\\text{ V}$; $U_2 = I_V(R_V + R_1 + R_2) = 10^{-4}(400000) = 40\\text{ V}$." },
+    { id: 48, ch: 1, q: "Vôn mét có $I_V=10(\\mu A)$, $R_V=1(k\\Omega)$. Sử dụng điện trở phụ để mở rộng giới hạn đo tới điện áp $U=10(V)$. Tính giá trị điện trở phụ và công suất tiêu thụ của vôn mét ở thang đo $10(V)$?", opts: ["$R_p=999000(\\Omega)$; $P_v=0,0001(W)$", "$R_p=199000(\\Omega)$; $P_v=0,0001(W)$", "$R_p=991000(\\Omega)$; $P_v=0,0001(W)$", "$R_p=919000(\\Omega)$; $P_v=0,0002(W)$"], ans: 0, exp: "$R_p = \\frac{10}{10^{-5}} - 1000 = 999000\\Omega$; $P_v = U \\cdot I_V = 10 \\times 10^{-5} = 0,0001\\text{ W}$." },
+    { id: 49, ch: 1, q: "Nhận diện điện thế kế có điện kế G, biến trở trượt $D_1, D_2$, ampe mét $I_p$ và Bộ điều chỉnh pha:", opts: ["Điện thế kế một chiều tự động cân bằng", "Điện thế kế xoay chiều tọa độ Đề-các", "Điện thế kế xoay chiều tọa độ vuông góc", "Điện thế kế xoay chiều tọa độ cực"], ans: 3 },
+    { id: 50, ch: 1, q: "Cho biết các khối liên tiếp nhau có trong sơ đồ của vôn mét điện tử:", opts: ["Khuếch đại xoay chiều; chỉnh lưu; chỉ thị", "Chỉnh lưu; chỉ thị; khuếch đại xoay chiều", "Chỉ thị; chỉnh lưu; khuếch đại xoay chiều", "Chỉ thị; khuếch đại xoay chiều; chỉnh lưu"], ans: 0 },
+    { id: 51, ch: 2, q: "Công thức tính nào là sai khi thực hiện đo công suất mạch một chiều?", opts: ["$P = U^2 R$", "$P = UI$", "$P = I^2 R$", "$P = \\frac{U^2}{R}$"], ans: 0 },
+    { id: 52, ch: 2, q: "Oát mét điện động có ghi: 5A - 150V - 150 vạch, nếu dùng oát mét trên để đo công suất của tải 500W, kim của oát mét chỉ ở vạch thứ:", opts: ["50", "100", "150", "75"], ans: 1, exp: "Hằng số oát mét $C_w = \\frac{5 \\times 150}{150} = 5\\text{ W/vạch} \\Rightarrow \\alpha = \\frac{500}{5} = 100\\text{ vạch}$." },
+    { id: 53, ch: 2, q: "Để đo công suất tiêu thụ trong mạch 3 pha 4 dây đối xứng thường dùng:", opts: ["Một oát mét 3 pha 3 phần tử", "Ba oát mét 1 pha", "Một oát mét 1 pha", "Tất cả các phương án đều đúng"], ans: 2, exp: "Mạch 3 pha 4 dây đối xứng chỉ cần đo công suất 1 pha rồi nhân 3 ($P = 3P_1$)." },
+    { id: 54, ch: 2, q: "Phương trình đặc tính của oát mét điện động khi dùng trong mạch một chiều là:", opts: ["$\\alpha = \\frac{1}{D} \\frac{UI}{R_u+R_p} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} \\frac{UI}{R_u+R_p}$", "$\\alpha = \\frac{1}{2} \\frac{UI}{R_u+R_p} \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} \\frac{UI}{R_p} \\frac{dM_{12}}{d\\alpha}$"], ans: 0 },
+    { id: 55, ch: 2, q: "Phương trình đặc tính của oát mét điện động khi dùng trong mạch xoay chiều là:", opts: ["$\\alpha = \\frac{1}{D} I \\cdot I_u \\cos\\delta \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} I \\cdot I \\cos\\delta \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{D} I \\cdot I_u \\sin\\delta \\frac{dM_{12}}{d\\alpha}$", "$\\alpha = \\frac{1}{2} I \\cdot I_u \\cos\\delta \\frac{dM_{12}}{d\\alpha}$"], ans: 0 },
+    { id: 56, ch: 2, q: "Sức điện động của oát mét chuyển đổi Hall là:", opts: ["$e_x = k_x i_x$", "$e_x = k_x B i_x$", "$e_x = B i_x$", "$e_x = k_x B i_x^2$"], ans: 1 },
+    { id: 57, ch: 2, q: "Oát mét điện động thường có các thang đo dòng điện và điện áp như sau:", opts: ["Thang đo dòng điện: 5A, 10A; thang đo điện áp 30V, 150V, 300V.", "Thang đo dòng điện: 10A, 20A, 30A; thang đo điện áp 30V, 150V, 300V.", "Thang đo dòng điện: 5A, 10A, 20A; thang đo điện áp 30V, 150V, 300V.", "Thang đo dòng điện: 5A, 10A; thang đo điện áp 30V, 150V, 300V, 500V."], ans: 0 },
+    { id: 58, ch: 2, q: "Nhận biết thiết bị đo có hộp cách nhiệt, điện trở $R_x$ và cặp nhiệt ngẫu đo chênh lệch nhiệt độ $\\theta_1, \\theta_2$:", opts: ["Oát mét nhiệt lượng kế", "Oát mét nhiệt điện", "Oát mét chỉnh lưu", "Oát mét với chuyển đổi Hall"], ans: 0 },
+    { id: 59, ch: 2, q: "Lựa chọn oát mét theo các thông số sau:", opts: ["Điện áp, công suất trên tải.", "Dòng điện, công suất trên tải.", "Dòng điện, điện áp, công suất trên tải.", "Dòng điện, điện áp, điện năng tiêu thụ của tải."], ans: 2 },
+    { id: 60, ch: 2, q: "Đo công suất mạch ba pha bằng hai oát mét có bao nhiêu cách mắc?", opts: ["4 cách mắc", "2 cách mắc", "3 cách mắc", "1 cách mắc"], ans: 2, exp: "Có 3 cách mắc: chọn pha A, pha B hoặc pha C làm dây chung cho hai cuộn áp." },
+    { id: 61, ch: 2, q: "Các cách đo công suất cho mạch ba pha cân bằng là:", opts: ["Sử dụng 1 oát mét điện động 1 pha, 2 oát mét điện động 1 pha, 3 oát mét điện động 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng 2 oát mét điện động 1 pha, 3 oát mét điện động 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng 1 oát mét điện động 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử."], ans: 0 },
+    { id: 62, ch: 2, q: "Các cách đo công suất cho mạch ba pha không cân bằng là:", opts: ["Sử dụng 3 oát mét điện động một pha; oát mét 3 pha 3 phần tử.", "Sử dụng 2 oát mét điện động một pha, 3 oát mét điện động một pha", "Sử dụng oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử.", "Sử dụng 2 oát mét 1 pha, 3 oát mét 1 pha; oát mét 3 pha 2 phần tử, oát mét 3 pha 3 phần tử."], ans: 0 },
+    { id: 63, ch: 2, q: "Đo công suất phản kháng trong mạch ba pha bằng một oát mét (cuộn dòng pha A, cuộn áp B-C). Xác định số chỉ của oát mét?", opts: ["$P_A = U_{BC}I_A\\cos(I_A,U_{BC}) = U_d I_d \\sin\\phi = Q_A$", "$P_A = U_{CA}I_B\\cos(I_B,U_{CA}) = U_d I_d \\sin\\phi = Q_A$", "$P_A = U_{AB}I_C\\cos(I_C,U_{AB}) = U_d I_d \\sin\\phi = Q_A$", "$P_A = U_{BC}I_A\\sin(I_A,U_{BC}) = U_d I_d \\sin\\phi = Q_A$"], ans: 0 },
+    { id: 64, ch: 2, q: "Đo công suất phản kháng trong mạch ba pha bằng một oát mét (cuộn dòng pha B, cuộn áp C-A). Xác định số chỉ của oát mét?", opts: ["$P_B = U_{BC}I_A\\cos(I_A,U_{BC}) = U_d I_d \\sin\\phi$", "$P_B = U_{CA}I_B\\cos(I_B,U_{CA}) = U_d I_d \\sin\\phi$", "$P_B = U_{AB}I_C\\cos(I_C,U_{AB}) = U_d I_d \\sin\\phi$", "$P_B = U_{BC}I_A\\sin(I_A,U_{BC}) = U_d I_d \\sin\\phi$"], ans: 1 },
+    { id: 65, ch: 2, q: "Đo công suất phản kháng trong mạch ba pha bằng một oát mét (cuộn dòng pha C, cuộn áp A-B). Xác định số chỉ của oát mét?", opts: ["$P_C = U_{CA}I_B\\cos(I_B,U_{CA}) = U_d I_d \\sin\\phi$", "$P_C = U_{BC}I_A\\cos(I_A,U_{BC}) = U_d I_d \\sin\\phi$", "$P_C = U_{AB}I_C\\cos(I_C,U_{AB}) = U_d I_d \\sin\\phi$", "$P_C = U_{BC}I_A\\sin(I_A,U_{BC}) = U_d I_d \\sin\\phi$"], ans: 2 },
+    { id: 66, ch: 2, q: "Điện năng trong mạch xoay chiều một pha được tính như sau:", opts: ["$W = \\int_{t_1}^{t_2} UI\\cos\\varphi dt$", "$W = \\int_{t_1}^{t_2} UI\\sin\\varphi dt$", "$W = \\int_{t_1}^{t_2} UI dt$", "$W = \\int_{t_1}^{t_2} RI\\cos\\varphi dt$"], ans: 0 },
+    { id: 67, ch: 2, q: "Một công tơ có ghi $2000\\text{ vòng/kWh}$ được dùng để đo điện năng của tải. Trong 15 phút đĩa công tơ quay được 150 vòng thì công suất của tải là:", opts: ["200W", "400W", "100W", "300W"], ans: 3, exp: "$t = 15\\text{ phút} = 0,25\\text{ giờ}$. $P = \\frac{N}{C_p \\cdot t} = \\frac{150}{2000 \\times 0,25} = 0,3\\text{ kW} = 300\\text{ W}$." },
+    { id: 68, ch: 2, q: "Số lượng nam châm trong công tơ điện một pha là:", opts: ["2", "1", "3", "4"], ans: 0 },
+    { id: 69, ch: 2, q: "Số vòng quay của công tơ được tính như sau:", opts: ["$N = C_p S t$", "$N = C_p Q t$", "$N = C_p P^2 t$", "$N = C_p P t$"], ans: 3 },
+    { id: 70, ch: 2, q: "Công tơ được chế tạo từ cơ cấu chỉ thị:", opts: ["Cảm ứng", "Điện từ", "Điện động", "Từ điện"], ans: 0 },
+    { id: 71, ch: 2, q: "Công tơ 01 pha có 4 đầu đấu dây được đánh số theo thứ tự 1, 2, 3, 4. Cách đấu dây đúng là:", opts: ["1, 2 đấu lên nguồn; 3, 4 đấu về tải", "1, 3 đấu lên nguồn; 2, 4 đấu về tải", "1, 4 đấu lên nguồn; 2, 3 đấu về tải", "Tất cả các phương án trên đều đúng"], ans: 1, exp: "Quy tắc đấu công tơ 1 pha: 1-3 vào nguồn (1 lửa, 3 nguội), 2-4 ra tải (2 lửa, 4 nguội)." },
+    { id: 72, ch: 2, q: "Sai số của công tơ được tính như sau:", opts: ["$\\gamma_c\\% = \\frac{C_N - C_{đo}}{C_{đo}} 100$", "$\\gamma_c\\% = \\frac{C_N}{C_{đo}} 100$", "$\\gamma_c\\% = \\frac{C_{đo}}{C_N} 100$", "$\\gamma_c\\% = \\frac{C_N + C_{đo}}{C_{đo}} 100$"], ans: 0 },
+    { id: 73, ch: 2, q: "Công tơ một pha trên mặt thang đo có ghi 1kWh - 1500 vòng. Trong thời gian 4 phút công tơ quay được 100 vòng. Tính công suất tiêu thụ của tải?", opts: ["$P = 1500(W)$", "$P = 1000(W)$", "$P = 2000(W)$", "$P = 2500(W)$"], ans: 1, exp: "$t = 4/60 = 1/15\\text{ giờ} \\Rightarrow P = \\frac{100}{1500 \\times (1/15)} = 1\\text{ kW} = 1000\\text{ W}$." },
+    { id: 74, ch: 2, q: "Công tơ một pha trên mặt thang đo có ghi 1kWh - 1500 vòng. Khi công tơ quay được 3000 vòng tính năng lượng tiêu hao của tải trong thời gian đó:", opts: ["$A = 2,0(Ws)$", "$A = 0,2(Wh)$", "$A = 2,0(kWh)$", "$A = 0,2(kWs)$"], ans: 2, exp: "$A = \\frac{3000}{1500} = 2,0\\text{ kWh}$." },
+    { id: 75, ch: 2, q: "Sử dụng oát mét điện động một pha có $U_{đm}=300(V)$; $I_{đm}=20(A)$. Thang chia độ có 150 vạch. Khi đo kim oát mét lệch đi 100 vạch. Xác định công suất tiêu thụ của tải?", opts: ["$P = 3000(W)$", "$P = 6000(W)$", "$P = 4500(W)$", "$P = 4000(W)$"], ans: 3, exp: "$P = \\frac{300 \\times 20}{150} \\times 100 = 40 \\times 100 = 4000\\text{ W}$." },
+    { id: 76, ch: 2, q: "Phương trình Mômen quay trong công tơ một pha là:", opts: ["$M_q = UI\\cos\\varphi$", "$M_q = kUI\\cos\\varphi$", "$M_q = kUI\\sin\\varphi$", "$M_q = kUI\\cos\\beta$"], ans: 1 },
+    { id: 77, ch: 2, q: "Đơn vị của hằng số công tơ $C_p$ là:", opts: ["vòng/kWh", "vòng.kWh", "vòng/kWs", "vòng/Wh"], ans: 0 },
+    { id: 78, ch: 2, q: "Phát biểu nào sau đây là sai?", opts: ["Mômen cản trong công tơ không phụ thuộc vào từ thông của nam châm vĩnh cửu.", "Mômen cản trong công tơ một pha phụ thuộc vào từ thông của nam châm vĩnh cửu và dòng điện xoáy sinh ra ở trong đĩa nhôm.", "Dòng điện xoáy sinh ra trong đĩa nhôm phụ thuộc vào từ thông của nam châm vĩnh cửu và tốc độ quay của đĩa nhôm.", "Số vòng quay của công tơ sau một thời gian t tỷ lệ với năng lượng tiêu thụ của phụ tải trong thời gian ấy."], ans: 0 },
+    { id: 79, ch: 2, q: "Ý nghĩa của hằng số công tơ $C_p$ là?", opts: ["Số vòng quay của công tơ khi tiêu hao công suất 1W trong 1 phút.", "Số vòng quay của công tơ khi tiêu hao công suất 1W trong 1 giờ.", "Số vòng quay của công tơ khi tiêu hao công suất 1kW trong 1 phút.", "Số vòng quay của công tơ khi tiêu hao công suất 1kW trong 1 giờ."], ans: 3 },
+    { id: 80, ch: 2, q: "Quy trình kiểm tra hằng số công tơ là:", opts: ["Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=0$. Khi đó $P=U_{đm}I_{đm}$. Trong khoảng thời gian t công tơ quay được N vòng ta có $C_p = N/(P_{đm}t)$", "Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=90^\\circ$. Trong thời gian t quay được N vòng ta có $C_p = N/(P_{đm}t)$", "Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=45^\\circ$. Trong thời gian t quay được N vòng ta có $C_p = N/(P_{đm}t)$", "Điều chỉnh $U=U_{đm}, I=I_{đm}, \\varphi=60^\\circ$. Trong thời gian t quay được N vòng ta có $C_p = N/(P_{đm}t)$"], ans: 0 },
+    { id: 81, ch: 2, q: "Quy trình hiệu chỉnh tự quay của công tơ là:", opts: ["Điều chỉnh $U = U_{đm}$; $I=0$. Nếu công tơ quay ta phải điều chỉnh vị trí của vít chỉnh cho đến khi công tơ đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=0$. Nếu công tơ quay ta phải điều chỉnh vị trí của vít chỉnh cho đến khi công tơ đứng yên.", "Điều chỉnh $U = U_{đm}$; $I=0$; $\\varphi=45^\\circ$. Điều chỉnh vít chỉnh đến khi đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=60^\\circ$. Điều chỉnh vít chỉnh đến khi đứng yên."], ans: 0 },
+    { id: 82, ch: 2, q: "Quy trình hiệu chỉnh góc (góc lệch pha $90^\\circ$) của công tơ là:", opts: ["Điều chỉnh $U = U_{đm}$; $I=I_{đm}$; $\\varphi=90^\\circ$. Nếu công tơ quay ta điều chỉnh bộ phân nhánh từ của cuộn áp hoặc vòng ngắn mạch của cuộn dòng cho đến khi công tơ đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=90^\\circ$. Điều chỉnh bộ phân nhánh từ đến khi đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=I_{đm}$; $\\varphi=0$. Điều chỉnh bộ phân nhánh từ đến khi đứng yên.", "Điều chỉnh $U=U_{đm}$; $I=0$; $\\varphi=0$. Điều chỉnh bộ phân nhánh từ đến khi đứng yên."], ans: 0 },
+    { id: 84, ch: 3, q: "Đo tần số bằng phương pháp biến đổi thẳng bao gồm:", opts: ["Tần số kế cơ điện tương tự; tần số kế điện dung tương tự; tần số kế chỉ thị số.", "Tần số kế cơ điện tương tự; tần số kế điện dung tương tự; tần số kế trộn tần", "Tần số kế điện dung tương tự; tần số kế chỉ thị số; tần số kế trộn tần", "Tần số kế cơ điện tương tự; tần số kế trộn tần; tần số kế chỉ thị số."], ans: 0 },
+    { id: 85, ch: 3, q: "Đo tần số bằng phương pháp so sánh bao gồm:", opts: ["Tần số kế trộn tần; tần số kế cộng hưởng; cầu xoay chiều phụ thuộc tần số.", "Tần số kế trộn tần; tần số kế cộng hưởng; tần số kế cơ điện tương tự.", "Tần số kế cơ điện tương tự; tần số kế cộng hưởng; cầu xoay chiều phụ thuộc tần số.", "Tần số kế trộn tần; tần số kế cơ điện tương tự; cầu xoay chiều phụ thuộc tần số."], ans: 0 },
+    { id: 86, ch: 3, q: "Trong tần số kế cộng hưởng điện từ quan hệ giữa tần số dao động riêng của mỗi thanh kim loại $f$ và tần số cần đo $f_x$ là:", opts: ["$f = f_x$", "$f = 2 \\cdot f_x$", "$f = f_x / 2$", "$f = 3 f_x$"], ans: 1, exp: "Mỗi chu kỳ dòng điện xoay chiều có 2 nửa chu kỳ tạo ra 2 lần lực hút điện từ lên thanh rung nên $f = 2f_x$." },
+    { id: 87, ch: 3, q: "Phát biểu nào sau đây là đúng đối với tần số kế cộng hưởng điện từ?", opts: ["Giới hạn đo hẹp", "Cấu tạo đơn giản, bền", "Không sử dụng được ở nơi có độ rung lớn", "Tất cả các phương án trên đều đúng"], ans: 3 },
+    { id: 88, ch: 3, q: "Số lượng cuộn dây trong cơ cấu chỉ thị lô gô mét điện động là:", opts: ["4 cuộn dây", "2 cuộn dây", "1 cuộn dây", "3 cuộn dây"], ans: 3 },
+    { id: 89, ch: 3, q: "Nhận diện tần số kế dùng lô gô mét kết hợp mạch cộng hưởng $L_2, C_2$ và nhánh tụ $C_1$:", opts: ["Tần số kế điện tử", "Tần số kế điện từ", "Tần số kế điện động", "Tần số kế điện dung"], ans: 2 },
+    { id: 90, ch: 3, q: "Cách đấu nối các cuộn dây trong tần số kế điện động là:", opts: ["Cuộn $B_1$ đấu với $C_1$; cuộn $B_2$ đấu nối tiếp với cuộn A và đấu với $R_2, L_2, C_2$", "Cuộn $B_1$ đấu với $R_2, L_2, C_2$; cuộn $B_2$ đấu nối tiếp với cuộn A và đấu với $C_1$.", "Cuộn $B_1$ đấu nối tiếp với cuộn A và $C_1$; cuộn $B_2$ đấu với $R_2, L_2, C_2$", "Cuộn $B_1$ đấu nối tiếp với cuộn A và đấu với $R_2, L_2, C_2$; cuộn $B_2$ đấu với $C_1$"], ans: 0 },
+    { id: 91, ch: 3, q: "Tần số kế phóng nạp tụ điện có dạng sơ đồ khóa K chuyển mạch tần số $f_x$, xác định công thức tính tần số:", opts: ["$f_x = \\frac{I}{C(U_1 - U_2)}$", "$f_x = \\frac{I}{U_1 - U_2}$", "$f_x = \\frac{C}{U_1 - U_2}$", "$f_x = \\frac{I}{C(U_1 + U_2)}$"], ans: 0 },
+    { id: 92, ch: 3, q: "Đo điện trở sử dụng sơ đồ vôn mét mắc trực tiếp song song với $R_x$ (sau ampe mét) có sai số phương pháp được tính như sau:", opts: ["$\\beta\\% = -\\frac{R_x}{R_x - R_v} \\cdot 100$", "$\\beta\\% = -\\frac{R_v - R_x}{R_x + R_v} \\cdot 100$", "$\\beta\\% = -\\frac{R_x}{R_x + R_v} \\cdot 100$", "$\\beta\\% = -\\frac{R_v}{R_x} \\cdot 100$"], ans: 2, exp: "Sơ đồ này phù hợp đo điện trở nhỏ ($R_x \\ll R_V$), kết quả đo luôn nhỏ hơn giá trị thực nên sai số âm." },
+    { id: 93, ch: 3, q: "Đo điện trở sử dụng sơ đồ ampe mét mắc nối tiếp trực tiếp với $R_x$ (vôn mét đo tổng $U_A + U_x$) có sai số được tính như sau:", opts: ["$\\beta\\% = \\frac{R_x}{R_A} \\cdot 100$", "$\\beta\\% = \\frac{R_A}{R_x} \\cdot 100$", "$\\beta\\% = \\frac{R_A}{R_A + R_x} \\cdot 100$", "$\\beta\\% = \\frac{R_A}{R_x - R_A} \\cdot 100$"], ans: 1, exp: "Sơ đồ này phù hợp đo điện trở lớn ($R_x \\gg R_A$), kết quả đo $R_{đo} = R_x + R_A$ nên sai số dương." },
+    { id: 94, ch: 3, q: "Đo điện trở bằng vôn mét và điện trở mẫu $R_0$ mắc nối tiếp. Công thức tính điện trở cần đo là:", opts: ["$R_x = \\frac{U_x}{U_0} R_0$", "$R_x = \\frac{U_0}{U_x} R_0$", "$R_x = \\frac{U_x}{U_0 R_0}$", "$R_x = \\frac{U_0}{U_x R_0}$"], ans: 0 },
+    { id: 95, ch: 3, q: "Đo điện trở $R_x$ theo sơ đồ vôn mét và điện trở mẫu, biết $U_0=100(V)$; $U_x=50(V)$; $R_0=100(\\Omega)$, điện trở cần đo là:", opts: ["$R_x = 250(\\Omega)$", "$R_x = 150(\\Omega)$", "$R_x = 200(\\Omega)$", "$R_x = 50(\\Omega)$"], ans: 3, exp: "$R_x = \\frac{50}{100} \\times 100 = 50(\\Omega)$." },
+    { id: 96, ch: 3, q: "Đo điện trở bằng ampe mét và điện trở mẫu $R_0$ mắc song song. Công thức tính điện trở cần đo là:", opts: ["$R_x = \\frac{I_x}{I_0} R_0$", "$R_x = \\frac{I_0}{I_x} R_0$", "$R_x = \\frac{I_0}{I_x R_0}$", "$R_x = \\frac{I_x}{I_0 R_0}$"], ans: 1 },
+    { id: 97, ch: 3, q: "Đo điện trở $R_x$ theo sơ đồ ampe mét và điện trở mẫu, biết $I_0=10(A)$; $I_x=5(A)$; $R_0=100(\\Omega)$, điện trở cần đo là:", opts: ["$R_x = 10(\\Omega)$", "$R_x = 100(\\Omega)$", "$R_x = 50(\\Omega)$", "$R_x = 200(\\Omega)$"], ans: 3, exp: "$R_x = \\frac{10}{5} \\times 100 = 200(\\Omega)$." },
+    { id: 98, ch: 3, q: "Đo điện trở $R=400(\\Omega)$ sử dụng ampe mét có $R_A=0,5(\\Omega)$; vôn mét có $R_V=100(k\\Omega)$. Lựa chọn sơ đồ mắc và tính toán sai số của phép đo? (a: V đo trực tiếp R; b: A nối tiếp trực tiếp R)", opts: ["Sơ đồ b, sai số $\\gamma\\% = 0,125\\%$", "Sơ đồ a, sai số $\\gamma\\% = -0,4\\%$", "Sơ đồ a, sai số $\\gamma\\% = 0,125\\%$", "Sơ đồ b, sai số $\\gamma\\% = -0,4\\%$"], ans: 0, exp: "So sánh $R=400\\Omega$ với $\\sqrt{R_A R_V} = \\sqrt{0,5 \\times 100000} = 223,6\\Omega$. Vì $R > 223,6\\Omega$ nên chọn sơ đồ b: $\\gamma\\% = \\frac{R_A}{R} \\cdot 100\\% = \\frac{0,5}{400} \\cdot 100\\% = 0,125\\%$." },
+    { id: 99, ch: 3, q: "Ôm mét nối tiếp và ôm mét song song được chế tạo từ cơ cấu chỉ thị là:", opts: ["Điện động", "Từ điện", "Điện từ", "Cảm ứng"], ans: 1 },
+    { id: 100, ch: 3, q: "Dòng điện qua cơ cấu chỉ thị của ôm mét nối tiếp là:", opts: ["$I_{ct} = \\frac{U_0}{r_{ct} + R_p + R_x}$", "$I_{ct} = \\frac{U_0}{r_{ct} + R_p}$", "$I_{ct} = \\frac{U_0}{r_{ct} + R_x}$", "$I_{ct} = \\frac{U_0}{R_p + R_x}$"], ans: 0 },
+    { id: 101, ch: 3, q: "Nhận định nào là sai đối với ôm mét nối tiếp:", opts: ["Khi $R_x \\rightarrow \\infty$ thì $I_{ct} \\rightarrow \\max$", "$I_{ct} = \\frac{U_0}{r_{ct} + R_p + R_x}$", "Ôm mét có thang đo ngược", "Không câu nào đúng"], ans: 0, exp: "Khi $R_x \\rightarrow \\infty$ (hở mạch) thì dòng điện $I_{ct} \\rightarrow 0$ chứ không phải max." },
+    { id: 102, ch: 3, q: "Nhận định nào là sai đối với ôm mét song song:", opts: ["Khi $R_x \\rightarrow \\infty$ thì $I_{ct} \\rightarrow 0$", "$R_\\Omega = \\frac{r_{ct}}{1 + \\frac{r_{ct}}{R_p + R}}$", "Ôm mét có thang đo thuận", "Khi $R_x \\rightarrow \\infty$ thì $I_{ct} \\rightarrow \\max$"], ans: 0, exp: "Với ôm mét song song, khi $R_x \\rightarrow \\infty$ toàn bộ dòng đi qua cơ cấu nên $I_{ct} \\rightarrow \\max$." },
+    { id: 103, ch: 3, q: "Đặc điểm về thang đo của ômmét nối tiếp là:", opts: ["Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo thuận.", "Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo ngược.", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo thuận.", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo ngược."], ans: 1 },
+    { id: 104, ch: 3, q: "Điện trở của ôm mét song song là:", opts: ["$R_\\Omega = \\frac{(R_p + R)}{R_p + R + r_{ct}}$", "$R_\\Omega = \\frac{(R_p + R) r_{ct}}{R_p + R + r_{ct}}$", "$R_\\Omega = \\frac{R_p r_{ct}}{R_p + R + r_{ct}}$", "$R_\\Omega = \\frac{R r_{ct}}{R_p + R + r_{ct}}$"], ans: 1 },
+    { id: 105, ch: 3, q: "Đặc điểm về thang đo của ômmét song song là:", opts: ["Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo thuận", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo thuận", "Góc quay $\\alpha$ tỷ lệ thuận với $R_x \\rightarrow$ thang đo ngược", "Góc quay $\\alpha$ tỷ lệ nghịch với $R_x \\rightarrow$ thang đo ngược"], ans: 1 },
+    { id: 106, ch: 3, q: "Cơ cấu chỉ thị sử dụng trong ômmét nhiều thang đo là:", opts: ["Cơ cấu chỉ thị điện động", "Cơ cấu chỉ thị điện từ", "Cơ cấu chỉ thị từ điện", "Cơ cấu chỉ thị cảm ứng"], ans: 2 },
+    { id: 107, ch: 3, q: "Ôm mét kiểu lô gô mét có phương trình góc quay là:", opts: ["$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_2 + R_3 + r_2 + R_x}{R_1 + r_1})$", "$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_2 + R_3 + r_2}{R_1 + r_1})$", "$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_2 + r_2 + R_x}{R_1 + r_1})$", "$\\alpha = F(\\frac{I_1}{I_2}) = F(\\frac{R_3 + r_2 + R_x}{R_1 + r_1})$"], ans: 0 },
+    { id: 108, ch: 3, diag: "wheatstone", q: "Sử dụng cầu đơn đo điện trở như hình vẽ. Xác định $R_x$ biết: $R_3=2000(\\Omega)$; $R_2=100(\\Omega)$; $R_1=15(\\Omega)$:", opts: ["$R_x = 200(\\Omega)$", "$R_x = 300(\\Omega)$", "$R_x = 150(\\Omega)$", "$R_x = 100(\\Omega)$"], ans: 1, exp: "Cầu cân bằng: $R_x R_2 = R_1 R_3 \\Rightarrow R_x = \\frac{15 \\times 2000}{100} = 300(\\Omega)$." },
+    { id: 109, ch: 3, diag: "wheatstone", q: "Sử dụng cầu đơn đo điện trở như hình vẽ, công thức tính $R_x$ là:", opts: ["$R_x = \\frac{R_3}{R_1} R_2 (\\Omega)$", "$R_x = \\frac{R_2}{R_3} R_1 (\\Omega)$", "$R_x = \\frac{R_3}{R_2} R_1 (\\Omega)$", "$R_x = \\frac{R_1}{R_3} R_2 (\\Omega)$"], ans: 2 },
+    { id: 110, ch: 3, q: "Tụ điện tổn hao nhỏ được mô tả bằng các phần tử sau:", opts: ["C mắc nối tiếp với R", "C mắc song song với R", "(C mắc nối tiếp với $R_1$) song song với $R_2$", "(C mắc song song với $R_1$) nối tiếp với $R_2$"], ans: 0 },
+    { id: 111, ch: 3, q: "Tụ điện tổn hao lớn được mô tả bằng các phần tử sau:", opts: ["C mắc song song với R", "C mắc nối tiếp với R", "(C mắc nối tiếp với $R_1$) song song với $R_2$", "(C mắc song song với $R_1$) nối tiếp với $R_2$"], ans: 0 },
+    { id: 112, ch: 3, q: "Hệ số tổn hao của tụ điện được ký hiệu là:", opts: ["$\\text{tg}\\gamma$", "$\\text{tg}\\alpha$", "$\\text{tg}\\beta$", "$\\text{tg}\\delta$"], ans: 3 },
+    { id: 113, ch: 3, q: "Cầu đo tụ điện tổn hao nhỏ. Công thức xác định thành phần điện trở và điện dung là:", opts: ["$R_x = R_M \\frac{R_2}{R_1}$; $C_x = C_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_1}{R_2}$", "$R_x = C_M \\frac{R_1}{R_2}$; $C_x = R_M \\frac{R_1}{R_2}$"], ans: 1 },
+    { id: 114, ch: 3, q: "Cầu đo tụ điện tổn hao nhỏ. Xác định hệ số tổn hao điện môi $\\text{tg}\\delta$ ở tần số $f=100(Hz)$ biết $R_M=1(\\Omega)$; $C_M=1000(\\mu F)$?", opts: ["$\\text{tg}\\delta = 1,1$", "$\\text{tg}\\delta = 0,1$", "$\\text{tg}\\delta = 0,628$", "$\\text{tg}\\delta = 3,1$"], ans: 2, exp: "$\\text{tg}\\delta = \\omega R_M C_M = 2\\pi \\cdot 100 \\cdot 1 \\cdot 1000 \\cdot 10^{-6} = 0,2\\pi \\approx 0,628$." },
+    { id: 115, ch: 3, q: "Cầu đo tụ điện tổn hao nhỏ. Công thức xác định tổn hao điện môi là:", opts: ["$\\text{tg}\\delta = \\omega R_M C_M$", "$\\text{tg}\\delta = 1 / \\omega R_M C_M$", "$\\text{tg}\\delta = \\omega R_M / C_M$", "$\\text{tg}\\delta = \\omega C_M / R_M$"], ans: 0 },
+    { id: 116, ch: 3, q: "Cầu đo tụ điện tổn hao lớn. Công thức xác định thành phần điện trở và điện dung là:", opts: ["$R_x = R_M \\frac{R_2}{R_1}$; $C_x = C_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_2}{R_1}$; $C_x = C_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_1}{R_2}$; $C_x = C_M \\frac{R_2}{R_1}$"], ans: 3 },
+    { id: 117, ch: 3, q: "Cầu đo tụ điện tổn hao lớn. Xác định hệ số tổn hao điện môi $\\text{tg}\\delta$ ở tần số $f=50(Hz)$ biết $R_M=1000(\\Omega)$; $C_M=100(\\mu F)$?", opts: ["$\\text{tg}\\delta = 0,3180$", "$\\text{tg}\\delta = 0,0318$", "$\\text{tg}\\delta = 0,1308$", "$\\text{tg}\\delta = 0,1803$"], ans: 1, exp: "$\\text{tg}\\delta = \\frac{1}{\\omega R_M C_M} = \\frac{1}{2\\pi \\cdot 50 \\cdot 1000 \\cdot 100 \\cdot 10^{-6}} = \\frac{1}{10\\pi} \\approx 0,0318$." },
+    { id: 118, ch: 3, q: "Cầu đo tụ điện tổn hao lớn. Công thức xác định tổn hao điện môi là:", opts: ["$\\text{tg}\\delta = \\omega R_M C_M$", "$\\text{tg}\\delta = \\frac{R_M C_M}{\\omega}$", "$\\text{tg}\\delta = \\frac{1}{\\omega R_M C_M}$", "$\\text{tg}\\delta = \\frac{\\omega}{R_M C_M}$"], ans: 2 },
+    { id: 119, ch: 3, q: "Cầu đo điện cảm dùng điện cảm mẫu như hình vẽ. Công thức xác định thành phần điện trở và điện cảm là:", opts: ["$R_x = R_M \\frac{R_1}{R_2}$; $L_x = L_M \\frac{R_2}{R_1}$", "$R_x = R_M \\frac{R_1}{R_2}$; $L_x = L_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_2}{R_1}$; $L_x = L_M \\frac{R_1}{R_2}$", "$R_x = R_M \\frac{R_2}{R_1}$; $L_x = L_M \\frac{R_2}{R_1}$"], ans: 1 },
+    { id: 120, ch: 3, q: "Cầu đo điện cảm dùng tụ điện mẫu như hình vẽ. Công thức xác định thành phần điện trở và điện cảm là:", opts: ["$R_x = R_1 \\frac{R_3}{R_M}$; $L_x = C_M R_1 R_3$", "$R_x = R_1 \\frac{R_M}{R_3}$; $L_x = C_M R_1 R_3$", "$R_x = R_1 \\frac{R_3}{R_M}$; $L_x = C_M \\frac{R_1}{R_3}$", "$R_x = R_1 \\frac{R_3}{R_M}$; $L_x = \\frac{C_M}{R_1 R_3}$"], ans: 0 },
+    { id: 121, ch: 4, q: "Phát biểu nào sau đây là sai? Dao động ký có thể xác định được:", opts: ["Giá trị điện áp của tín hiệu.", "Mức độ ồn của tín hiệu.", "Tần số dao động của tín hiệu.", "Góc lệch pha giữa hai tín hiệu."], ans: 1 },
+    { id: 122, ch: 4, q: "Để điều chỉnh sự hội tụ của chùm tia điện tử cần điều chỉnh:", opts: ["Điện áp đặt vào bản lệch dọc", "Điện áp đặt vào các Cathode", "Điện áp đặt vào lưới điều khiển", "Điện áp đặt vào Anode"], ans: 3 },
+    { id: 123, ch: 4, q: "Lớp than chì xung quanh ống CRT màn huỳnh quang dùng để:", opts: ["Hấp thụ các điện tử phát xạ thứ cấp", "Trung hòa điện tích", "Hấp thụ các điện tích gây nhiễu", "Triệt tiêu độ dư quang"], ans: 0 },
+    { id: 124, ch: 4, q: "Điều chỉnh VOLT/DIV = 5(V/DIV), TIME/DIV = 0,2 (s/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét trên màn hình được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định chu kỳ của tín hiệu trên?", opts: ["$T = 2(s)$", "$T = 1(s)$", "$T = 0,5(s)$", "$T = 0,2(s)$"], ans: 1, exp: "10 ô ngang chứa 2 chu kỳ $\\Rightarrow 1\\text{ chu kỳ} = 5\\text{ ô}$. $T = 5 \\times 0,2 = 1(s)$." },
+    { id: 125, ch: 4, q: "Phần điều khiển màn hình của dao động ký bao gồm:", opts: ["Điều khiển độ sáng của sóng (INTENSITY); điều chỉnh độ nét của dạng sóng (FOCUS); điều khiển độ lệch của trục ngang (TRACE).", "Điều khiển độ sáng (INTENSITY); điều chỉnh độ nét (FOCUS); điều khiển vị trí và tỷ lệ theo chiều ngang (TIME/DIV).", "Điều chỉnh độ nét (FOCUS); điều khiển độ lệch trục ngang (TRACE); điều khiển tỷ lệ chiều ngang (TIME/DIV).", "Điều khiển độ sáng (INTENSITY); điều khiển tỷ lệ chiều ngang (TIME/DIV); điều khiển độ lệch trục ngang (TRACE)."], ans: 0 },
+    { id: 126, ch: 4, q: "Để điều khiển vị trí và tỷ lệ của dạng sóng theo chiều ngang sử dụng núm điều khiển:", opts: ["TIME/DIV", "INTENSITY", "VOL/DIV", "TRACE"], ans: 0 },
+    { id: 127, ch: 4, q: "Phần điều khiển theo trục đứng của dao động ký sử dụng lựa chọn nào sau đây để hiển thị tín hiệu của cả hai kênh?", opts: ["DC/AC/GND", "INVERT", "DUAL", "ADD"], ans: 2 },
+    { id: 128, ch: 4, q: "Để điều khiển độ nét của vạch sáng trên màn hình dao động ký điều khiển nút nào sau đây:", opts: ["FOCUS", "INTENSITY", "Y-POSITION", "TRACE"], ans: 0 },
+    { id: 129, ch: 4, diag: "osc_screen", q: "Điều chỉnh núm VOLT/DIV = 1(VOLT/DIV). Xác định giá trị của điện áp tín hiệu trên màn hình dao động ký?", opts: ["$U = 2(V)$", "$U = 3/\\sqrt{2}(V)$", "$U = 2\\sqrt{2}(V)$", "$U = 1/\\sqrt{2}(V)$"], ans: 1, exp: "Đỉnh sóng cao 3 ô $\\Rightarrow U_{max} = 3 \\times 1 = 3\\text{ V} \\Rightarrow U = \\frac{U_{max}}{\\sqrt{2}} = \\frac{3}{\\sqrt{2}}(V)$." },
+    { id: 130, ch: 4, diag: "osc_screen", q: "Điều chỉnh núm TIME/DIV = 1(ms/DIV). Xác định chu kỳ của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$T = 8(ms)$", "$T = 2(ms)$", "$T = 4(ms)$", "$T = 16(ms)$"], ans: 2, exp: "1 chu kỳ sóng trên hình chiếm 4 ô ngang $\\Rightarrow T = 4 \\times 1 = 4(ms)$." },
+    { id: 131, ch: 4, diag: "osc_screen", q: "Điều chỉnh núm có TIME/DIV = 0,5(ms/DIV). Xác định tần số của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$f = 500(Hz)$", "$f = 250(Hz)$", "$f = 520(Hz)$", "$f = 1000(Hz)$"], ans: 0, exp: "$T = 4 \\times 0,5 = 2\\text{ ms} = 0,002\\text{ s} \\Rightarrow f = \\frac{1}{0,002} = 500(Hz)$." },
+    { id: 132, ch: 4, diag: "osc_screen", q: "Điều chỉnh núm TIME/DIV = 2(ms/DIV). Xác định tần số của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$f = 152(Hz)$", "$f = 25(Hz)$", "$f = 45(Hz)$", "$f = 125(Hz)$"], ans: 3, exp: "$T = 4 \\times 2 = 8\\text{ ms} = 0,008\\text{ s} \\Rightarrow f = \\frac{1}{0,008} = 125(Hz)$." },
+    { id: 133, ch: 4, q: "Điều chỉnh VOLT/DIV=5(V/DIV), TIME/DIV=0,2(s/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét trên màn hình được một chu kỳ với biên độ cực đại là 3 ô đứng. Xác định giá trị điện áp của tín hiệu trên?", opts: ["$U = \\frac{15}{\\sqrt{2}}(V)$", "$U = 15\\sqrt{2}(V)$", "$U = 3\\sqrt{2}(V)$", "$U = 15(V)$"], ans: 0, exp: "$U_{max} = 3 \\times 5 = 15\\text{ V} \\Rightarrow U = \\frac{15}{\\sqrt{2}}(V)$." },
+    { id: 134, ch: 4, q: "Điều chỉnh VOLT/DIV=5(V/DIV), TIME/DIV=0,2(s/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định chu kỳ của tín hiệu trên?", opts: ["$T = 1(s)$", "$T = 2(s)$", "$T = 0,5(s)$", "$T = 0,2(s)$"], ans: 0, exp: "1 chu kỳ = $10/2 = 5\\text{ ô} \\Rightarrow T = 5 \\times 0,2 = 1(s)$." },
+    { id: 135, ch: 4, q: "Điều chỉnh VOLT/DIV=0,5(V/DIV), TIME/DIV=0,1(ms/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét trên màn hình được bốn chu kỳ với biên độ cực đại là 2 ô đứng. Xác định tần số của tín hiệu trên?", opts: ["$f = 4000(Hz)$", "$f = 2000(Hz)$", "$f = 1000(Hz)$", "$f = 500(Hz)$"], ans: 0, exp: "1 chu kỳ = $10/4 = 2,5\\text{ ô} \\Rightarrow T = 2,5 \\times 0,1 = 0,25\\text{ ms} \\Rightarrow f = \\frac{1}{0,25 \\cdot 10^{-3}} = 4000(Hz)$." },
+    { id: 136, ch: 4, q: "Yêu cầu của bộ khuếch đại trong dao động ký là:", opts: ["Có độ méo về pha là ít trong dải tần số rộng", "Có độ méo về biên độ ít trong dải tần số rộng", "Hệ số khuếch đại ổn định", "Tất cả các phương án trên là đúng"], ans: 3 },
+    { id: 137, ch: 4, q: "Điều chỉnh VOLT/DIV=5(V/DIV), TIME/DIV=0,1(s/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định chu kỳ của tín hiệu trên?", opts: ["$T = 0,5(s)$", "$T = 0,2(s)$", "$T = 0,1(s)$", "$T = 2(s)$"], ans: 0, exp: "1 chu kỳ = 5 ô $\\Rightarrow T = 5 \\times 0,1 = 0,5(s)$." },
+    { id: 138, ch: 4, q: "Điều chỉnh VOLT/DIV=5(V/DIV), TIME/DIV=0,1(s/DIV). Màn hình dao động ký có 8 ô đứng và 10 ô ngang. Tín hiệu hình sin quét được hai chu kỳ với biên độ cực đại là 3 ô đứng. Xác định tần số của tín hiệu trên?", opts: ["$f = 1(Hz)$", "$f = 2(Hz)$", "$f = 3(Hz)$", "$f = 4(Hz)$"], ans: 1, exp: "$T = 0,5(s) \\Rightarrow f = 1/0,5 = 2(Hz)$." },
+    { id: 139, ch: 4, diag: "osc_screen", q: "Điều chỉnh núm TIME/DIV = 2(ms/DIV). Xác định chu kỳ của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$T = 8(ms)$", "$T = 2(ms)$", "$T = 4(ms)$", "$T = 16(ms)$"], ans: 0, exp: "$T = 4\\text{ ô} \\times 2\\text{ ms/ô} = 8(ms)$." },
+    { id: 140, ch: 4, q: "Ứng dụng của dao động ký:", opts: ["Đo dòng điện; đo điện áp; đo tần số; đo góc pha", "Quan sát tín hiệu; đo điện áp; đo tần số; đo dòng điện", "Quan sát tín hiệu; đo điện áp; đo tần số; đo góc pha", "Quan sát tín hiệu; đo điện áp; đo dòng điện; đo góc pha"], ans: 2 },
+    { id: 141, ch: 4, q: "Tín hiệu quét của dao động ký được đưa vào từ bộ khuếch đại (mạch quét ngang X) có dạng nào sau đây?", opts: ["Xung răng cưa", "Hình sin", "Xung vuông", "Xung tam giác đều"], ans: 0 },
+    { id: 142, ch: 4, diag: "osc_screen", q: "Điều chỉnh núm TIME/DIV = 0,1(ms/DIV). Xác định chu kỳ của tín hiệu điện áp trên màn hình dao động ký?", opts: ["$T = 4(ms)$", "$T = 40(ms)$", "$T = 0,1(ms)$", "$T = 0,4(ms)$"], ans: 3, exp: "$T = 4\\text{ ô} \\times 0,1\\text{ ms/ô} = 0,4(ms)$." }
 ];
 
-let questions = [...rawQuestions];
-let currentIdx = 0;
-let userAnswers = {}; // { questionId: selectedIndex }
-let flagged = {};     // { questionId: true }
-let mode = 'practice'; // 'practice' | 'exam'
-let isSubmitted = false;
-let timerInterval = null;
-let secondsLeft = 3600;
+let activeList = [];
+let idx = 0;
+let answers = {}; // { id: originalOptIdx }
+let stars = {};
+let currentMode = 'practice';
+let submitted = false;
+let timer = null;
+let remainSec = 3600;
 
-function init() {
-    loadProgress();
-    renderGrid();
-    renderQuestion();
-    updateCounters();
-}
+const chapterNames = {
+    1: "Chuyên đề 1: Ampe mét & Vôn mét",
+    2: "Chuyên đề 2: Công suất & Công tơ",
+    3: "Chuyên đề 3: Tần số & Cầu đo R-L-C",
+    4: "Chuyên đề 4: Dao động ký điện tử"
+};
 
-function setMode(newMode) {
-    if (mode === newMode) return;
-    mode = newMode;
-    document.getElementById('btnModePractice').className = mode === 'practice' ? 'btn btn-primary' : 'btn btn-outline';
-    document.getElementById('btnModeExam').className = mode === 'exam' ? 'btn btn-primary' : 'btn btn-outline';
-    
-    const timerEl = document.getElementById('timerDisplay');
-    if (mode === 'exam') {
-        timerEl.style.display = 'inline-block';
-        startTimer();
-    } else {
-        timerEl.style.display = 'none';
-        clearInterval(timerInterval);
+function boot() {
+    const saved = JSON.parse(localStorage.getItem('ktdl_vip_state') || '{}');
+    answers = saved.answers || {};
+    stars = saved.stars || {};
+    if (saved.theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('themeBtn').innerText = '☀️ Giao diện sáng';
     }
-    renderQuestion();
+    activeList = bank.map(item => buildQuestionObj(item, false));
+    renderAll();
 }
 
-function startTimer() {
-    clearInterval(timerInterval);
-    secondsLeft = 3600;
-    timerInterval = setInterval(() => {
-        secondsLeft--;
-        let m = Math.floor(secondsLeft / 60).toString().padStart(2, '0');
-        let s = (secondsLeft % 60).toString().padStart(2, '0');
-        document.getElementById('timerDisplay').innerText = `${m}:${s}`;
-        if (secondsLeft <= 0) {
-            clearInterval(timerInterval);
-            submitQuiz();
+function buildQuestionObj(raw, shuffleOpts) {
+    let mapped = raw.opts.map((text, i) => ({ text, origIdx: i }));
+    if (shuffleOpts) {
+        for (let i = mapped.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [mapped[i], mapped[j]] = [mapped[j], mapped[i]];
         }
+    }
+    return { ...raw, displayOpts: mapped };
+}
+
+function toggleTheme() {
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+    const next = isDark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    document.getElementById('themeBtn').innerText = next === 'dark' ? '☀️ Giao diện sáng' : '🌙 Giao diện tối';
+    persist();
+}
+
+function switchMode(m) {
+    currentMode = m;
+    document.getElementById('modePractice').className = m === 'practice' ? 'btn btn-primary' : 'btn';
+    document.getElementById('modeExam').className = m === 'exam' ? 'btn btn-primary' : 'btn';
+    const tBox = document.getElementById('timerBox');
+    if (m === 'exam') {
+        tBox.style.display = 'inline-block';
+        startClock();
+    } else {
+        tBox.style.display = 'none';
+        clearInterval(timer);
+    }
+    renderAll();
+}
+
+function startClock() {
+    clearInterval(timer);
+    remainSec = 3600;
+    timer = setInterval(() => {
+        remainSec--;
+        const mm = String(Math.floor(remainSec / 60)).padStart(2, '0');
+        const ss = String(remainSec % 60).padStart(2, '0');
+        document.getElementById('timerBox').innerText = `${mm}:${ss}`;
+        if (remainSec <= 0) finishExam();
     }, 1000);
 }
 
-function renderQuestion() {
-    if (questions.length === 0) return;
-    const item = questions[currentIdx];
-    document.getElementById('qNumber').innerText = `Câu ${currentIdx + 1} / ${questions.length} (Mã đề: #${item.id})`;
-    document.getElementById('qText').innerHTML = item.q;
-    document.getElementById('qImageNote').innerText = item.note ? item.note : '';
+function filterByChapter() {
+    const val = document.getElementById('chapterFilter').value;
+    const filtered = val === 'all' ? bank : bank.filter(q => String(q.ch) === val);
+    activeList = filtered.map(item => buildQuestionObj(item, false));
+    idx = 0;
+    renderAll();
+}
 
-    // Cập nhật nút đánh dấu
-    const btnFlag = document.getElementById('btnFlag');
-    btnFlag.style.background = flagged[item.id] ? '#fef3c7' : 'white';
-    btnFlag.style.borderColor = flagged[item.id] ? '#f59e0b' : '#e2e8f0';
+function filterStarred() {
+    const starredList = bank.filter(q => stars[q.id]);
+    if (starredList.length === 0) return alert("Bạn chưa lưu câu hỏi khó nào (nhấn nút ⭐ Lưu câu khó ở góc câu hỏi).");
+    activeList = starredList.map(item => buildQuestionObj(item, false));
+    idx = 0;
+    renderAll();
+}
 
-    const optsContainer = document.getElementById('optionsList');
-    optsContainer.innerHTML = '';
-    const labels = ['A', 'B', 'C', 'D'];
+function shuffleAll() {
+    for (let i = activeList.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [activeList[i], activeList[j]] = [activeList[j], activeList[i]];
+    }
+    activeList = activeList.map(item => buildQuestionObj(item, true));
+    idx = 0;
+    renderAll();
+}
 
-    item.opts.forEach((optText, idx) => {
+function renderAll() {
+    if (!activeList.length) return;
+    const q = activeList[idx];
+
+    document.getElementById('qIndexLabel').innerText = `Câu ${idx + 1} / ${activeList.length}`;
+    document.getElementById('qChapterLabel').innerText = chapterNames[q.ch] || '';
+    document.getElementById('rawIdTag').innerText = `Mã đề cương: #${q.id}`;
+    document.getElementById('qText').innerHTML = q.q;
+
+    // Hiển thị hình vẽ SVG nếu có
+    const dBox = document.getElementById('diagramBox');
+    if (q.diag && diagrams[q.diag]) {
+        dBox.innerHTML = diagrams[q.diag];
+        dBox.style.display = 'flex';
+    } else {
+        dBox.style.display = 'none';
+    }
+
+    // Nút sao
+    const sBtn = document.getElementById('starBtn');
+    sBtn.style.background = stars[q.id] ? 'var(--warning-bg)' : '';
+    sBtn.style.borderColor = stars[q.id] ? 'var(--warning)' : '';
+
+    // Render đáp án
+    const oBox = document.getElementById('optionsBox');
+    oBox.innerHTML = '';
+    const keys = ['A', 'B', 'C', 'D'];
+    const chosenOrig = answers[q.id];
+    const reveal = (currentMode === 'practice' && chosenOrig !== undefined) || submitted;
+
+    q.displayOpts.forEach((optObj, i) => {
         const div = document.createElement('div');
-        div.className = 'option-item';
-        
-        const userChoice = userAnswers[item.id];
-        const showFeedback = (mode === 'practice' && userChoice !== undefined) || isSubmitted;
-
-        if (userChoice === idx) div.classList.add('selected');
-        if (showFeedback) {
-            if (idx === item.ans) div.classList.add('correct');
-            else if (userChoice === idx && userChoice !== item.ans) div.classList.add('wrong');
+        div.className = 'opt';
+        if (chosenOrig === optObj.origIdx) div.classList.add('selected');
+        if (reveal) {
+            if (optObj.origIdx === q.ans) div.classList.add('correct');
+            else if (chosenOrig === optObj.origIdx) div.classList.add('wrong');
         }
-
-        div.innerHTML = `<span class="opt-prefix">${labels[idx]}</span> <span>${optText}</span>`;
-        div.onclick = () => selectOption(item.id, idx);
-        optsContainer.appendChild(div);
+        div.innerHTML = `<span class="opt-key">${keys[i]}</span> <div>${optObj.text}</div>`;
+        div.onclick = () => pickAnswer(q.id, optObj.origIdx);
+        oBox.appendChild(div);
     });
 
-    document.getElementById('btnPrev').disabled = currentIdx === 0;
-    document.getElementById('btnNext').disabled = currentIdx === questions.length - 1;
+    // Hiển thị lời giải chi tiết
+    const eBox = document.getElementById('explainBox');
+    if (reveal && q.exp) {
+        eBox.innerHTML = `<strong>💡 Giải thích chi tiết:</strong> ${q.exp}`;
+        eBox.classList.add('show');
+    } else {
+        eBox.classList.remove('show');
+    }
 
-    renderGrid();
+    document.getElementById('btnPrev').disabled = idx === 0;
+    document.getElementById('btnNext').disabled = idx === activeList.length - 1;
+
+    updateStatsAndGrid();
     if (window.MathJax) MathJax.typesetPromise();
 }
 
-function selectOption(qId, optIdx) {
-    if (isSubmitted) return;
-    userAnswers[qId] = optIdx;
-    saveProgress();
-    renderQuestion();
-    updateCounters();
+function pickAnswer(qId, origIdx) {
+    if (submitted) return;
+    answers[qId] = origIdx;
+    persist();
+    renderAll();
 }
 
-function prevQuestion() {
-    if (currentIdx > 0) {
-        currentIdx--;
-        renderQuestion();
-    }
+function toggleStar() {
+    const qId = activeList[idx].id;
+    if (stars[qId]) delete stars[qId];
+    else stars[qId] = true;
+    persist();
+    renderAll();
 }
 
-function nextQuestion() {
-    if (currentIdx < questions.length - 1) {
-        currentIdx++;
-        renderQuestion();
-    }
-}
+function goPrev() { if (idx > 0) { idx--; renderAll(); } }
+function goNext() { if (idx < activeList.length - 1) { idx++; renderAll(); } }
 
-function toggleFlag() {
-    const qId = questions[currentIdx].id;
-    if (flagged[qId]) delete flagged[qId];
-    else flagged[qId] = true;
-    saveProgress();
-    renderQuestion();
-}
+function updateStatsAndGrid() {
+    let done = 0, ok = 0, err = 0;
+    const gMap = document.getElementById('gridMap');
+    gMap.innerHTML = '';
 
-function renderGrid() {
-    const grid = document.getElementById('qGrid');
-    grid.innerHTML = '';
-    questions.forEach((q, idx) => {
+    activeList.forEach((q, i) => {
         const btn = document.createElement('button');
-        btn.className = 'grid-btn';
+        btn.className = 'g-item';
         btn.innerText = q.id;
-        if (idx === currentIdx) btn.classList.add('active');
+        if (i === idx) btn.classList.add('current');
+        if (stars[q.id]) btn.classList.add('star');
 
-        const userChoice = userAnswers[q.id];
-        if (isSubmitted || (mode === 'practice' && userChoice !== undefined)) {
-            if (userChoice === q.ans) btn.classList.add('res-correct');
-            else if (userChoice !== undefined) btn.classList.add('res-wrong');
-        } else {
-            if (userChoice !== undefined) btn.classList.add('answered');
-            if (flagged[q.id]) btn.classList.add('flagged');
+        const ans = answers[q.id];
+        if (ans !== undefined) {
+            done++;
+            if (ans === q.ans) ok++;
+            else err++;
         }
 
-        btn.onclick = () => {
-            currentIdx = idx;
-            renderQuestion();
-        };
-        grid.appendChild(btn);
+        if (submitted || (currentMode === 'practice' && ans !== undefined)) {
+            if (ans === q.ans) btn.classList.add('ok');
+            else if (ans !== undefined) btn.classList.add('err');
+        } else if (ans !== undefined) {
+            btn.classList.add('done');
+        }
+
+        btn.onclick = () => { idx = i; renderAll(); };
+        gMap.appendChild(btn);
     });
+
+    document.getElementById('statDone').innerText = `${done}/${activeList.length}`;
+    document.getElementById('statOk').innerText = ok;
+    document.getElementById('statErr').innerText = err;
+    document.getElementById('progressBar').style.width = `${(done / activeList.length) * 100}%`;
 }
 
-function updateCounters() {
-    document.getElementById('totalCounter').innerText = questions.length;
-    const answered = questions.filter(q => userAnswers[q.id] !== undefined).length;
-    document.getElementById('answeredCounter').innerText = answered;
+function finishExam() {
+    submitted = true;
+    clearInterval(timer);
+    let ok = 0;
+    activeList.forEach(q => { if (answers[q.id] === q.ans) ok++; });
+    const score = ((ok / activeList.length) * 10).toFixed(2);
+    document.getElementById('finalScore').innerText = score;
+    document.getElementById('finalOk').innerText = ok;
+    document.getElementById('finalErr').innerText = activeList.length - ok;
+    document.getElementById('resultBanner').style.display = 'block';
+    renderAll();
 }
 
-function shuffleQuestions() {
-    for (let i = questions.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [questions[i], questions[j]] = [questions[j], questions[i]];
+function practiceWrongOnly() {
+    const wrongs = activeList.filter(q => answers[q.id] !== q.ans);
+    if (!wrongs.length) return alert("Xuất sắc! Bạn đã trả lời đúng toàn bộ câu hỏi.");
+    wrongs.forEach(q => delete answers[q.id]);
+    activeList = wrongs.map(item => buildQuestionObj(item, false));
+    submitted = false;
+    idx = 0;
+    document.getElementById('resultBanner').style.display = 'none';
+    renderAll();
+}
+
+function resetAll() {
+    if (!confirm("Xóa toàn bộ tiến độ làm bài hiện tại?")) return;
+    answers = {};
+    submitted = false;
+    document.getElementById('resultBanner').style.display = 'none';
+    persist();
+    if (currentMode === 'exam') startClock();
+    renderAll();
+}
+
+function persist() {
+    const theme = document.documentElement.getAttribute('data-theme');
+    localStorage.setItem('ktdl_vip_state', JSON.stringify({ answers, stars, theme }));
+}
+
+// Hỗ trợ phím tắt bàn phím
+document.addEventListener('keydown', (e) => {
+    if (e.key === 'ArrowLeft') goPrev();
+    if (e.key === 'ArrowRight') goNext();
+    const mapKey = { '1': 0, 'a': 0, 'A': 0, '2': 1, 'b': 1, 'B': 1, '3': 2, 'c': 2, 'C': 2, '4': 3, 'd': 3, 'D': 3 };
+    if (mapKey[e.key] !== undefined && activeList[idx]) {
+        const chosen = activeList[idx].displayOpts[mapKey[e.key]];
+        if (chosen) pickAnswer(activeList[idx].id, chosen.origIdx);
     }
-    currentIdx = 0;
-    renderQuestion();
-}
+});
 
-function submitQuiz() {
-    isSubmitted = true;
-    clearInterval(timerInterval);
-    let correct = 0;
-    questions.forEach(q => {
-        if (userAnswers[q.id] === q.ans) correct++;
-    });
-    const wrong = questions.length - correct;
-    const score = ((correct / questions.length) * 10).toFixed(2);
-
-    document.getElementById('scoreText').innerText = score;
-    document.getElementById('correctCount').innerText = correct;
-    document.getElementById('wrongCount').innerText = wrong;
-    document.getElementById('resultCard').style.display = 'block';
-    renderQuestion();
-}
-
-function filterWrongQuestions() {
-    const wrongList = rawQuestions.filter(q => userAnswers[q.id] !== q.ans);
-    if (wrongList.length === 0) {
-        alert("Tuyệt vời! Bạn không làm sai câu nào.");
-        return;
-    }
-    questions = wrongList;
-    isSubmitted = false;
-    userAnswers = {};
-    currentIdx = 0;
-    document.getElementById('resultCard').style.display = 'none';
-    updateCounters();
-    renderQuestion();
-}
-
-function restoreAllQuestions() {
-    questions = [...rawQuestions];
-    currentIdx = 0;
-    updateCounters();
-    renderQuestion();
-}
-
-function resetQuiz() {
-    if (!confirm("Bạn có chắc muốn xóa toàn bộ đáp án đã chọn và làm lại từ đầu?")) return;
-    userAnswers = {};
-    flagged = {};
-    isSubmitted = false;
-    questions = [...rawQuestions];
-    currentIdx = 0;
-    localStorage.removeItem('ktdl_quiz_progress');
-    document.getElementById('resultCard').style.display = 'none';
-    if (mode === 'exam') startTimer();
-    updateCounters();
-    renderQuestion();
-}
-
-function saveProgress() {
-    localStorage.setItem('ktdl_quiz_progress', JSON.stringify({ userAnswers, flagged }));
-}
-
-function loadProgress() {
-    const saved = localStorage.getItem('ktdl_quiz_progress');
-    if (saved) {
-        const data = JSON.parse(saved);
-        userAnswers = data.userAnswers || {};
-        flagged = data.flagged || {};
-    }
-}
-
-init();
+boot();
 </script>
 </body>
 </html>
