@@ -1893,4 +1893,1141 @@ Câu 2: She ___ to Ha Noi yesterday.
     }
 
     function countWords(txt) {
-      return (txt || "
+      return (txt || "").trim().split(/\s+/).filter(Boolean).length;
+    }
+
+    function normalizeText(s, stripEndPunct = true) {
+      let out = String(s || "").trim().replace(/\s+/g, " ").toLowerCase();
+      if (stripEndPunct) out = out.replace(/[.!]+$/g, "").trim();
+      return out;
+    }
+
+    function isAcceptedMatch(val, acceptedArr, stripEndPunct = true) {
+      const u = normalizeText(val, stripEndPunct);
+      if (!u) return false;
+      return (acceptedArr || []).some(a => {
+        const na = normalizeText(a, stripEndPunct);
+        if (u === na) return true;
+        return u.replace(/[?.!]+$/g, "") === na.replace(/[?.!]+$/g, "");
+      });
+    }
+
+    // --- 9A. Writing Studio (6 prompts) ---
+    function getWordCountStatus(wc, minW, maxW) {
+      if (wc === 0) return { cls: "", txt: `Mục tiêu: ${minW}–${maxW} từ` };
+      if (wc < minW) return { cls: "badge-warning", txt: `Thiếu ${minW - wc} từ (tối thiểu ${minW})` };
+      if (wc > maxW) return { cls: "badge-danger", txt: `Vượt ${wc - maxW} từ (tối đa ${maxW})` };
+      return { cls: "badge-success", txt: `Đạt độ dài (${minW}–${maxW} từ)` };
+    }
+
+    function renderWritingStudio() {
+      const box = document.getElementById("wtab-studio");
+      box.innerHTML = WRITING_PROMPTS.map(w => {
+        const draft = state.writeDrafts[w.id] || "";
+        const wc = countWords(draft);
+        const st = getWordCountStatus(wc, w.minW, w.maxW);
+        const checks = Array.isArray(state.writeChecks[w.id]) ? state.writeChecks[w.id] : [];
+        return `
+          <div class="card writing-card">
+            <div class="between mb-2">
+              <div>
+                <span class="badge badge-accent">${escapeHtml(w.type)}</span>
+                <h4 class="mt-1">${escapeHtml(w.title)}</h4>
+              </div>
+              <div class="flex">
+                <span class="badge mono ${st.cls}" id="wc-${w.id}">${wc} từ</span>
+                <span class="muted" id="ws-${w.id}" style="font-size:12px;">${escapeHtml(st.txt)}</span>
+              </div>
+            </div>
+
+            <div class="passage-box mb-2" style="font-size:13.5px;line-height:1.6;">${escapeHtml(w.prompt)}</div>
+
+            <div class="flex mb-2" style="gap:6px;">
+              <span class="muted" style="font-size:12px;">Gợi ý cụm từ:</span>
+              ${w.phrases.map((ph, pi) => `<button type="button" class="phrase-chip" onclick="insertPhrase('${w.id}', ${pi})">+ ${escapeHtml(ph)}</button>`).join("")}
+            </div>
+
+            <textarea id="ta-${w.id}" class="text-input" placeholder="Nhập bài viết của bạn tại đây (tự động lưu)..." oninput="updateWritingDraft('${w.id}', this.value)">${escapeHtml(draft)}</textarea>
+
+            <div class="mt-2" style="padding:12px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);">
+              <strong style="font-size:12.5px;">Checklist tự chấm (Rubric):</strong>
+              <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:6px;margin-top:8px;">
+                ${w.checklist.map((item, ci) => `
+                  <label class="flex muted" style="gap:6px;font-size:12.5px;cursor:pointer;align-items:flex-start;">
+                    <input type="checkbox" ${checks[ci] ? "checked" : ""} onchange="toggleWriteCheck('${w.id}', ${ci}, this.checked)" style="margin-top:3px;" />
+                    <span>${escapeHtml(item)}</span>
+                  </label>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="flex mt-2">
+              <button type="button" class="btn btn-outline btn-sm" onclick="toggleSample('${w.id}')">👁 Xem / Ẩn bài mẫu</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="clearWriteDraft('${w.id}')">↺ Xóa nháp</button>
+            </div>
+            <div id="smp-${w.id}" class="explain-box mt-2" style="display:none;white-space:pre-wrap;"><strong>Bài mẫu tham khảo (${countWords(w.sample)} từ):</strong>\n${escapeHtml(w.sample)}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function updateWritingDraft(wId, val) {
+      state.writeDrafts[wId] = val;
+      const w = WRITING_PROMPTS.find(x => x.id === wId);
+      if (w) {
+        const wc = countWords(val);
+        const st = getWordCountStatus(wc, w.minW, w.maxW);
+        const wcEl = document.getElementById(`wc-${wId}`);
+        const wsEl = document.getElementById(`ws-${wId}`);
+        if (wcEl) {
+          wcEl.textContent = `${wc} từ`;
+          wcEl.className = `badge mono ${st.cls}`;
+        }
+        if (wsEl) wsEl.textContent = st.txt;
+      }
+      saveState();
+    }
+
+    function insertPhrase(wId, phraseIdx) {
+      const w = WRITING_PROMPTS.find(x => x.id === wId);
+      const ta = document.getElementById(`ta-${wId}`);
+      if (!w || !ta) return;
+      const phrase = w.phrases[phraseIdx] || "";
+      const start = ta.selectionStart ?? ta.value.length;
+      const end = ta.selectionEnd ?? ta.value.length;
+      const before = ta.value.slice(0, start);
+      const after = ta.value.slice(end);
+      const needSpace = before && !/[\s\n]$/.test(before);
+      const insertText = (needSpace ? " " : "") + phrase;
+      ta.value = before + insertText + after;
+      const pos = before.length + insertText.length;
+      ta.focus();
+      try { ta.setSelectionRange(pos, pos); } catch (e) {}
+      updateWritingDraft(wId, ta.value);
+    }
+
+    function toggleWriteCheck(wId, ci, checked) {
+      if (!Array.isArray(state.writeChecks[wId])) state.writeChecks[wId] = [];
+      state.writeChecks[wId][ci] = !!checked;
+      saveState();
+    }
+
+    function toggleSample(wId) {
+      const el = document.getElementById(`smp-${wId}`);
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function clearWriteDraft(wId) {
+      state.writeDrafts[wId] = "";
+      state.writeChecks[wId] = [];
+      saveState();
+      renderWritingStudio();
+      showToast("Đã xóa nháp bài viết.");
+    }
+
+    // --- 9B. Rewrite / Reorder (12 tasks) ---
+    function renderRewriteTasks(showAll = false) {
+      const box = document.getElementById("wtab-rewrite");
+      box.innerHTML = `
+        <div class="card mb-2" style="padding:14px 16px;">
+          <div class="between">
+            <strong>Sắp xếp từ &amp; Viết lại câu (12 câu)</strong>
+            <div class="flex">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkAllRewrite()">Chấm tất cả</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="resetRewrite()">Làm lại</button>
+            </div>
+          </div>
+          <div id="rwScore" class="muted mt-1"></div>
+        </div>
+        ${REWRITE_TASKS.map((r, i) => {
+          const val = state.rewriteAnswers[r.id] || "";
+          const hasVal = !!val.trim();
+          const ok = hasVal && isAcceptedMatch(val, r.accepted);
+          return `
+            <div class="card writing-card" id="rw-card-${r.id}">
+              <div class="between mb-2">
+                <span class="badge badge-primary">Câu ${i + 1} · ${escapeHtml(r.type)}</span>
+                <div class="flex">
+                  <button type="button" class="btn btn-soft btn-sm" onclick="toggleRewriteHint('${r.id}')">💡 Gợi ý</button>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="checkRewrite('${r.id}')">Kiểm tra</button>
+                </div>
+              </div>
+              <div style="font-weight:700;margin-bottom:8px;">${escapeHtml(r.prompt)}</div>
+              <input id="rw-in-${r.id}" class="text-input" type="text" value="${escapeHtml(val)}" placeholder="Nhập câu hoàn chỉnh..." oninput="saveRewrite('${r.id}', this.value)" onkeydown="if(event.key==='Enter')checkRewrite('${r.id}')" />
+              <div id="rw-hint-${r.id}" class="muted mt-1" style="display:none;font-size:12.5px;">💡 ${escapeHtml(r.hint)}</div>
+              <div id="rw-fb-${r.id}" class="mt-2" style="display:${showAll ? "block" : "none"};">
+                ${showAll ? `<div class="explain-box" style="margin-top:0;${ok ? "border-color:var(--success);background:var(--success-soft);" : "border-color:var(--danger);background:var(--danger-soft);"}"><strong>${ok ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong> Đáp án: <span class="mono">${escapeHtml(r.accepted[0])}</span><br><span class="muted">${escapeHtml(r.exp)}</span></div>` : ""}
+              </div>
+            </div>
+          `;
+        }).join("")}
+      `;
+    }
+
+    function saveRewrite(rId, val) {
+      state.rewriteAnswers[rId] = val;
+      saveState();
+    }
+
+    function toggleRewriteHint(rId) {
+      const el = document.getElementById(`rw-hint-${rId}`);
+      if (el) el.style.display = el.style.display === "none" ? "block" : "none";
+    }
+
+    function checkRewrite(rId) {
+      const r = REWRITE_TASKS.find(x => x.id === rId);
+      const fb = document.getElementById(`rw-fb-${rId}`);
+      if (!r || !fb) return;
+      const val = state.rewriteAnswers[rId] || "";
+      const ok = isAcceptedMatch(val, r.accepted);
+      fb.style.display = "block";
+      fb.innerHTML = `<div class="explain-box" style="margin-top:0;${ok ? "border-color:var(--success);background:var(--success-soft);" : "border-color:var(--danger);background:var(--danger-soft);"}"><strong>${ok ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong> Đáp án mẫu: <span class="mono">${escapeHtml(r.accepted[0])}</span><br><span class="muted">${escapeHtml(r.exp)}</span></div>`;
+    }
+
+    function checkAllRewrite() {
+      renderRewriteTasks(true);
+      const okCount = REWRITE_TASKS.filter(r => isAcceptedMatch(state.rewriteAnswers[r.id], r.accepted)).length;
+      const sc = document.getElementById("rwScore");
+      if (sc) sc.textContent = `Kết quả: ${okCount}/${REWRITE_TASKS.length} câu đúng.`;
+      addHistory("Viết · Sắp xếp & Viết lại", `${okCount}/${REWRITE_TASKS.length}`, "Tự chấm");
+      saveState();
+      showToast(`Đã chấm: ${okCount}/${REWRITE_TASKS.length} câu đúng!`);
+    }
+
+    function resetRewrite() {
+      state.rewriteAnswers = {};
+      saveState();
+      renderRewriteTasks(false);
+    }
+
+    // --- 9C. Cloze Emails (3 emails / 15 blanks) ---
+    function renderClozeEmails(showResult = false) {
+      const box = document.getElementById("wtab-cloze");
+      box.innerHTML = CLOZE_EMAILS.map(c => {
+        let htmlBody = escapeHtml(c.template).replace(/\n/g, "<br>");
+        htmlBody = htmlBody.replace(/\{\{(\d+)\}\}/g, (_, idxStr) => {
+          const idx = Number(idxStr);
+          const key = `${c.id}_${idx}`;
+          const val = state.clozeAnswers[key] || "";
+          let cls = "";
+          if (showResult) {
+            cls = isAcceptedMatch(val, c.blanks[idx]) ? "ok" : "err";
+          }
+          return `<input class="cloze-inline ${cls}" type="text" value="${escapeHtml(val)}" placeholder="(${idx + 1})" oninput="saveCloze('${c.id}', ${idx}, this.value)" />`;
+        });
+        const okCount = showResult
+          ? c.blanks.filter((acc, idx) => isAcceptedMatch(state.clozeAnswers[`${c.id}_${idx}`], acc)).length
+          : 0;
+        return `
+          <div class="card writing-card">
+            <div class="between mb-2">
+              <h4>${escapeHtml(c.title)}</h4>
+              <div class="flex">
+                <button type="button" class="btn btn-primary btn-sm" onclick="checkClozeEmail('${c.id}')">Chấm bài này</button>
+                <button type="button" class="btn btn-soft btn-sm" onclick="resetClozeEmail('${c.id}')">Xóa</button>
+              </div>
+            </div>
+            <div class="email-body" id="clz-body-${c.id}">${htmlBody}</div>
+            <div id="clz-fb-${c.id}" class="mt-2" style="display:${showResult ? "block" : "none"};">
+              ${showResult ? `<div class="explain-box" style="margin-top:0;"><strong>Kết quả: ${okCount}/${c.blanks.length}</strong> · ${escapeHtml(c.exp)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function saveCloze(cId, idx, val) {
+      state.clozeAnswers[`${cId}_${idx}`] = val;
+      saveState();
+    }
+
+    function checkClozeEmail(cId) {
+      const c = CLOZE_EMAILS.find(x => x.id === cId);
+      const body = document.getElementById(`clz-body-${cId}`);
+      const fb = document.getElementById(`clz-fb-${cId}`);
+      if (!c || !body || !fb) return;
+      const inputs = body.querySelectorAll("input.cloze-inline");
+      let okCount = 0;
+      c.blanks.forEach((acc, idx) => {
+        const ok = isAcceptedMatch(state.clozeAnswers[`${cId}_${idx}`], acc);
+        if (ok) okCount++;
+        if (inputs[idx]) {
+          inputs[idx].classList.toggle("ok", ok);
+          inputs[idx].classList.toggle("err", !ok);
+        }
+      });
+      fb.style.display = "block";
+      const ansText = c.blanks.map((b, i) => `(${i + 1}) ${b[0]}`).join(" · ");
+      fb.innerHTML = `<div class="explain-box" style="margin-top:0;"><strong>Kết quả: ${okCount}/${c.blanks.length} chỗ đúng</strong><br>Đáp án: <span class="mono">${escapeHtml(ansText)}</span><br>${escapeHtml(c.exp)}</div>`;
+      addHistory(`Viết · ${c.title}`, `${okCount}/${c.blanks.length}`, "Điền email");
+      saveState();
+    }
+
+    function resetClozeEmail(cId) {
+      const c = CLOZE_EMAILS.find(x => x.id === cId);
+      if (!c) return;
+      c.blanks.forEach((_, idx) => { delete state.clozeAnswers[`${cId}_${idx}`]; });
+      saveState();
+      renderClozeEmails(false);
+    }
+
+    // --- 9D. Spelling & Vocab (10 tasks) ---
+    function renderSpellingTasks(showAll = false) {
+      const box = document.getElementById("wtab-spelling");
+      box.innerHTML = `
+        <div class="card mb-2" style="padding:14px 16px;">
+          <div class="between">
+            <strong>Chính tả &amp; Từ vựng cốt lõi KET (10 câu)</strong>
+            <div class="flex">
+              <button type="button" class="btn btn-primary btn-sm" onclick="checkAllSpelling()">Chấm tất cả</button>
+              <button type="button" class="btn btn-soft btn-sm" onclick="resetSpelling()">Làm lại</button>
+            </div>
+          </div>
+          <div id="spScore" class="muted mt-1"></div>
+        </div>
+        <div class="grid-2">
+          ${SPELLING_TASKS.map((s, i) => {
+            const val = state.spellingAnswers[s.id] || "";
+            const ok = showAll && isAcceptedMatch(val, s.answer);
+            return `
+              <div class="card">
+                <div class="between mb-2">
+                  <span class="badge badge-accent">Từ ${i + 1}</span>
+                  <button type="button" class="btn btn-outline btn-sm" onclick="checkSpelling('${s.id}')">Kiểm tra</button>
+                </div>
+                <div style="font-weight:700;margin-bottom:6px;">${escapeHtml(s.clue)}</div>
+                <div class="muted mb-2" style="font-size:12.5px;">Nghĩa: ${escapeHtml(s.meaning)}</div>
+                <input class="text-input" type="text" value="${escapeHtml(val)}" placeholder="Gõ từ đúng..." oninput="saveSpelling('${s.id}', this.value)" onkeydown="if(event.key==='Enter')checkSpelling('${s.id}')" />
+                <div id="sp-fb-${s.id}" class="mt-2" style="display:${showAll ? "block" : "none"};font-size:13px;font-weight:700;color:${ok ? "var(--success)" : "var(--danger)"};">
+                  ${showAll ? (ok ? `✓ Chính xác! (${escapeHtml(s.answer[0])})` : `✗ Đáp án: ${escapeHtml(s.answer[0])}`) : ""}
+                </div>
+              </div>
+            `;
+          }).join("")}
+        </div>
+      `;
+    }
+
+    function saveSpelling(sId, val) {
+      state.spellingAnswers[sId] = val;
+      saveState();
+    }
+
+    function checkSpelling(sId) {
+      const s = SPELLING_TASKS.find(x => x.id === sId);
+      const fb = document.getElementById(`sp-fb-${sId}`);
+      if (!s || !fb) return;
+      const ok = isAcceptedMatch(state.spellingAnswers[sId], s.answer);
+      fb.style.display = "block";
+      fb.style.color = ok ? "var(--success)" : "var(--danger)";
+      fb.textContent = ok ? `✓ Chính xác! (${s.answer[0]})` : `✗ Chưa đúng — Đáp án: ${s.answer[0]}`;
+    }
+
+    function checkAllSpelling() {
+      renderSpellingTasks(true);
+      const okCount = SPELLING_TASKS.filter(s => isAcceptedMatch(state.spellingAnswers[s.id], s.answer)).length;
+      const sc = document.getElementById("spScore");
+      if (sc) sc.textContent = `Kết quả: ${okCount}/${SPELLING_TASKS.length} từ đúng.`;
+      addHistory("Viết · Chính tả", `${okCount}/${SPELLING_TASKS.length}`, "Tự chấm");
+      saveState();
+      showToast(`Đã chấm: ${okCount}/${SPELLING_TASKS.length} từ đúng!`);
+    }
+
+    function resetSpelling() {
+      state.spellingAnswers = {};
+      saveState();
+      renderSpellingTasks(false);
+    }
+
+    function exportWritingDrafts() {
+      const parts = [];
+      parts.push("=== KET A2 STUDY HUB — BÀI VIẾT ĐÃ LƯU ===");
+      parts.push(`Thời gian xuất: ${new Date().toLocaleString("vi-VN")}\n`);
+      WRITING_PROMPTS.forEach(w => {
+        const draft = (state.writeDrafts[w.id] || "").trim();
+        parts.push(`--- ${w.title} (${w.type}) [${countWords(draft)} từ] ---`);
+        parts.push(draft || "(Chưa viết)");
+        parts.push("");
+      });
+      parts.push("=== SẮP XẾP & VIẾT LẠI CÂU ===");
+      REWRITE_TASKS.forEach((r, i) => {
+        parts.push(`${i + 1}. ${state.rewriteAnswers[r.id] || "(Trống)"}  | Đáp án: ${r.accepted[0]}`);
+      });
+      downloadTextFile("ket-writing-drafts.txt", parts.join("\n"), "text/plain;charset=utf-8");
+      showToast("⬇ Đã xuất file ket-writing-drafts.txt!");
+    }
+
+    // =========================================================================
+    // 10. READING MODULE (BUILT-IN 36 + CUSTOM 160 BANK)
+    // =========================================================================
+    function getActiveReadingBank() {
+      if (state.activeBank === "custom" && Array.isArray(state.customQuestions) && state.customQuestions.length > 0) {
+        return state.customQuestions;
+      }
+      return BUILTIN_READING;
+    }
+
+    function getQKey(q) {
+      if (q && q._key) return q._key;
+      const bank = (state.activeBank === "custom" && state.customQuestions.length > 0) ? "custom" : "builtin";
+      return `${bank}_${q.num}`;
+    }
+
+    function isQuestionCorrect(q, userVal) {
+      if (userVal === undefined || userVal === null || String(userVal).trim() === "") return false;
+      if (q.type === "input") {
+        return isAcceptedMatch(userVal, q.accepted || (q.answerText ? [q.answerText] : []));
+      }
+      return Number(userVal) === Number(q.answer);
+    }
+
+    function getOptionOrder(q) {
+      const opts = q.options || [];
+      const doShuffle = document.getElementById("chkShuffleOpt")?.checked;
+      if (!doShuffle) return opts.map((_, i) => i);
+      const key = getQKey(q);
+      if (!shuffleOptCache[key] || shuffleOptCache[key].length !== opts.length) {
+        const order = opts.map((_, i) => i);
+        for (let i = order.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [order[i], order[j]] = [order[j], order[i]];
+        }
+        shuffleOptCache[key] = order;
+      }
+      return shuffleOptCache[key];
+    }
+
+    function updateBankUI() {
+      const hasCustom = Array.isArray(state.customQuestions) && state.customQuestions.length > 0;
+      const isCustom = state.activeBank === "custom" && hasCustom;
+      const btnSwitch = document.getElementById("btnSwitchBank");
+      const desc = document.getElementById("readSourceDesc");
+      if (btnSwitch) {
+        btnSwitch.style.display = hasCustom ? "inline-flex" : "none";
+        btnSwitch.textContent = isCustom
+          ? `↺ Chuyển về kho sẵn (${BUILTIN_READING.length} câu)`
+          : `↻ Dùng kho đã nạp (${state.customQuestions.length} câu)`;
+      }
+      if (desc) {
+        desc.textContent = isCustom
+          ? `Đang dùng kho câu hỏi tự nạp (${state.customQuestions.length} câu). Bạn có thể chuyển lại kho sẵn bất kỳ lúc nào.`
+          : `Đang dùng kho câu hỏi tích hợp sẵn (${BUILTIN_READING.length} câu KET A2 chuẩn có giải thích chi tiết tiếng Việt). Bạn có thể nạp thẳng bộ 160 câu từ Word/TXT.`;
+      }
+    }
+
+    function toggleQuestionBank() {
+      if (!state.customQuestions || !state.customQuestions.length) return;
+      state.activeBank = state.activeBank === "custom" ? "builtin" : "custom";
+      wrongMode = false;
+      shuffleOptCache = {};
+      document.getElementById("readSummaryCard").style.display = "none";
+      updateBankUI();
+      applyReadFilter();
+      saveState();
+      showToast(state.activeBank === "custom" ? "Đã chuyển sang kho tự nạp." : "Đã chuyển về kho 36 câu sẵn.");
+    }
+
+    function applyReadFilter() {
+      wrongMode = false;
+      const partVal = document.getElementById("readFilter").value;
+      const doShuffle = document.getElementById("chkShuffle").checked;
+      const base = getActiveReadingBank();
+      let arr = partVal === "all" ? [...base] : base.filter(q => q.part === partVal);
+      if (doShuffle) {
+        for (let i = arr.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [arr[i], arr[j]] = [arr[j], arr[i]];
+        }
+      }
+      readPool = arr;
+      readIdx = 0;
+      renderCurrentQuestion();
+    }
+
+    function updateWrongCount() {
+      const bank = getActiveReadingBank();
+      const wrong = bank.filter(q => {
+        const val = state.readAnswers[getQKey(q)];
+        return val !== undefined && String(val).trim() !== "" && !isQuestionCorrect(q, val);
+      });
+      const el = document.getElementById("wrongCount");
+      if (el) el.textContent = String(wrong.length);
+      return wrong;
+    }
+
+    function reviewWrongOnly() {
+      const wrong = updateWrongCount();
+      if (wrong.length === 0) {
+        showToast("Tuyệt vời! Hiện chưa có câu nào làm sai.");
+        return;
+      }
+      wrongMode = true;
+      readPool = wrong;
+      readIdx = 0;
+      renderCurrentQuestion();
+      showToast(`Đang lọc ${wrong.length} câu làm sai để ôn lại.`);
+    }
+
+    function renderCurrentQuestion() {
+      updateBankUI();
+      updateWrongCount();
+      const card = document.getElementById("readQuestionCard");
+      if (!readPool.length) {
+        card.innerHTML = `
+          <div class="empty-state">
+            <p>Không có câu hỏi nào khớp bộ lọc hiện tại.</p>
+            <button type="button" class="btn btn-primary btn-sm mt-2" onclick="document.getElementById('readFilter').value='all';applyReadFilter();">Hiển thị tất cả câu hỏi</button>
+          </div>`;
+        renderReadPalette();
+        return;
+      }
+      if (readIdx < 0) readIdx = 0;
+      if (readIdx >= readPool.length) readIdx = readPool.length - 1;
+
+      const q = readPool[readIdx];
+      const key = getQKey(q);
+      const userVal = state.readAnswers[key];
+      const hasAns = userVal !== undefined && String(userVal).trim() !== "";
+      const flagged = !!state.readFlags[key];
+      const instant = document.getElementById("chkInstant").checked;
+      const reveal = state.readSubmitted || (instant && hasAns && (q.type !== "input" || q._checked));
+      const isCorrect = hasAns && isQuestionCorrect(q, userVal);
+
+      const passageBlock = q.passage
+        ? `<div class="${q.type === "sign" ? "sign-box" : "passage-box"}">${escapeHtml(q.passage)}</div>`
+        : "";
+
+      let answerBlock = "";
+      if (q.type === "input") {
+        const acceptedDisplay = (q.accepted || []).join(" / ");
+        answerBlock = `
+          <div class="flex">
+            <input id="readInputBox" class="text-input" type="text" style="max-width:300px;" value="${escapeHtml(userVal || "")}" placeholder="Nhập đúng 1 từ..." oninput="setReadingInput('${key}', this.value)" onkeydown="if(event.key==='Enter')checkSingleInput('${key}')" />
+            <button type="button" class="btn btn-primary btn-sm" onclick="checkSingleInput('${key}')">Kiểm tra</button>
+          </div>
+          ${reveal ? `<div class="explain-box mt-2" style="${isCorrect ? "border-color:var(--success);background:var(--success-soft);" : "border-color:var(--danger);background:var(--danger-soft);"}"><strong>${isCorrect ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong> Đáp án: <span class="mono">${escapeHtml(acceptedDisplay)}</span>${q.exp ? `<br>${escapeHtml(q.exp)}` : ""}</div>` : ""}
+        `;
+      } else {
+        const order = getOptionOrder(q);
+        const letters = ["A", "B", "C", "D"];
+        answerBlock = `
+          <div class="options-list">
+            ${order.map((origIdx, dispIdx) => {
+              const optText = q.options[origIdx] ?? "";
+              let cls = "";
+              if (reveal) {
+                if (origIdx === Number(q.answer)) cls = "correct";
+                else if (hasAns && Number(userVal) === origIdx) cls = "wrong";
+              } else if (hasAns && Number(userVal) === origIdx) {
+                cls = "selected";
+              }
+              return `
+                <button type="button" class="option-card ${cls}" onclick="pickReadingOption('${key}', ${origIdx})">
+                  <span class="opt-key">${letters[dispIdx] || dispIdx + 1}</span>
+                  <span>${escapeHtml(optText)}</span>
+                </button>
+              `;
+            }).join("")}
+          </div>
+          ${reveal && q.exp ? `<div class="explain-box"><strong>${isCorrect ? "✓ Giải thích:" : "✗ Giải thích:"}</strong> ${escapeHtml(q.exp)}</div>` : ""}
+        `;
+      }
+
+      const contentHtml = q.passage
+        ? `<div class="q-split">${passageBlock}<div><div class="q-text">${escapeHtml(q.question)}</div>${answerBlock}</div></div>`
+        : `<div class="q-text">${escapeHtml(q.question)}</div>${answerBlock}`;
+
+      card.innerHTML = `
+        <div class="between mb-2">
+          <div class="flex">
+            <span class="badge badge-primary">Câu ${escapeHtml(q.num)} (${readIdx + 1}/${readPool.length})</span>
+            <span class="badge badge-accent">${escapeHtml(q.part || "Reading")}</span>
+            ${wrongMode ? `<span class="badge badge-danger">Đang ôn câu sai</span>` : ""}
+          </div>
+          <button type="button" class="btn btn-sm ${flagged ? "btn-primary" : "btn-soft"}" onclick="toggleFlag('${key}')">${flagged ? "🟡 Đã đánh dấu" : "☆ Đánh dấu (F)"}</button>
+        </div>
+        ${contentHtml}
+        <div class="between mt-3" style="padding-top:14px;border-top:1px solid var(--border);">
+          <button type="button" class="btn btn-soft btn-sm" ${readIdx === 0 ? "disabled" : ""} onclick="goReading(-1)">← Câu trước</button>
+          <span class="muted" style="font-size:12px;">Phím tắt: ←/→ · A/B/C/D · F</span>
+          <button type="button" class="btn btn-primary btn-sm" ${readIdx >= readPool.length - 1 ? "disabled" : ""} onclick="goReading(1)">Câu tiếp →</button>
+        </div>
+      `;
+
+      renderReadPalette();
+    }
+
+    function pickReadingOption(qKey, origIdx) {
+      state.readAnswers[qKey] = origIdx;
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function setReadingInput(qKey, val) {
+      state.readAnswers[qKey] = val;
+      const q = readPool[readIdx];
+      if (q) q._checked = false;
+      saveState();
+      renderReadPalette();
+    }
+
+    function checkSingleInput(qKey) {
+      const q = readPool.find(item => getQKey(item) === qKey);
+      if (!q) return;
+      q._checked = true;
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function toggleFlag(qKey) {
+      state.readFlags[qKey] = !state.readFlags[qKey];
+      if (!state.readFlags[qKey]) delete state.readFlags[qKey];
+      saveState();
+      renderCurrentQuestion();
+    }
+
+    function goReading(delta) {
+      const next = readIdx + delta;
+      if (next >= 0 && next < readPool.length) {
+        readIdx = next;
+        renderCurrentQuestion();
+      }
+    }
+
+    function jumpReading(idx) {
+      readIdx = idx;
+      renderCurrentQuestion();
+    }
+
+    function renderReadPalette() {
+      const pal = document.getElementById("readPalette");
+      const badge = document.getElementById("readProgressBadge");
+      const bar = document.getElementById("readMiniBar");
+      const instant = document.getElementById("chkInstant")?.checked;
+
+      let answered = 0;
+      pal.innerHTML = readPool.map((q, idx) => {
+        const key = getQKey(q);
+        const val = state.readAnswers[key];
+        const hasAns = val !== undefined && String(val).trim() !== "";
+        if (hasAns) answered++;
+        const showStatus = state.readSubmitted || (instant && hasAns && (q.type !== "input" || q._checked));
+        const classes = ["pal-btn"];
+        if (idx === readIdx) classes.push("current");
+        if (showStatus) classes.push(isQuestionCorrect(q, val) ? "correct" : "wrong");
+        else if (hasAns) classes.push("answered");
+        if (state.readFlags[key]) classes.push("flagged");
+        return `<button type="button" class="${classes.join(" ")}" onclick="jumpReading(${idx})">${escapeHtml(q.num)}</button>`;
+      }).join("");
+
+      const total = readPool.length;
+      if (badge) badge.textContent = `${answered}/${total}`;
+      if (bar) bar.style.width = `${total ? Math.round((answered / total) * 100) : 0}%`;
+    }
+
+    function submitReading() {
+      if (!readPool.length) return;
+      state.readSubmitted = true;
+      let correct = 0, wrong = 0, empty = 0;
+      const byPart = {};
+
+      readPool.forEach(q => {
+        const part = q.part || "Khác";
+        if (!byPart[part]) byPart[part] = { total: 0, correct: 0 };
+        byPart[part].total++;
+        const val = state.readAnswers[getQKey(q)];
+        if (val === undefined || String(val).trim() === "") empty++;
+        else if (isQuestionCorrect(q, val)) {
+          correct++;
+          byPart[part].correct++;
+        } else {
+          wrong++;
+        }
+      });
+
+      const total = readPool.length;
+      const pct = Math.round((correct / total) * 100);
+      const sumEl = document.getElementById("readSummaryCard");
+      sumEl.style.display = "block";
+      sumEl.innerHTML = `
+        <div class="between mb-2">
+          <h3>🏁 Kết quả phần Đọc: ${correct}/${total} câu đúng (${pct}%)</h3>
+          <button type="button" class="btn btn-danger btn-sm" onclick="reviewWrongOnly()">Ôn lại ${wrong} câu sai</button>
+        </div>
+        <div class="flex mb-2">
+          <span class="badge badge-success">Đúng: ${correct}</span>
+          <span class="badge badge-danger">Sai: ${wrong}</span>
+          <span class="badge">Bỏ trống: ${empty}</span>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead><tr><th>Phần</th><th>Đúng / Tổng</th><th>Tỷ lệ</th></tr></thead>
+            <tbody>
+              ${Object.entries(byPart).map(([p, d]) => `<tr><td>${escapeHtml(p)}</td><td class="mono">${d.correct}/${d.total}</td><td class="mono">${Math.round((d.correct / d.total) * 100)}%</td></tr>`).join("")}
+            </tbody>
+          </table>
+        </div>
+      `;
+
+      addHistory(`Đọc · ${state.activeBank === "custom" ? "Kho tự nạp" : "Kho 36 câu"}`, `${correct}/${total} (${pct}%)`, wrongMode ? "Ôn câu sai" : `Sai ${wrong}, trống ${empty}`);
+      saveState();
+      renderCurrentQuestion();
+      sumEl.scrollIntoView({ behavior: "smooth", block: "start" });
+      showToast(`🎉 Đã chấm bài Đọc: ${correct}/${total} (${pct}%)`);
+    }
+
+    function resetReading() {
+      const bank = getActiveReadingBank();
+      bank.forEach(q => {
+        const k = getQKey(q);
+        delete state.readAnswers[k];
+        delete state.readFlags[k];
+        delete q._checked;
+      });
+      state.readSubmitted = false;
+      shuffleOptCache = {};
+      wrongMode = false;
+      document.getElementById("readSummaryCard").style.display = "none";
+      saveState();
+      applyReadFilter();
+      showToast("Đã đặt lại bài làm phần Đọc.");
+    }
+
+    // =========================================================================
+    // 11. SMART IMPORTER FOR 160 R&W QUESTIONS
+    // =========================================================================
+    let lastParsedImport = null;
+
+    function parseSmartImport(rawText) {
+      const text = String(rawText || "").replace(/\r\n/g, "\n").trim();
+      if (!text) return { questions: [], duplicates: [], missing: [] };
+
+      // 1) Try JSON first
+      if (text.startsWith("[") || text.startsWith("{")) {
+        try {
+          const parsed = JSON.parse(text);
+          const arr = Array.isArray(parsed) ? parsed : (parsed.questions || parsed.customQuestions || []);
+          const clean = arr.map((q, idx) => {
+            const num = Number(q.num) || (idx + 1);
+            const opts = Array.isArray(q.options) ? q.options.map(String) : [];
+            let ans = q.answer;
+            if (typeof ans === "string" && /^[A-Da-d]$/.test(ans.trim())) {
+              ans = ans.trim().toUpperCase().charCodeAt(0) - 65;
+            }
+            const type = q.type || (opts.length ? (q.passage ? "passage" : "mcq") : "input");
+            return {
+              num,
+              part: q.part || "Part 3",
+              type,
+              passage: q.passage || "",
+              question: String(q.question || "").trim(),
+              options: opts,
+              answer: type === "input" ? undefined : (Number(ans) || 0),
+              accepted: type === "input" ? (Array.isArray(q.accepted) ? q.accepted : [String(q.answer || "")]) : undefined,
+              exp: String(q.exp || "").trim()
+            };
+          }).filter(q => q.question);
+          return dedupeAndReport(clean);
+        } catch (e) {
+          // Fall through to plain text parser
+        }
+      }
+
+      // 2) Plain text / Word copy-paste parser
+      const lines = text.split("\n").map(l => l.trim());
+      let currentPart = "Part 3";
+      const blocks = [];
+      let cur = null;
+
+      for (const line of lines) {
+        if (!line) continue;
+        const partMatch = line.match(/^(?:PART|PHẦN)\s*([1-4])\b/i);
+        if (partMatch && line.length < 60) {
+          currentPart = `Part ${partMatch[1]}`;
+          continue;
+        }
+        const qMatch = line.match(/^(?:(?:Câu|Question|Q)\s*(\d{1,3})\s*[.):\-]|(\d{1,3})\s*(?:[.)]|[:\-]\s))\s*(.+)$/i);
+        if (qMatch && !/^[A-D]\s*[.):]/i.test(line)) {
+          if (cur) blocks.push(cur);
+          cur = { num: Number(qMatch[1] || qMatch[2]), part: currentPart, lines: [qMatch[3].trim()] };
+        } else if (cur) {
+          cur.lines.push(line);
+        }
+      }
+      if (cur) blocks.push(cur);
+
+      const questions = [];
+      blocks.forEach(b => {
+        const opts = [];
+        let answerIdx = -1;
+        let answerText = "";
+        let exp = "";
+        const bodyLines = [];
+
+        b.lines.forEach(line => {
+          const ansMatch = line.match(/^(?:Answer|Ans|Key|Đáp\s*án)\s*[:\-]\s*(.+)$/i);
+          if (ansMatch) {
+            const val = ansMatch[1].trim();
+            if (/^[A-D]\.?$/i.test(val)) {
+              answerIdx = val.toUpperCase().charCodeAt(0) - 65;
+            } else {
+              answerText = val;
+            }
+            return;
+          }
+          const expMatch = line.match(/^(?:Giải\s*thích|Explanation|Exp)\s*[:\-]\s*(.+)$/i);
+          if (expMatch) {
+            exp = expMatch[1].trim();
+            return;
+          }
+          // Detect multiple inline options: "*A. went   B. go   C. goes"
+          const inlineMatches = [...line.matchAll(/(\*)?\b([A-D])\s*[.):]\s*([^]*?)(?=(?:\s+\*?[A-D]\s*[.):])|$)/g)];
+          if (inlineMatches.length >= 2 && /^\*?[A-D]\s*[.):]/.test(line)) {
+            inlineMatches.forEach(m => {
+              const idx = m[2].toUpperCase().charCodeAt(0) - 65;
+              opts[idx] = m[3].trim();
+              if (m[1]) answerIdx = idx;
+            });
+            return;
+          }
+          // Single option line: "A. text" or "*A. text"
+          const singleOpt = line.match(/^(\*)?([A-D])\s*[.):]\s*(.+)$/);
+          if (singleOpt) {
+            const idx = singleOpt[2].toUpperCase().charCodeAt(0) - 65;
+            opts[idx] = singleOpt[3].trim();
+            if (singleOpt[1]) answerIdx = idx;
+            return;
+          }
+          bodyLines.push(line);
+        });
+
+        const cleanOpts = opts.filter(Boolean);
+        let passage = "";
+        let question = bodyLines.join("\n").trim();
+        if (bodyLines.length >= 2) {
+          question = bodyLines[bodyLines.length - 1];
+          passage = bodyLines.slice(0, -1).join("\n").trim();
+        }
+        if (!question && passage) { question = passage; passage = ""; }
+
+        if (cleanOpts.length >= 2) {
+          const isSign = /notice|sign|message|text from|email from/i.test(passage + " " + question) && passage.length > 0 && passage.length < 240;
+          questions.push({
+            num: b.num,
+            part: b.part,
+            type: isSign ? "sign" : (passage ? "passage" : "mcq"),
+            passage,
+            question,
+            options: cleanOpts,
+            answer: answerIdx >= 0 ? answerIdx : 0,
+            exp
+          });
+        } else if (answerText) {
+          questions.push({
+            num: b.num,
+            part: "Part 4",
+            type: "input",
+            passage,
+            question,
+            accepted: answerText.split(/[\/|]/).map(s => s.trim()).filter(Boolean),
+            exp
+          });
+        }
+      });
+
+      return dedupeAndReport(questions);
+    }
+
+    function dedupeAndReport(items) {
+      const seenNum = new Set();
+      const seenText = new Set();
+      const unique = [];
+      const duplicates = [];
+
+      items.forEach(q => {
+        const normQ = normalizeText(q.question);
+        if (seenNum.has(q.num) || (normQ.length > 12 && seenText.has(normQ))) {
+          duplicates.push(q.num);
+        } else {
+          seenNum.add(q.num);
+          if (normQ.length > 12) seenText.add(normQ);
+          unique.push(q);
+        }
+      });
+
+      unique.sort((a, b) => a.num - b.num);
+      const maxCheck = unique.length ? Math.max(160, unique[unique.length - 1].num) : 160;
+      const numSet = new Set(unique.map(q => q.num));
+      const missing = [];
+      for (let i = 1; i <= maxCheck; i++) {
+        if (!numSet.has(i)) missing.push(i);
+      }
+      return { questions: unique, duplicates, missing };
+    }
+
+    function handleImportFile(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        document.getElementById("importText").value = String(reader.result || "");
+        analyzeImport();
+      };
+      reader.readAsText(file, "UTF-8");
+      event.target.value = "";
+    }
+
+    function fillSampleImport() {
+      document.getElementById("importText").value = `PART 1
+1. Where can you see this notice?
+A. In a school
+B. At a station
+C. In a library
+Answer: A
+Giải thích: Nội dung nhắc tới lớp học và bài kiểm tra.
+
+PART 3
+Câu 2: She ___ to Ha Noi yesterday.
+*A. went   B. go   C. goes
+Giải thích: Có 'yesterday' nên chia quá khứ đơn.
+
+PART 4
+3. Thanks ___ your email!
+Answer: for
+Giải thích: Cấu trúc cố định 'Thanks for + N'.`;
+      analyzeImport();
+    }
+
+    function analyzeImport() {
+      const raw = document.getElementById("importText").value;
+      const report = parseSmartImport(raw);
+      lastParsedImport = report;
+      const el = document.getElementById("importReport");
+      el.style.display = "block";
+      const missingPreview = report.missing.length <= 25
+        ? report.missing.join(", ")
+        : `${report.missing.slice(0, 20).join(", ")} ... (+${report.missing.length - 20} câu)`;
+      el.innerHTML = `
+        <div><strong>✅ Nhận diện hợp lệ:</strong> <span class="mono">${report.questions.length}</span> câu (đã sắp xếp tăng dần).</div>
+        <div><strong>♻️ Câu trùng đã lọc:</strong> <span class="mono">${report.duplicates.length}</span>${report.duplicates.length ? ` (số: ${report.duplicates.slice(0, 15).join(", ")})` : ""}</div>
+        <div><strong>⚠️ Còn thiếu (trong dải 1–160):</strong> <span class="mono">${report.missing.length}</span> câu${report.missing.length ? ` (${missingPreview})` : " — Đủ 100%!"}</div>
+      `;
+    }
+
+    function confirmImport() {
+      const raw = document.getElementById("importText").value;
+      const report = parseSmartImport(raw);
+      if (!report.questions.length) {
+        showToast("Chưa nhận diện được câu hỏi hợp lệ. Hãy bấm 'Điền ví dụ định dạng' để xem mẫu.");
+        return;
+      }
+      state.customQuestions = report.questions;
+      state.activeBank = "custom";
+      state.readSubmitted = false;
+      shuffleOptCache = {};
+      document.getElementById("readFilter").value = "all";
+      document.getElementById("readSummaryCard").style.display = "none";
+      saveState();
+      updateBankUI();
+      applyReadFilter();
+      closeModal("importModal");
+      switchView("reading");
+      showToast(`✅ Đã nạp ${report.questions.length} câu hỏi vào phần Đọc!`);
+    }
+
+    function deleteCustomBank() {
+      if (!confirm("Xóa toàn bộ kho câu hỏi tự nạp và quay về kho 36 câu sẵn?")) return;
+      state.customQuestions = [];
+      state.activeBank = "builtin";
+      document.getElementById("importText").value = "";
+      document.getElementById("importReport").style.display = "none";
+      saveState();
+      updateBankUI();
+      applyReadFilter();
+      showToast("Đã xóa kho tùy chỉnh.");
+    }
+
+    // =========================================================================
+    // 12. DASHBOARD, HISTORY & BACKUP / RESTORE
+    // =========================================================================
+    function addHistory(section, score, note = "") {
+      const time = new Date().toLocaleString("vi-VN", {
+        hour: "2-digit", minute: "2-digit", day: "2-digit", month: "2-digit"
+      });
+      state.history.unshift({ time, section, score, note });
+      if (state.history.length > 30) state.history = state.history.slice(0, 30);
+    }
+
+    function clearHistory() {
+      state.history = [];
+      saveState();
+      showToast("Đã xóa lịch sử làm bài.");
+    }
+
+    function updateDashboard() {
+      // Listening
+      const listenDone = Object.values(state.listenDone || {}).filter(Boolean).length;
+      document.getElementById("statListenDone").textContent = `${listenDone}/12`;
+      document.getElementById("barListen").style.width = `${Math.round((listenDone / 12) * 100)}%`;
+      document.getElementById("lblListen").textContent = `${listenDone}/12 hoàn thành`;
+
+      // Reading
+      const bank = getActiveReadingBank();
+      let answered = 0, correct = 0;
+      bank.forEach(q => {
+        const val = state.readAnswers[getQKey(q)];
+        if (val !== undefined && String(val).trim() !== "") {
+          answered++;
+          if (isQuestionCorrect(q, val)) correct++;
+        }
+      });
+      const acc = answered ? Math.round((correct / answered) * 100) : 0;
+      const isCustom = state.activeBank === "custom" && state.customQuestions.length > 0;
+      document.getElementById("statReadAcc").textContent = `${acc}%`;
+      document.getElementById("statCustomCount").textContent = String(bank.length);
+      document.getElementById("homeReadBadge").textContent = `${bank.length} ${isCustom ? "câu tự nạp" : "câu sẵn"}`;
+      document.getElementById("barRead").style.width = `${bank.length ? Math.round((answered / bank.length) * 100) : 0}%`;
+      document.getElementById("lblRead").textContent = `${answered}/${bank.length} câu đã trả lời`;
+
+      // Writing
+      const studioDone = WRITING_PROMPTS.filter(w => countWords(state.writeDrafts[w.id]) >= 10).length;
+      const rewriteOk = REWRITE_TASKS.filter(r => isAcceptedMatch(state.rewriteAnswers[r.id], r.accepted)).length;
+      const spellingOk = SPELLING_TASKS.filter(s => isAcceptedMatch(state.spellingAnswers[s.id], s.answer)).length;
+      const clozeEmailsDone = CLOZE_EMAILS.filter(c =>
+        c.blanks.every((accArr, idx) => isAcceptedMatch(state.clozeAnswers[`${c.id}_${idx}`], accArr))
+      ).length;
+      const writeTotal = studioDone + rewriteOk + spellingOk + clozeEmailsDone;
+      const writeMax = WRITING_PROMPTS.length + REWRITE_TASKS.length + SPELLING_TASKS.length + CLOZE_EMAILS.length;
+      document.getElementById("statWriteDone").textContent = String(writeTotal);
+      document.getElementById("barWrite").style.width = `${Math.round((writeTotal / writeMax) * 100)}%`;
+      document.getElementById("lblWrite").textContent = `${writeTotal}/${writeMax} mục hoàn thành`;
+
+      // History table
+      const tbody = document.getElementById("historyBody");
+      if (tbody) {
+        if (!state.history || !state.history.length) {
+          tbody.innerHTML = `<tr><td colspan="4" class="muted" style="text-align:center;">Chưa có lịch sử làm bài. Hãy bắt đầu một phần thi nhé!</td></tr>`;
+        } else {
+          tbody.innerHTML = state.history.map(h => `
+            <tr>
+              <td class="mono" style="font-size:12.5px;">${escapeHtml(h.time)}</td>
+              <td><strong>${escapeHtml(h.section)}</strong></td>
+              <td class="mono">${escapeHtml(h.score)}</td>
+              <td class="muted">${escapeHtml(h.note || "")}</td>
+            </tr>
+          `).join("");
+        }
+      }
+    }
+
+    function downloadTextFile(filename, content, mime = "application/json;charset=utf-8") {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 500);
+    }
+
+    function exportAllData() {
+      downloadTextFile(`ket-study-hub-backup-${new Date().toISOString().slice(0, 10)}.json`, JSON.stringify(state, null, 2));
+      showToast("⬇ Đã tải bản sao lưu tiến độ (.json)!");
+    }
+
+    function importAllData(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(String(reader.result || "{}"));
+          state = Object.assign(defaultState(), parsed);
+          saveState();
+          applyTheme();
+          selectYtTest(currentYtId, 0);
+          renderTTS();
+          renderWritingStudio();
+          renderRewriteTasks();
+          renderClozeEmails();
+          renderSpellingTasks();
+          updateBankUI();
+          applyReadFilter();
+          closeModal("backupModal");
+          showToast("✅ Đã khôi phục dữ liệu thành công!");
+        } catch (e) {
+          showToast("File sao lưu không hợp lệ (.json bị lỗi).");
+        }
+      };
+      reader.readAsText(file, "UTF-8");
+      event.target.value = "";
+    }
+
+    function factoryReset() {
+      if (!confirm("Đặt lại toàn bộ tiến độ, ghi chú, nháp viết và kho câu hỏi đã nạp?")) return;
+      try { localStorage.removeItem(STORE_KEY); } catch (e) {}
+      state = defaultState();
+      shuffleOptCache = {};
+      wrongMode = false;
+      applyTheme();
+      resetTimer(3600);
+      selectYtTest(YT_TESTS[0].id, 0);
+      renderTTS();
+      renderWritingStudio();
+      renderRewriteTasks();
+      renderClozeEmails();
+      renderSpellingTasks();
+      updateBankUI();
+      applyReadFilter();
+      updateDashboard();
+      closeModal("backupModal");
+      showToast("Đã đặt lại toàn bộ dữ liệu về mặc định.");
+    }
+
+    // =========================================================================
+    // 13. KEYBOARD SHORTCUTS & INIT
+    // =========================================================================
+    document.addEventListener("keydown", e => {
+      const readingActive = document.getElementById("view-reading")?.classList.contains("active");
+      const anyModalOpen = !!document.querySelector(".modal-backdrop.open");
+      const tag = (e.target?.tagName || "").toLowerCase();
+      if (!readingActive || anyModalOpen || ["input", "textarea", "select"].includes(tag)) return;
+
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        goReading(1);
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        goReading(-1);
+      } else if (e.key.toLowerCase() === "f") {
+        const q = readPool[readIdx];
+        if (q) toggleFlag(getQKey(q));
+      } else if (["a", "b", "c", "d"].includes(e.key.toLowerCase())) {
+        const q = readPool[readIdx];
+        if (!q || q.type === "input") return;
+        const dispIdx = e.key.toLowerCase().charCodeAt(0) - 97;
+        const order = getOptionOrder(q);
+        if (dispIdx < order.length) pickReadingOption(getQKey(q), order[dispIdx]);
+      }
+    });
+
+    (function init() {
+      applyTheme();
+      renderTimer();
+      initMockSelect();
+      selectYtTest(currentYtId, 0);
+      renderTTS();
+      renderWritingStudio();
+      renderRewriteTasks();
+      renderClozeEmails();
+      renderSpellingTasks();
+      updateBankUI();
+      applyReadFilter();
+      updateDashboard();
+    })();
+  </script>
+</body>
+</html>
+
