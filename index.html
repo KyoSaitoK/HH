@@ -3,176 +3,152 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ôn Tập Tiếng Anh TACB1 — Nghe, Đọc & Viết</title>
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>KET A2 Study Hub — Nghe · Viết · Đọc</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #f4f6fb;
-      --surface: #ffffff;
-      --surface-2: #f8fafc;
-      --surface-3: #eef2ff;
-      --border: #e2e8f0;
-      --text: #0f172a;
-      --text-muted: #475569;
-      --text-soft: #64748b;
-      --primary: #3b5bdb;
-      --primary-hover: #2f49b5;
-      --primary-soft: rgba(59, 91, 219, 0.1);
-      --listening: #0d9488;
-      --listening-soft: rgba(13, 148, 136, 0.1);
-      --reading: #3b5bdb;
-      --reading-soft: rgba(59, 91, 219, 0.1);
-      --writing: #c2410c;
-      --writing-soft: rgba(194, 65, 12, 0.1);
-      --success: #15803d;
-      --success-bg: #dcfce7;
-      --danger: #b91c1c;
-      --danger-bg: #fee2e2;
-      --warning: #b45309;
-      --warning-bg: #fef3c7;
-      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
-      --shadow-md: 0 6px 20px rgba(15, 23, 42, 0.06);
-      --shadow-lg: 0 16px 40px rgba(15, 23, 42, 0.12);
-      --radius: 14px;
+      --bg-elev: #ffffff;
+      --bg-soft: #eef2f9;
+      --text: #101828;
+      --text-muted: #526076;
+      --border: #dfe5f0;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #dbeafe;
+      --accent: #0ea5a4;
+      --accent-soft: #ccfbf1;
+      --success: #16a34a;
+      --success-soft: #dcfce7;
+      --warning: #d97706;
+      --warning-soft: #fef3c7;
+      --danger: #dc2626;
+      --danger-soft: #fee2e2;
+      --shadow-sm: 0 1px 2px rgba(16, 24, 40, 0.05);
+      --shadow-md: 0 8px 24px -6px rgba(16, 24, 40, 0.10);
+      --radius: 16px;
       --radius-sm: 10px;
-      --font: "Be Vietnam Pro", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
     }
 
     [data-theme="dark"] {
       --bg: #0b1120;
-      --surface: #111827;
-      --surface-2: #172033;
-      --surface-3: #1e293b;
-      --border: #273449;
+      --bg-elev: #11192e;
+      --bg-soft: #1a2540;
       --text: #f1f5f9;
-      --text-muted: #cbd5e1;
-      --text-soft: #94a3b8;
-      --primary: #6382ff;
-      --primary-hover: #7c97ff;
-      --primary-soft: rgba(99, 130, 255, 0.16);
-      --listening: #2dd4bf;
-      --listening-soft: rgba(45, 212, 191, 0.14);
-      --reading: #818cf8;
-      --reading-soft: rgba(129, 140, 248, 0.14);
-      --writing: #fb923c;
-      --writing-soft: rgba(251, 146, 60, 0.14);
-      --success: #4ade80;
-      --success-bg: rgba(34, 197, 94, 0.16);
-      --danger: #f87171;
-      --danger-bg: rgba(239, 68, 68, 0.16);
-      --warning: #fbbf24;
-      --warning-bg: rgba(245, 158, 11, 0.16);
+      --text-muted: #94a3b8;
+      --border: #253352;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.18);
+      --accent: #14b8a6;
+      --accent-soft: rgba(20, 184, 166, 0.18);
+      --success: #22c55e;
+      --success-soft: rgba(34, 197, 94, 0.16);
+      --warning: #f59e0b;
+      --warning-soft: rgba(245, 158, 11, 0.16);
+      --danger: #ef4444;
+      --danger-soft: rgba(239, 68, 68, 0.16);
       --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 6px 20px rgba(0, 0, 0, 0.35);
-      --shadow-lg: 0 16px 40px rgba(0, 0, 0, 0.5);
+      --shadow-md: 0 10px 30px -8px rgba(0, 0, 0, 0.5);
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
-
-    html, body {
-      min-height: 100%;
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font);
       background: var(--bg);
       color: var(--text);
-      font-family: var(--font);
       line-height: 1.55;
+      min-height: 100vh;
       -webkit-font-smoothing: antialiased;
     }
 
     button, input, textarea, select {
       font-family: inherit;
-      font-size: inherit;
       color: inherit;
     }
 
     a { color: var(--primary); text-decoration: none; }
     a:hover { text-decoration: underline; }
 
-    /* Header */
+    /* Top Header */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: var(--surface);
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      box-shadow: var(--shadow-sm);
     }
-
+    [data-theme="dark"] .topbar {
+      background: rgba(17, 25, 46, 0.86);
+    }
     .topbar-inner {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 20px;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: 16px;
       justify-content: space-between;
       flex-wrap: wrap;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
       cursor: pointer;
-      user-select: none;
     }
-
-    .brand-icon {
+    .brand-logo {
       width: 38px;
       height: 38px;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #3b5bdb, #0d9488);
-      color: #fff;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2563eb, #0ea5a4);
       display: grid;
       place-items: center;
+      color: #fff;
       font-weight: 800;
       font-size: 16px;
-      box-shadow: 0 4px 12px rgba(59, 91, 219, 0.25);
-      flex-shrink: 0;
+      letter-spacing: -0.5px;
+      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.3);
     }
-
-    .brand-title {
-      font-weight: 800;
-      font-size: 16px;
-      letter-spacing: -0.02em;
-      line-height: 1.15;
-    }
-
-    .brand-sub {
-      font-size: 11.5px;
-      color: var(--text-soft);
-      font-weight: 500;
-    }
+    .brand-title { font-weight: 800; font-size: 16px; line-height: 1.2; }
+    .brand-sub { font-size: 11.5px; color: var(--text-muted); font-weight: 500; }
 
     .nav-tabs {
       display: flex;
       align-items: center;
-      gap: 4px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      gap: 6px;
+      background: var(--bg-soft);
       padding: 4px;
       border-radius: 12px;
       overflow-x: auto;
       max-width: 100%;
     }
-
-    .nav-tab {
+    .nav-btn {
       border: none;
       background: transparent;
-      padding: 7px 13px;
+      padding: 8px 14px;
       border-radius: 9px;
       font-size: 13.5px;
       font-weight: 600;
       color: var(--text-muted);
       cursor: pointer;
       white-space: nowrap;
-      transition: all 0.16s ease;
+      transition: all 0.18s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
-
-    .nav-tab:hover { color: var(--text); background: var(--surface-3); }
-    .nav-tab.active {
-      background: var(--surface);
+    .nav-btn:hover { color: var(--text); }
+    .nav-btn.active {
+      background: var(--bg-elev);
       color: var(--primary);
       box-shadow: var(--shadow-sm);
     }
@@ -182,113 +158,173 @@
       align-items: center;
       gap: 8px;
     }
-
-    .btn {
+    .timer-pill {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
       gap: 6px;
-      padding: 8px 14px;
-      border-radius: var(--radius-sm);
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: var(--bg-soft);
       border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13.5px;
+      font-family: var(--mono);
+      font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
-      white-space: nowrap;
+      transition: 0.2s;
     }
+    .timer-pill.warn { background: var(--warning-soft); color: var(--warning); border-color: var(--warning); }
+    .timer-pill.danger { background: var(--danger-soft); color: var(--danger); border-color: var(--danger); animation: pulse 1s infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.65; } }
 
-    .btn:hover { background: var(--surface-2); border-color: var(--text-soft); }
-    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
-
-    .btn-primary {
-      background: var(--primary);
-      color: #fff;
-      border-color: var(--primary);
+    .icon-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      transition: 0.15s;
     }
-    .btn-primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); color: #fff; }
+    .icon-btn:hover { background: var(--bg-soft); }
 
-    .btn-listening {
-      background: var(--listening);
-      color: #fff;
-      border-color: var(--listening);
-    }
-    .btn-listening:hover { filter: brightness(0.92); color: #fff; }
-
-    .btn-writing {
-      background: var(--writing);
-      color: #fff;
-      border-color: var(--writing);
-    }
-    .btn-writing:hover { filter: brightness(0.92); color: #fff; }
-
-    .btn-danger {
-      background: var(--danger-bg);
-      color: var(--danger);
-      border-color: transparent;
-    }
-    .btn-danger:hover { filter: brightness(0.96); border-color: var(--danger); }
-
-    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
-    .btn-icon { width: 36px; height: 36px; padding: 0; }
-
-    /* Main container */
+    /* Container & Views */
     .container {
       max-width: 1240px;
       margin: 0 auto;
-      padding: 20px 18px 60px;
+      padding: 24px 20px 64px;
+    }
+    .view { display: none; animation: fadeUp 0.22s ease; }
+    .view.active { display: block; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
-    /* Notice Banner */
-    .notice-banner {
-      display: flex;
-      align-items: flex-start;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 16px;
-      border-radius: var(--radius);
-      background: var(--warning-bg);
-      border: 1px solid rgba(180, 83, 9, 0.25);
-      color: var(--text);
-      margin-bottom: 18px;
-      font-size: 13.5px;
-    }
-
-    .notice-banner strong { color: var(--warning); }
-    .notice-actions { display: flex; gap: 8px; flex-shrink: 0; flex-wrap: wrap; }
-
-    /* Cards */
+    /* Cards & Buttons */
     .card {
-      background: var(--surface);
+      background: var(--bg-elev);
       border: 1px solid var(--border);
       border-radius: var(--radius);
       padding: 20px;
       box-shadow: var(--shadow-sm);
     }
-
-    .stats-strip {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-size: 13.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      white-space: nowrap;
     }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-accent:hover { filter: brightness(0.92); }
+    .btn-soft { background: var(--bg-soft); color: var(--text); border-color: var(--border); }
+    .btn-soft:hover { background: var(--border); }
+    .btn-outline { background: transparent; color: var(--primary); border-color: var(--primary); }
+    .btn-outline:hover { background: var(--primary-soft); }
+    .btn-danger { background: var(--danger-soft); color: var(--danger); border-color: rgba(220,38,38,0.25); }
+    .btn-danger:hover { background: var(--danger); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-sm { padding: 6px 11px; font-size: 12.5px; border-radius: 8px; }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; }
 
-    .stat-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 15px 16px;
-      box-shadow: var(--shadow-sm);
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      background: var(--bg-soft);
+      color: var(--text-muted);
     }
+    .badge-primary { background: var(--primary-soft); color: var(--primary); }
+    .badge-accent { background: var(--accent-soft); color: var(--accent); }
+    .badge-success { background: var(--success-soft); color: var(--success); }
+    .badge-warning { background: var(--warning-soft); color: var(--warning); }
+    .badge-danger { background: var(--danger-soft); color: var(--danger); }
 
-    .stat-label { font-size: 12px; color: var(--text-soft); font-weight: 600; text-transform: uppercase; letter-spacing: 0.03em; }
-    .stat-val { font-size: 24px; font-weight: 800; margin-top: 4px; letter-spacing: -0.02em; }
-    .stat-sub { font-size: 12px; color: var(--text-muted); margin-top: 2px; }
-
-    /* Dashboard Grid */
+    /* Hero Dashboard */
     .hero {
+      background: linear-gradient(135deg, #1d4ed8 0%, #0f766e 100%);
+      color: #fff;
+      border-radius: 20px;
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1.4fr 1fr;
+      gap: 24px;
+      align-items: center;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 24px;
+    }
+    .hero h1 { font-size: 28px; line-height: 1.2; font-weight: 800; margin-bottom: 10px; }
+    .hero p { opacity: 0.92; font-size: 14.5px; margin-bottom: 18px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .hero-stat {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 14px;
+      padding: 14px;
+      backdrop-filter: blur(8px);
+    }
+    .hero-stat .num { font-size: 24px; font-weight: 800; font-family: var(--mono); }
+    .hero-stat .lbl { font-size: 12px; opacity: 0.88; }
+
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+
+    .skill-card {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .skill-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--primary);
+      box-shadow: var(--shadow-md);
+    }
+    .skill-icon {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+    }
+    .progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--bg-soft);
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--primary), var(--accent));
+      transition: width 0.3s ease;
+    }
+
+    /* Section Header */
+    .section-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
@@ -296,197 +332,88 @@
       flex-wrap: wrap;
       margin-bottom: 18px;
     }
+    .section-head h2 { font-size: 22px; font-weight: 800; }
+    .section-head p { font-size: 13.5px; color: var(--text-muted); }
 
-    .hero h1 { font-size: 26px; font-weight: 800; letter-spacing: -0.025em; }
-    .hero p { color: var(--text-muted); font-size: 14.5px; margin-top: 4px; max-width: 680px; }
-
-    .modules-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 16px;
-      margin-bottom: 20px;
+    /* Sub-tabs */
+    .sub-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 18px;
+    }
+    .sub-tab {
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      color: var(--text-muted);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .sub-tab:hover { border-color: var(--primary); color: var(--text); }
+    .sub-tab.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
     }
 
-    .module-card {
+    /* Listening Layout */
+    .listening-grid {
+      display: grid;
+      grid-template-columns: 310px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .test-list {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
-      border-top: 4px solid var(--primary);
-      transition: transform 0.16s ease, box-shadow 0.16s ease;
+      gap: 12px;
+      max-height: 760px;
+      overflow-y: auto;
+      padding-right: 4px;
     }
-    .module-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
-    .module-card.listening { border-top-color: var(--listening); }
-    .module-card.reading { border-top-color: var(--reading); }
-    .module-card.writing { border-top-color: var(--writing); }
-
-    .pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      padding: 3px 10px;
-      border-radius: 999px;
+    .group-label {
       font-size: 11.5px;
-      font-weight: 700;
-      letter-spacing: 0.02em;
-    }
-    .pill-listening { background: var(--listening-soft); color: var(--listening); }
-    .pill-reading { background: var(--reading-soft); color: var(--reading); }
-    .pill-writing { background: var(--writing-soft); color: var(--writing); }
-    .pill-neutral { background: var(--surface-3); color: var(--text-muted); }
-    .pill-sample { background: var(--warning-bg); color: var(--warning); }
-
-    .module-card h2 { font-size: 19px; font-weight: 800; margin-top: 8px; }
-    .module-card p { font-size: 13.5px; color: var(--text-muted); margin-top: 4px; }
-
-    .progress-bar {
-      height: 8px;
-      background: var(--surface-3);
-      border-radius: 999px;
-      overflow: hidden;
-      margin-top: 8px;
-    }
-    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.3s ease; }
-
-    .progress-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--text-soft);
-      margin-top: 5px;
-      font-weight: 600;
-    }
-
-    /* Controls bar */
-    .settings-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 18px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .setting-item {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      font-size: 13px;
-      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-weight: 800;
       color: var(--text-muted);
+      margin-top: 6px;
     }
-
-    .setting-item select, .setting-item input[type="number"] {
-      padding: 5px 9px;
-      border-radius: 8px;
+    .test-item {
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .toggle-check {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
+      background: var(--bg-elev);
+      border-radius: 12px;
+      padding: 11px 13px;
       cursor: pointer;
-      user-select: none;
-    }
-    .toggle-check input { width: 16px; height: 16px; accent-color: var(--primary); cursor: pointer; }
-
-    /* Filter bar */
-    .filter-bar {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 8px;
+      transition: 0.15s;
+      text-align: left;
+      width: 100%;
     }
-
-    .chip-group { display: flex; flex-wrap: wrap; gap: 6px; }
-    .chip {
-      border: 1px solid var(--border);
-      background: var(--surface);
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 12.5px;
-      font-weight: 600;
-      color: var(--text-muted);
-      cursor: pointer;
-      transition: all 0.14s ease;
-    }
-    .chip:hover { border-color: var(--primary); color: var(--primary); }
-    .chip.active {
-      background: var(--primary);
+    .test-item:hover { border-color: var(--primary); }
+    .test-item.active {
       border-color: var(--primary);
-      color: #fff;
+      background: var(--primary-soft);
     }
-    .chip.active.listening { background: var(--listening); border-color: var(--listening); }
-    .chip.active.writing { background: var(--writing); border-color: var(--writing); }
+    .test-item .title { font-weight: 700; font-size: 13.5px; }
+    .test-item .meta { font-size: 11.5px; color: var(--text-muted); font-family: var(--mono); }
 
-    /* Quiz Workspace */
-    .quiz-topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      padding: 12px 16px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      margin-bottom: 16px;
-    }
-
-    .timer-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--surface-3);
-      font-weight: 700;
-      font-size: 13.5px;
-      font-variant-numeric: tabular-nums;
-    }
-    .timer-badge.warn { background: var(--warning-bg); color: var(--warning); }
-    .timer-badge.urgent { background: var(--danger-bg); color: var(--danger); }
-
-    .workspace-split {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .workspace-single {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) 290px;
-      gap: 18px;
-      align-items: start;
-    }
-
-    .sticky-col {
-      position: sticky;
-      top: 78px;
-    }
-
-    /* YouTube & Transcript */
     .video-wrap {
       position: relative;
       width: 100%;
       padding-top: 56.25%;
-      border-radius: 12px;
+      border-radius: 14px;
       overflow: hidden;
       background: #0f172a;
       border: 1px solid var(--border);
     }
-
     .video-wrap iframe {
       position: absolute;
       inset: 0;
@@ -494,565 +421,785 @@
       height: 100%;
       border: 0;
     }
-
-    .video-placeholder {
-      position: absolute;
-      inset: 0;
+    .chapter-bar {
       display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 20px;
-      background: linear-gradient(145deg, #134e4a, #0f172a);
-      color: #f1f5f9;
+      flex-wrap: wrap;
       gap: 8px;
+      margin-top: 12px;
     }
-
-    .video-placeholder p { font-size: 13px; color: #cbd5e1; max-width: 340px; }
-
-    .inline-yt-input {
-      display: flex;
-      gap: 6px;
-      margin-top: 10px;
-    }
-    .inline-yt-input input {
-      flex: 1;
-      min-width: 0;
-      padding: 7px 10px;
+    .chapter-btn {
+      padding: 6px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
-      font-size: 13px;
+      background: var(--bg-soft);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
     }
+    .chapter-btn:hover { border-color: var(--primary); color: var(--primary); }
+    .chapter-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .chapter-btn span.ts { font-family: var(--mono); font-size: 11.5px; opacity: 0.85; }
 
-    .transcript-box {
-      margin-top: 12px;
-      padding: 13px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      font-size: 13.5px;
-      white-space: pre-wrap;
-      max-height: 290px;
-      overflow-y: auto;
-      line-height: 1.65;
+    /* Answer Sheet */
+    .sheet-part {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
     }
-
-    .passage-box {
-      font-size: 14.5px;
-      line-height: 1.75;
-      white-space: pre-wrap;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      padding: 16px;
-      max-height: 62vh;
-      overflow-y: auto;
+    .sheet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+      gap: 10px;
       margin-top: 10px;
     }
-
-    /* Question Card */
-    .q-header {
+    .sheet-q {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
       display: flex;
       align-items: center;
+      gap: 8px;
       justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
+    }
+    .sheet-q.correct { background: var(--success-soft); border-color: var(--success); }
+    .sheet-q.wrong { background: var(--danger-soft); border-color: var(--danger); }
+    .sheet-q label { font-family: var(--mono); font-weight: 700; font-size: 12.5px; min-width: 24px; }
+    .sheet-opts { display: flex; gap: 4px; }
+    .opt-mini {
+      width: 26px;
+      height: 26px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 11.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .opt-mini.sel { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .sheet-input {
+      width: 100%;
+      padding: 5px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-elev);
+      font-size: 12.5px;
     }
 
+    /* Reading Layout */
+    .reading-layout {
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 18px;
+      align-items: start;
+    }
+    .q-split {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+    .passage-box {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      font-size: 14.5px;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+    .sign-box {
+      background: #fefce8;
+      color: #1c1917;
+      border: 2px solid #eab308;
+      border-radius: 12px;
+      padding: 18px;
+      font-weight: 600;
+      font-size: 14.5px;
+      line-height: 1.6;
+      text-align: center;
+      white-space: pre-wrap;
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.6);
+    }
+    [data-theme="dark"] .sign-box {
+      background: #2b2410;
+      color: #fef3c7;
+      border-color: #ca8a04;
+      box-shadow: none;
+    }
     .q-text {
-      font-size: 16.5px;
+      font-size: 16px;
       font-weight: 700;
       margin-bottom: 14px;
-      white-space: pre-wrap;
-      line-height: 1.5;
     }
-
     .options-list {
       display: flex;
       flex-direction: column;
-      gap: 9px;
+      gap: 10px;
     }
-
-    .opt-btn {
-      display: flex;
-      align-items: flex-start;
-      gap: 11px;
+    .option-card {
       width: 100%;
       text-align: left;
       padding: 12px 14px;
-      border-radius: var(--radius-sm);
+      border-radius: 12px;
       border: 1.5px solid var(--border);
-      background: var(--surface-2);
+      background: var(--bg-elev);
       cursor: pointer;
-      transition: all 0.14s ease;
-      font-size: 14.5px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      transition: 0.14s;
+      font-size: 14px;
     }
-    .opt-btn:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
-    .opt-btn.selected { border-color: var(--primary); background: var(--primary-soft); font-weight: 600; }
-    .opt-btn.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); font-weight: 600; }
-    .opt-btn.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
-
+    .option-card:hover { border-color: var(--primary); background: var(--bg-soft); }
+    .option-card.selected { border-color: var(--primary); background: var(--primary-soft); }
+    .option-card.correct { border-color: var(--success); background: var(--success-soft); }
+    .option-card.wrong { border-color: var(--danger); background: var(--danger-soft); }
     .opt-key {
-      width: 26px;
-      height: 26px;
-      border-radius: 7px;
+      width: 28px;
+      height: 28px;
+      min-width: 28px;
+      border-radius: 8px;
+      background: var(--bg-soft);
       display: grid;
       place-items: center;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      font-size: 12.5px;
       font-weight: 800;
-      flex-shrink: 0;
+      font-family: var(--mono);
+      font-size: 13px;
     }
-    .opt-btn.selected .opt-key { background: var(--primary); color: #fff; border-color: var(--primary); }
-    .opt-btn.correct .opt-key { background: var(--success); color: #fff; border-color: var(--success); }
-    .opt-btn.wrong .opt-key { background: var(--danger); color: #fff; border-color: var(--danger); }
-
-    .fill-input-wrap { display: flex; flex-direction: column; gap: 8px; }
-    .fill-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: var(--radius-sm);
-      border: 1.5px solid var(--border);
-      background: var(--surface-2);
-      font-size: 15px;
-      font-weight: 600;
-    }
-    .fill-input:focus { outline: none; border-color: var(--primary); }
-    .fill-input.correct { border-color: var(--success); background: var(--success-bg); color: var(--success); }
-    .fill-input.wrong { border-color: var(--danger); background: var(--danger-bg); color: var(--danger); }
+    .option-card.selected .opt-key { background: var(--primary); color: #fff; }
+    .option-card.correct .opt-key { background: var(--success); color: #fff; }
+    .option-card.wrong .opt-key { background: var(--danger); color: #fff; }
 
     .explain-box {
       margin-top: 14px;
       padding: 12px 14px;
-      border-radius: var(--radius-sm);
-      background: var(--surface-3);
-      border-left: 4px solid var(--primary);
+      border-radius: 12px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(14, 165, 164, 0.35);
       font-size: 13.5px;
     }
-    .explain-box.ok { border-left-color: var(--success); background: var(--success-bg); }
-    .explain-box.bad { border-left-color: var(--danger); background: var(--danger-bg); }
+    .explain-box strong { color: var(--accent); }
 
-    .q-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-top: 16px;
-      padding-top: 14px;
-      border-top: 1px solid var(--border);
-    }
-
-    /* Palette Grid */
     .palette-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(38px, 1fr));
+      grid-template-columns: repeat(5, 1fr);
       gap: 6px;
-      margin-top: 10px;
+      margin-top: 12px;
+      max-height: 360px;
+      overflow-y: auto;
     }
-
     .pal-btn {
       height: 36px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--surface-2);
+      background: var(--bg-soft);
+      font-family: var(--mono);
       font-size: 12.5px;
       font-weight: 700;
       cursor: pointer;
       position: relative;
+      transition: 0.12s;
     }
-    .pal-btn.current { border: 2px solid var(--primary); color: var(--primary); }
+    .pal-btn.current { outline: 2px solid var(--primary); outline-offset: 1px; }
     .pal-btn.answered { background: var(--primary-soft); border-color: var(--primary); color: var(--primary); }
-    .pal-btn.correct { background: var(--success-bg); border-color: var(--success); color: var(--success); }
-    .pal-btn.wrong { background: var(--danger-bg); border-color: var(--danger); color: var(--danger); }
+    .pal-btn.correct { background: var(--success-soft); border-color: var(--success); color: var(--success); }
+    .pal-btn.wrong { background: var(--danger-soft); border-color: var(--danger); color: var(--danger); }
     .pal-btn.flagged::after {
       content: "";
       position: absolute;
       top: 3px;
       right: 3px;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #f59e0b;
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--warning);
     }
 
     /* Writing Studio */
-    .writing-grid {
-      display: grid;
-      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
-      gap: 18px;
-      align-items: start;
-    }
-
-    .writing-textarea {
+    .writing-card { margin-bottom: 14px; }
+    .text-input {
       width: 100%;
-      min-height: 250px;
-      padding: 14px 16px;
-      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      border-radius: 10px;
       border: 1.5px solid var(--border);
-      background: var(--surface-2);
-      font-size: 15px;
-      line-height: 1.65;
-      resize: vertical;
+      background: var(--bg-elev);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.15s;
     }
-    .writing-textarea:focus { outline: none; border-color: var(--writing); }
-
-    .checklist { display: flex; flex-direction: column; gap: 7px; margin-top: 8px; }
-    .check-row {
-      display: flex;
-      align-items: flex-start;
-      gap: 8px;
-      font-size: 13.5px;
+    .text-input:focus { border-color: var(--primary); }
+    textarea.text-input { min-height: 150px; resize: vertical; line-height: 1.65; }
+    .phrase-chip {
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-soft);
+      font-size: 12.5px;
       cursor: pointer;
-      padding: 6px 8px;
-      border-radius: 8px;
-      background: var(--surface-2);
-      border: 1px solid var(--border);
+      transition: 0.15s;
     }
-    .check-row input { margin-top: 3px; accent-color: var(--writing); cursor: pointer; }
-
-    .word-stats {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-      align-items: center;
-      margin-top: 10px;
-      font-size: 13px;
+    .phrase-chip:hover { border-color: var(--primary); background: var(--primary-soft); color: var(--primary); }
+    .email-body {
+      background: var(--bg-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      line-height: 2.2;
+      font-size: 14.5px;
+    }
+    .cloze-inline {
+      display: inline-block;
+      width: 120px;
+      padding: 2px 8px;
+      margin: 0 3px;
+      border: 1.5px solid var(--primary);
+      border-radius: 6px;
+      background: var(--bg-elev);
+      font-size: 13.5px;
       font-weight: 600;
+      text-align: center;
+      outline: none;
     }
-
-    /* Summary Card */
-    .result-banner {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-      padding: 18px 20px;
-      border-radius: var(--radius);
-      background: var(--surface-3);
-      border: 1px solid var(--border);
-      margin-bottom: 16px;
-    }
-    .score-big { font-size: 32px; font-weight: 800; color: var(--primary); }
-
-    /* Table */
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
-    th { font-size: 12px; text-transform: uppercase; letter-spacing: 0.03em; color: var(--text-soft); font-weight: 700; background: var(--surface-2); }
+    .cloze-inline.ok { border-color: var(--success); background: var(--success-soft); color: var(--success); }
+    .cloze-inline.err { border-color: var(--danger); background: var(--danger-soft); color: var(--danger); }
 
     /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 100;
-      background: rgba(15, 23, 42, 0.58);
+      background: rgba(15, 23, 42, 0.6);
+      backdrop-filter: blur(4px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
+      z-index: 100;
+      padding: 16px;
     }
     .modal-backdrop.open { display: flex; }
-
     .modal {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      max-width: 760px;
       width: 100%;
-      max-width: 720px;
       max-height: 90vh;
       overflow-y: auto;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 22px;
-      box-shadow: var(--shadow-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-md);
     }
-    .modal-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
-    .modal-textarea {
-      width: 100%;
-      min-height: 220px;
-      padding: 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      background: var(--surface-2);
-      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-      font-size: 12.5px;
-      line-height: 1.5;
-      resize: vertical;
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
     }
-
-    .import-msg {
-      margin-top: 10px;
-      padding: 10px 12px;
-      border-radius: 9px;
-      font-size: 13px;
-      font-weight: 600;
-      display: none;
-    }
-    .import-msg.ok { display: block; background: var(--success-bg); color: var(--success); }
-    .import-msg.err { display: block; background: var(--danger-bg); color: var(--danger); }
-
-    /* Empty state */
-    .empty-box {
-      text-align: center;
-      padding: 36px 20px;
-      color: var(--text-muted);
-    }
-
-    .muted { color: var(--text-soft); font-size: 13px; }
-    .hidden { display: none !important; }
-    .mt-2 { margin-top: 8px; }
-    .mt-3 { margin-top: 12px; }
-    .mt-4 { margin-top: 16px; }
-    .flex-row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
     /* Toast */
     .toast {
       position: fixed;
       bottom: 20px;
-      right: 20px;
-      z-index: 120;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
       background: #0f172a;
-      color: #f8fafc;
-      padding: 10px 16px;
-      border-radius: 10px;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
       font-size: 13px;
       font-weight: 600;
-      box-shadow: var(--shadow-lg);
+      box-shadow: var(--shadow-md);
+      z-index: 200;
       opacity: 0;
-      transform: translateY(10px);
+      transition: all 0.25s ease;
       pointer-events: none;
-      transition: all 0.2s ease;
     }
-    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.show { transform: translateX(-50%) translateY(0); opacity: 1; }
 
-    /* Responsive */
+    /* Table */
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; }
+    th { font-size: 12px; text-transform: uppercase; color: var(--text-muted); font-weight: 700; }
+
+    /* Utility */
+    .flex { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .mt-1 { margin-top: 6px; }
+    .mt-2 { margin-top: 12px; }
+    .mt-3 { margin-top: 18px; }
+    .mb-2 { margin-bottom: 12px; }
+    .muted { color: var(--text-muted); font-size: 13px; }
+    .mono { font-family: var(--mono); }
+    .empty-state { text-align: center; padding: 36px 20px; color: var(--text-muted); }
+
     @media (max-width: 980px) {
-      .modules-grid { grid-template-columns: 1fr; }
-      .stats-strip { grid-template-columns: repeat(2, 1fr); }
-      .workspace-split, .workspace-single, .writing-grid { grid-template-columns: 1fr; }
-      .sticky-col { position: static; }
-    }
-
-    @media (max-width: 600px) {
-      .topbar-inner { padding: 10px 12px; gap: 8px; }
-      .brand-sub { display: none; }
-      .container { padding: 14px 12px 50px; }
-      .card { padding: 15px; }
-      .notice-banner { flex-direction: column; }
-      .hero h1 { font-size: 22px; }
+      .hero { grid-template-columns: 1fr; }
+      .grid-3 { grid-template-columns: 1fr; }
+      .grid-2 { grid-template-columns: 1fr; }
+      .listening-grid { grid-template-columns: 1fr; }
+      .reading-layout { grid-template-columns: 1fr; }
+      .q-split { grid-template-columns: 1fr; }
+      .test-list { max-height: 260px; }
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="btnHomeLogo" title="Về Trang chủ">
-        <div class="brand-icon">EN</div>
+      <div class="brand" onclick="switchView('home')">
+        <div class="brand-logo">A2</div>
         <div>
-          <div class="brand-title">Ôn Tập TACB1</div>
-          <div class="brand-sub">Nghe · Đọc · Viết — GitHub Pages</div>
+          <div class="brand-title">KET Study Hub</div>
+          <div class="brand-sub">Nghe · Viết · Đọc — GitHub Ready</div>
         </div>
       </div>
 
-      <nav class="nav-tabs" id="mainNav">
-        <button class="nav-tab active" data-view="home">Trang chủ</button>
-        <button class="nav-tab" data-view="listening">Nghe</button>
-        <button class="nav-tab" data-view="reading">Đọc</button>
-        <button class="nav-tab" data-view="writing">Viết</button>
-        <button class="nav-tab" data-view="review">Câu sai & Lịch sử</button>
+      <nav class="nav-tabs" aria-label="Điều hướng chính">
+        <button class="nav-btn active" data-view="home" onclick="switchView('home')">🏠 Tổng quan</button>
+        <button class="nav-btn" data-view="listening" onclick="switchView('listening')">🎧 Nghe</button>
+        <button class="nav-btn" data-view="writing" onclick="switchView('writing')">✍️ Viết</button>
+        <button class="nav-btn" data-view="reading" onclick="switchView('reading')">📖 Đọc</button>
+        <button class="nav-btn" data-view="mock" onclick="switchView('mock')">⏱️ Thi thử 60p</button>
       </nav>
 
       <div class="topbar-actions">
-        <button class="btn btn-sm" id="btnOpenImport">Nhập đề (.py/.json)</button>
-        <button class="btn btn-sm btn-icon" id="btnThemeToggle" title="Chuyển sáng/tối">🌙</button>
+        <button class="timer-pill" id="timerPill" onclick="toggleTimerModal()" title="Đồng hồ đếm ngược">
+          <span>⏱</span><span id="timerDisplay">60:00</span>
+        </button>
+        <button class="icon-btn" onclick="openBackupModal()" title="Sao lưu / Khôi phục tiến độ">💾</button>
+        <button class="icon-btn" id="themeBtn" onclick="toggleTheme()" title="Chế độ Sáng / Tối">🌙</button>
       </div>
     </div>
   </header>
 
   <main class="container">
-    <div class="notice-banner" id="sampleNotice">
-      <div>
-        <strong>Đang hiển thị dữ liệu mẫu cấu trúc 3 phần (Nghe – Đọc – Viết).</strong>
-        Mình chưa có nguyên văn file Python câu hỏi gốc của bạn nên các câu gắn nhãn <code>[MẪU]</code> chỉ để kiểm tra giao diện trên GitHub Pages.
-        Bấm <strong>Nhập đề (.py/.json)</strong> để nạp thẳng bộ đề Python/JSON vào trình duyệt, hoặc gửi file <code>.py</code> gốc vào chat để xuất bản <code>index.html</code> đầy đủ.
-      </div>
-      <div class="notice-actions">
-        <button class="btn btn-sm btn-primary" id="btnNoticeImport">Nạp dữ liệu ngay</button>
-        <button class="btn btn-sm" id="btnHideNotice">Ẩn</button>
-      </div>
-    </div>
-
-    <!-- HOME VIEW -->
-    <section id="view-home">
+    <!-- ==================== VIEW: HOME ==================== -->
+    <section id="view-home" class="view active">
       <div class="hero">
         <div>
-          <h1>Hệ thống ôn tập Tiếng Anh TACB1</h1>
-          <p>Gộp đầy đủ 3 kỹ năng <strong>Nghe (Listening)</strong>, <strong>Đọc (Reading)</strong> và <strong>Viết (Writing)</strong> — hỗ trợ video YouTube, lời thoại, trộn câu, đếm giờ, tự chấm điểm, lưu nháp bài viết và ôn lại câu sai ngay trên điện thoại hoặc máy tính.</p>
+          <div class="badge" style="background:rgba(255,255,255,0.2);color:#fff;margin-bottom:10px;">Cambridge KET (A2 Key) · Không cần API Key</div>
+          <h1>Ôn luyện trọn gói Nghe, Viết &amp; Đọc trong một file duy nhất</h1>
+          <p>Tích hợp đủ 12 đề nghe KET 5–7 từ Mun English với nút tua thẳng từng Part, studio luyện Viết có đếm từ &amp; bài mẫu, ngân hàng Đọc hiểu chấm tự động kèm bộ nạp thông minh cho file 160 câu của bạn.</p>
+          <div class="flex">
+            <button class="btn" style="background:#fff;color:#1d4ed8;" onclick="switchView('mock')">🚀 Bắt đầu Thi thử 60 phút</button>
+            <button class="btn" style="background:rgba(255,255,255,0.18);color:#fff;border-color:rgba(255,255,255,0.35);" onclick="openImportModal()">📥 Nạp bộ câu hỏi Đọc/Viết</button>
+          </div>
         </div>
-        <div class="flex-row">
-          <button class="btn btn-sm" id="btnExportJson">Xuất dữ liệu (.json)</button>
-          <button class="btn btn-sm btn-danger" id="btnResetProgress">Đặt lại tiến độ</button>
+        <div class="hero-stats">
+          <div class="hero-stat">
+            <div class="num" id="statListenDone">0/12</div>
+            <div class="lbl">Đề Nghe KET 5–7 đã xong</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" id="statReadAcc">0%</div>
+            <div class="lbl">Tỷ lệ đúng phần Đọc</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" id="statWriteDone">0</div>
+            <div class="lbl">Bài/Câu Viết đã luyện</div>
+          </div>
+          <div class="hero-stat">
+            <div class="num" id="statCustomCount">36</div>
+            <div class="lbl">Tổng câu Đọc trong kho</div>
+          </div>
         </div>
       </div>
 
-      <div class="stats-strip" id="statsStrip"></div>
+      <div class="grid-3">
+        <div class="card skill-card" onclick="switchView('listening')">
+          <div class="between">
+            <div class="skill-icon" style="background:var(--primary-soft);color:var(--primary);">🎧</div>
+            <span class="badge badge-primary">12 đề + 2 bài TTS</span>
+          </div>
+          <h3>Phần Nghe (Listening)</h3>
+          <p class="muted">Đủ 12 đề KET 5, 6, 7 (Mun English), nút nhảy nhanh Part 1–5 &amp; Đáp án/Script, phiếu trả lời 25 câu, tự chấm bằng key và 2 bài nghe mẫu giọng đọc trực tiếp trên trình duyệt.</p>
+          <div class="progress-bar"><div class="progress-fill" id="barListen" style="width:0%"></div></div>
+          <div class="between muted"><span id="lblListen">0/12 hoàn thành</span><strong>Vào luyện →</strong></div>
+        </div>
 
-      <div class="settings-bar">
-        <div class="setting-item">
-          Chế độ chấm:
-          <select id="optMode">
-            <option value="instant">Chấm ngay từng câu</option>
-            <option value="exam">Thi thử (chấm khi nộp bài)</option>
-          </select>
+        <div class="card skill-card" onclick="switchView('writing')">
+          <div class="between">
+            <div class="skill-icon" style="background:var(--accent-soft);color:var(--accent);">✍️</div>
+            <span class="badge badge-accent">4 dạng bài</span>
+          </div>
+          <h3>Phần Viết (Writing)</h3>
+          <p class="muted">Viết lại câu tự chấm (12 câu), điền email ngắn (3 bài / 15 chỗ trống), phòng tập viết Email &amp; Đoạn văn (6 đề, đếm từ, checklist rubric, câu mẫu &amp; xuất .txt), luyện chính tả/từ loại.</p>
+          <div class="progress-bar"><div class="progress-fill" id="barWrite" style="width:0%"></div></div>
+          <div class="between muted"><span id="lblWrite">0 bài hoàn thành</span><strong>Vào luyện →</strong></div>
         </div>
-        <div class="setting-item">
-          Hẹn giờ (phút):
-          <input type="number" id="optTimer" min="0" max="180" step="5" value="25" style="width:72px" />
-          <span class="muted">(0 = tắt)</span>
+
+        <div class="card skill-card" onclick="switchView('reading')">
+          <div class="between">
+            <div class="skill-icon" style="background:var(--success-soft);color:var(--success);">📖</div>
+            <span class="badge badge-success" id="homeReadBadge">36 câu sẵn</span>
+          </div>
+          <h3>Phần Đọc (Reading)</h3>
+          <p class="muted">Biển báo/tin nhắn, đọc hiểu đoạn văn, trắc nghiệm điền từ &amp; điền từ mở kèm giải thích tiếng Việt. Có xáo trộn đề, đánh dấu xem lại, ôn riêng câu sai và trình nạp tự động bộ 160 câu.</p>
+          <div class="progress-bar"><div class="progress-fill" id="barRead" style="width:0%"></div></div>
+          <div class="between muted"><span id="lblRead">0 câu đã trả lời</span><strong>Vào luyện →</strong></div>
         </div>
-        <label class="setting-item toggle-check">
-          <input type="checkbox" id="optShuffleQ" />
-          Trộn thứ tự câu
-        </label>
-        <label class="setting-item toggle-check">
-          <input type="checkbox" id="optShuffleOpt" />
-          Trộn đáp án A/B/C/D
-        </label>
       </div>
 
-      <div class="modules-grid" id="modulesGrid"></div>
+      <div class="card mt-3">
+        <div class="between mb-2">
+          <h3>📊 Lịch sử kết quả gần đây</h3>
+          <button class="btn btn-soft btn-sm" onclick="clearHistory()">Xóa lịch sử</button>
+        </div>
+        <div style="overflow-x:auto;">
+          <table>
+            <thead>
+              <tr><th>Thời gian</th><th>Phần thi / Đề</th><th>Điểm / Đúng</th><th>Ghi chú</th></tr>
+            </thead>
+            <tbody id="historyBody">
+              <tr><td colspan="4" class="muted" style="text-align:center;">Chưa có lịch sử làm bài. Hãy bắt đầu một phần thi nhé!</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
+    <!-- ==================== VIEW: LISTENING ==================== -->
+    <section id="view-listening" class="view">
+      <div class="section-head">
+        <div>
+          <h2>🎧 Phần Nghe (KET Listening)</h2>
+          <p>12 đề chuẩn KET 5–7 từ kênh Mun English kèm tua đúng mốc Part 1–5 và luyện nghe tương tác offline.</p>
+        </div>
+        <div class="flex">
+          <a class="btn btn-soft btn-sm" href="https://www.youtube.com/playlist?list=PLTxDdRciGNFfFgKbJORrtUEPv9wNYIqIC" target="_blank" rel="noopener">📂 Mở Playlist Mun English</a>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-ltab="youtube" onclick="switchListenTab('youtube')">📺 12 đề YouTube (KET 5–7)</button>
+        <button class="sub-tab" data-ltab="tts" onclick="switchListenTab('tts')">🔊 Luyện nghe tự chấm (Giọng đọc trực tiếp)</button>
+      </div>
+
+      <div id="ltab-youtube">
+        <div class="listening-grid">
+          <div class="card" style="padding:14px;">
+            <div class="between mb-2">
+              <strong style="font-size:14px;">Danh sách 12 đề</strong>
+              <span class="badge badge-primary" id="listenDoneBadge">0/12</span>
+            </div>
+            <div class="test-list" id="ytTestList"></div>
+          </div>
+
+          <div class="card">
+            <div class="between mb-2">
+              <div>
+                <h3 id="ytTitle">KET 5 — Test 1</h3>
+                <div class="muted" id="ytMeta">Mun English · Thời lượng 26:48</div>
+              </div>
+              <div class="flex">
+                <a id="ytExtLink" class="btn btn-soft btn-sm" href="#" target="_blank" rel="noopener">↗ Mở trên YouTube</a>
+                <button class="btn btn-success btn-sm" id="btnMarkListen" onclick="toggleListenDone()">✓ Đánh dấu xong</button>
+              </div>
+            </div>
+
+            <div class="video-wrap">
+              <iframe id="ytIframe" src="" title="KET Listening Video" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+
+            <div class="chapter-bar" id="ytChapters"></div>
+            <div class="muted mt-1" style="font-size:12px;">💡 Nếu video không chạy khi mở trực tiếp file <span class="mono">file://</span>, hãy bấm <strong>Mở trên YouTube</strong> hoặc đưa lên GitHub Pages (HTTP/HTTPS) để trình phát YouTube hoạt động đầy đủ.</div>
+
+            <!-- Answer Sheet -->
+            <div class="sheet-part">
+              <div class="between">
+                <h4>📝 Phiếu trả lời 25 câu (<span id="sheetTestLabel">KET 5 Test 1</span>)</h4>
+                <div class="flex">
+                  <button class="btn btn-outline btn-sm" onclick="toggleKeyEditor()">🔑 Nhập / Sửa Key tự chấm</button>
+                  <button class="btn btn-primary btn-sm" onclick="gradeListeningSheet()">Chấm điểm</button>
+                  <button class="btn btn-soft btn-sm" onclick="resetListeningSheet()">Xóa phiếu</button>
+                </div>
+              </div>
+
+              <div id="keyEditorBox" style="display:none;margin-top:12px;padding:12px;border-radius:12px;background:var(--bg-soft);border:1px solid var(--border);">
+                <div class="muted mb-2">Sau khi mở mốc <strong>Answer + Scripts</strong> trên video, dán đáp án để web tự chấm (ví dụ: <span class="mono">1A 2C 3B 4A 5C ... 16: 7.30, 17: Green</span> hoặc mỗi dòng một câu <span class="mono">1 A</span>):</div>
+                <textarea id="keyEditorInput" class="text-input" style="min-height:80px;font-family:var(--mono);font-size:12.5px;" placeholder="1A 2B 3C 4A 5B 6F 7H 8A 9C 10E 11B 12A 13C 14A 15B ..."></textarea>
+                <div class="flex mt-2">
+                  <button class="btn btn-primary btn-sm" onclick="saveListeningKey()">Lưu đáp án đề này</button>
+                  <span class="muted" id="keyStatusMsg"></span>
+                </div>
+              </div>
+
+              <div id="listenScoreBanner" style="display:none;margin-top:10px;padding:10px 14px;border-radius:10px;font-weight:700;"></div>
+
+              <div class="mt-2">
+                <strong style="font-size:13px;">Part 1 (1–5) · Part 3 (11–15): Trắc nghiệm A / B / C</strong>
+                <div class="sheet-grid" id="sheetPart13"></div>
+              </div>
+              <div class="mt-2">
+                <strong style="font-size:13px;">Part 2 (6–10): Ghép đáp án (A–H)</strong>
+                <div class="sheet-grid" id="sheetPart2"></div>
+              </div>
+              <div class="mt-2">
+                <strong style="font-size:13px;">Part 4 &amp; Part 5 (16–25): Điền từ / Số</strong>
+                <div class="sheet-grid" id="sheetPart45"></div>
+              </div>
+            </div>
+
+            <div class="sheet-part">
+              <strong style="font-size:13px;">📓 Ghi chú từ vựng / Transcript nghe chưa rõ (Tự động lưu)</strong>
+              <textarea id="listenNotes" class="text-input mt-1" style="min-height:90px;" placeholder="Ghi lại từ khóa, bẫy đáp án, mốc thời gian cần nghe lại..." oninput="saveListenNote()"></textarea>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Offline / TTS Auto-Graded Mini Listening -->
+      <div id="ltab-tts" style="display:none;">
+        <div class="card mb-2">
+          <div class="between">
+            <div>
+              <h3>🔊 Phòng luyện Nghe tự chấm nhanh (Web Speech Audio)</h3>
+              <p class="muted">Đọc hội thoại &amp; thông báo theo đúng phong cách KET A2 bằng giọng tiếng Anh ngay trên trình duyệt — có nút đọc chậm 0.8x, hiện transcript &amp; chấm điểm tức thì.</p>
+            </div>
+            <div class="flex">
+              <label class="muted">Tốc độ:</label>
+              <select id="ttsRate" class="text-input" style="width:auto;padding:6px 10px;">
+                <option value="0.75">0.75x (Chậm)</option>
+                <option value="0.9" selected>0.9x (Vừa)</option>
+                <option value="1.0">1.0x (Chuẩn)</option>
+              </select>
+              <button class="btn btn-danger btn-sm" onclick="stopTTS()">⏹ Dừng đọc</button>
+            </div>
+          </div>
+        </div>
+        <div id="ttsExercises"></div>
+      </div>
+    </section>
+
+    <!-- ==================== VIEW: WRITING ==================== -->
+    <section id="view-writing" class="view">
+      <div class="section-head">
+        <div>
+          <h2>✍️ Phần Viết (KET Writing Lab)</h2>
+          <p>Đầy đủ 4 kỹ năng: viết lại/sắp xếp câu, điền email ngắn, phòng viết Email &amp; Đoạn văn có đếm từ + Rubric, và từ loại/chính tả.</p>
+        </div>
+        <div class="flex">
+          <button class="btn btn-soft btn-sm" onclick="exportWritingDrafts()">⬇ Xuất toàn bộ bài viết (.txt)</button>
+        </div>
+      </div>
+
+      <div class="sub-tabs">
+        <button class="sub-tab active" data-wtab="studio" onclick="switchWriteTab('studio')">✉️ Viết Email &amp; Đoạn văn (6 đề)</button>
+        <button class="sub-tab" data-wtab="rewrite" onclick="switchWriteTab('rewrite')">🔀 Sắp xếp &amp; Viết lại câu (12 câu)</button>
+        <button class="sub-tab" data-wtab="cloze" onclick="switchWriteTab('cloze')">🧩 Điền Email ngắn (15 chỗ)</button>
+        <button class="sub-tab" data-wtab="spelling" onclick="switchWriteTab('spelling')">🔤 Chính tả &amp; Từ loại (10 câu)</button>
+      </div>
+
+      <div id="wtab-studio"></div>
+      <div id="wtab-rewrite" style="display:none;"></div>
+      <div id="wtab-cloze" style="display:none;"></div>
+      <div id="wtab-spelling" style="display:none;"></div>
+    </section>
+
+    <!-- ==================== VIEW: READING ==================== -->
+    <section id="view-reading" class="view">
+      <div class="section-head">
+        <div>
+          <h2>📖 Phần Đọc (KET Reading)</h2>
+          <p id="readSourceDesc">Đang dùng kho câu hỏi tích hợp sẵn (36 câu KET A2 chuẩn có giải thích chi tiết tiếng Việt). Bạn có thể nạp thẳng bộ 160 câu từ Word/TXT.</p>
+        </div>
+        <div class="flex">
+          <button class="btn btn-primary btn-sm" onclick="openImportModal()">📥 Nạp bộ câu hỏi (160 câu)</button>
+          <button class="btn btn-soft btn-sm" id="btnSwitchBank" onclick="toggleQuestionBank()" style="display:none;">Chuyển bộ câu hỏi</button>
+        </div>
+      </div>
+
+      <div class="card mb-2" style="padding:14px 16px;">
+        <div class="between">
+          <div class="flex">
+            <select id="readFilter" class="text-input" style="width:auto;padding:7px 12px;" onchange="applyReadFilter()">
+              <option value="all">Tất cả các Part</option>
+              <option value="Part 1">Part 1 — Biển báo &amp; Tin nhắn</option>
+              <option value="Part 2">Part 2 — Đọc hiểu đoạn văn</option>
+              <option value="Part 3">Part 3 — Trắc nghiệm điền từ</option>
+              <option value="Part 4">Part 4 — Điền 1 từ mở (Cloze)</option>
+            </select>
+            <label class="flex muted" style="gap:6px;cursor:pointer;">
+              <input type="checkbox" id="chkInstant" checked onchange="renderCurrentQuestion()" /> Chấm ngay khi chọn
+            </label>
+            <label class="flex muted" style="gap:6px;cursor:pointer;">
+              <input type="checkbox" id="chkShuffle" onchange="applyReadFilter()" /> Xáo trộn câu
+            </label>
+            <label class="flex muted" style="gap:6px;cursor:pointer;">
+              <input type="checkbox" id="chkShuffleOpt" onchange="renderCurrentQuestion()" /> Xáo trộn đáp án
+            </label>
+          </div>
+          <div class="flex">
+            <button class="btn btn-danger btn-sm" id="btnWrongOnly" onclick="reviewWrongOnly()">🎯 Ôn câu sai (<span id="wrongCount">0</span>)</button>
+            <button class="btn btn-success btn-sm" onclick="submitReading()">Nộp bài &amp; Tổng kết</button>
+            <button class="btn btn-soft btn-sm" onclick="resetReading()">Làm lại</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="reading-layout">
+        <div class="card" id="readQuestionCard"></div>
+
+        <aside class="card" style="padding:16px;position:sticky;top:76px;">
+          <div class="between">
+            <strong style="font-size:14px;">Danh sách câu hỏi</strong>
+            <span class="badge badge-primary" id="readProgressBadge">0/36</span>
+          </div>
+          <div class="progress-bar mt-1"><div class="progress-fill" id="readMiniBar" style="width:0%"></div></div>
+          <div class="palette-grid" id="readPalette"></div>
+          <div class="muted mt-2" style="font-size:11.5px;display:grid;grid-template-columns:1fr 1fr;gap:4px;">
+            <span>🟦 Đã chọn</span>
+            <span>🟩 Đúng</span>
+            <span>🟥 Sai</span>
+            <span>🟡 Đánh dấu</span>
+          </div>
+          <div class="muted mt-2" style="font-size:11.5px;">⌨ Phím tắt: <span class="mono">←/→</span> chuyển câu, <span class="mono">A/B/C/D</span> chọn đáp án, <span class="mono">F</span> đánh dấu.</div>
+        </aside>
+      </div>
+
+      <div id="readSummaryCard" class="card mt-3" style="display:none;"></div>
+    </section>
+
+    <!-- ==================== VIEW: MOCK EXAM ==================== -->
+    <section id="view-mock" class="view">
       <div class="card">
-        <h3 style="font-size:15.5px;font-weight:800;">Phím tắt & Mẹo dùng nhanh</h3>
-        <div class="flex-row mt-2 muted" style="gap:18px;font-size:13px;">
-          <span><strong>← / →</strong>: Câu trước / Câu sau</span>
-          <span><strong>A–D</strong> hoặc <strong>1–4</strong>: Chọn nhanh đáp án trắc nghiệm</span>
-          <span><strong>F</strong>: Đánh dấu câu cần xem lại</span>
-          <span>Dữ liệu nháp bài viết, câu sai và lịch sử đều tự lưu trong trình duyệt (<code>localStorage</code>).</span>
-        </div>
-      </div>
-    </section>
-
-    <!-- LISTENING & READING VIEW (Shared Quiz Engine) -->
-    <section id="view-quiz" class="hidden">
-      <div class="filter-bar">
-        <div class="chip-group" id="quizSetChips"></div>
-        <div class="chip-group" id="quizPartChips"></div>
-      </div>
-
-      <div class="quiz-topbar">
-        <div class="flex-row">
-          <span id="quizModulePill" class="pill pill-reading">Đọc</span>
-          <strong id="quizTitleLabel" style="font-size:14.5px;"></strong>
-          <span class="muted" id="quizProgressLabel"></span>
-        </div>
-        <div class="flex-row">
-          <span class="timer-badge" id="quizTimer">⏱ --:--</span>
-          <button class="btn btn-sm" id="btnToggleLayout" title="Đổi chế độ xem 1 câu / tất cả">Xem tất cả</button>
-          <button class="btn btn-sm" id="btnRestartQuiz">Làm lại</button>
-          <button class="btn btn-sm btn-primary" id="btnSubmitQuiz">Nộp bài</button>
-        </div>
-      </div>
-
-      <div id="quizSummaryBox" class="hidden"></div>
-
-      <!-- Focused Single View -->
-      <div id="quizFocusContainer"></div>
-
-      <!-- All Questions List View -->
-      <div id="quizAllContainer" class="hidden"></div>
-    </section>
-
-    <!-- WRITING VIEW -->
-    <section id="view-writing" class="hidden">
-      <div class="filter-bar">
-        <div class="chip-group" id="writingTaskChips"></div>
-        <div class="flex-row">
-          <span class="timer-badge" id="writingTimer">⏱ 00:00</span>
-          <button class="btn btn-sm" id="btnWritingTimerToggle">Bắt đầu đếm giờ</button>
-          <button class="btn btn-sm" id="btnWritingTimerReset">Đặt lại giờ</button>
-        </div>
-      </div>
-
-      <div class="writing-grid" id="writingWorkspace"></div>
-    </section>
-
-    <!-- REVIEW & HISTORY VIEW -->
-    <section id="view-review" class="hidden">
-      <div class="modules-grid" style="grid-template-columns:repeat(2,1fr);margin-bottom:18px;">
-        <div class="card">
-          <div class="flex-row" style="justify-content:space-between;">
-            <h3>Câu trả lời sai cần ôn</h3>
-            <span class="pill pill-sample" id="wrongCountPill">0 câu</span>
+        <div class="section-head">
+          <div>
+            <h2>⏱️ Chế độ Thi thử 60 phút liên hoàn</h2>
+            <p>Mô phỏng đúng áp lực phòng thi: 25p Nghe + 20p Đọc + 15p Viết trên một đồng hồ đếm ngược 60 phút.</p>
           </div>
-          <p class="muted mt-2">Tự động lưu những câu bạn làm sai ở cả phần Nghe và Đọc. Làm đúng lại sẽ được gỡ khỏi danh sách.</p>
-          <div class="flex-row mt-3">
-            <button class="btn btn-primary btn-sm" id="btnRetryWrong">Luyện lại tất cả câu sai</button>
-            <button class="btn btn-sm btn-danger" id="btnClearWrong">Xóa danh sách</button>
+          <span class="badge badge-warning" id="mockStatusBadge">Chưa bắt đầu</span>
+        </div>
+
+        <div class="grid-3 mb-2">
+          <div class="card" style="background:var(--bg-soft);">
+            <strong>1. Nghe (Gợi ý 25 phút)</strong>
+            <p class="muted mt-1">Chọn đề nghe KET 5–7 bất kỳ để chạy song song:</p>
+            <select id="mockListenSelect" class="text-input mt-2"></select>
+          </div>
+          <div class="card" style="background:var(--bg-soft);">
+            <strong>2. Đọc (Gợi ý 20 phút)</strong>
+            <p class="muted mt-1">Chế độ thi ẩn đáp án tới khi bấm Nộp bài:</p>
+            <select id="mockReadCount" class="text-input mt-2">
+              <option value="20">20 câu ngẫu nhiên</option>
+              <option value="30">30 câu ngẫu nhiên</option>
+              <option value="all" selected>Toàn bộ kho hiện tại</option>
+            </select>
+          </div>
+          <div class="card" style="background:var(--bg-soft);">
+            <strong>3. Viết (Gợi ý 15 phút)</strong>
+            <p class="muted mt-1">Hoàn thành 1 đề Email (25–35 từ) có đếm từ &amp; lưu nháp tự động:</p>
+            <div class="badge badge-accent mt-2">Email Task 25–35 words</div>
           </div>
         </div>
 
-        <div class="card">
-          <div class="flex-row" style="justify-content:space-between;">
-            <h3>Câu đã đánh dấu (Flag)</h3>
-            <span class="pill pill-reading" id="flagCountPill">0 câu</span>
-          </div>
-          <p class="muted mt-2">Đánh dấu các câu khó hoặc câu cần tra lại từ vựng trong lúc luyện đề để ôn tập trung.</p>
-          <div class="flex-row mt-3">
-            <button class="btn btn-primary btn-sm" id="btnRetryFlagged">Luyện các câu đánh dấu</button>
-          </div>
+        <div class="flex">
+          <button class="btn btn-primary" onclick="startMockExam()">🚀 Bắt đầu đếm ngược 60:00</button>
+          <button class="btn btn-soft" onclick="pauseTimer()">⏸ Tạm dừng / Tiếp tục</button>
+          <button class="btn btn-danger" onclick="resetTimer(3600)">↺ Đặt lại 60:00</button>
+          <button class="btn btn-soft" onclick="switchView('listening')">→ Mở phần Nghe</button>
+          <button class="btn btn-soft" onclick="switchView('reading')">→ Mở phần Đọc</button>
+          <button class="btn btn-soft" onclick="switchView('writing')">→ Mở phần Viết</button>
         </div>
       </div>
 
-      <div class="card mb-4" id="wrongListCard">
-        <h3 style="font-size:15.5px;font-weight:800;margin-bottom:10px;">Chi tiết câu sai gần đây</h3>
-        <div id="wrongListBody"></div>
-      </div>
-
-      <div class="card mt-4">
-        <div class="flex-row" style="justify-content:space-between;margin-bottom:10px;">
-          <h3 style="font-size:15.5px;font-weight:800;">Lịch sử làm bài</h3>
-          <button class="btn btn-sm" id="btnClearHistory">Xóa lịch sử</button>
+      <div class="card mt-3">
+        <h3>📋 Mẹo phân bổ 60 phút đạt điểm cao</h3>
+        <div class="grid-3 mt-2">
+          <div>
+            <strong>Phút 00–25 · Listening</strong>
+            <p class="muted mt-1">Đọc trước từ khóa trong câu hỏi trước khi audio chạy. Với Part 4 &amp; 5 chú ý chính tả, số nhiều, ngày tháng và giá tiền.</p>
+          </div>
+          <div>
+            <strong>Phút 25–45 · Reading</strong>
+            <p class="muted mt-1">Làm Part 1 (Biển báo) thật nhanh, dành thời gian dò thông tin chi tiết ở Part 2, câu nào phân vân bấm <strong>Đánh dấu (F)</strong> quay lại sau.</p>
+          </div>
+          <div>
+            <strong>Phút 45–60 · Writing</strong>
+            <p class="muted mt-1">Kiểm tra đủ 3 ý yêu cầu của đề Email, có lời chào &amp; kết thư, giữ độ dài 30–40 từ sạch lỗi chia thì và giới từ.</p>
+          </div>
         </div>
-        <div class="table-wrap" id="historyTableWrap"></div>
       </div>
     </section>
   </main>
 
-  <!-- IMPORT MODAL -->
-  <div class="modal-backdrop" id="importModal">
+  <!-- ==================== MODAL: IMPORT 160 R&W ==================== -->
+  <div id="importModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('importModal')">
     <div class="modal">
       <div class="modal-head">
-        <div>
-          <h2 style="font-size:19px;font-weight:800;">Nhập bộ đề Python (.py) hoặc JSON</h2>
-          <p class="muted">Dữ liệu được lưu cục bộ trong trình duyệt, không gửi đi đâu. Hỗ trợ dán dictionary Python chuẩn (ví dụ: <code>de_cuong_on_tap = {...}</code>) hoặc JSON.</p>
-        </div>
-        <button class="btn btn-sm btn-icon" id="btnCloseImport">✕</button>
+        <h3>📥 Trình nạp thông minh bộ câu hỏi Reading &amp; Writing</h3>
+        <button class="icon-btn" onclick="closeModal('importModal')">✕</button>
       </div>
+      <p class="muted mb-2">Dán trực tiếp nội dung từ Word (<span class="mono">T.anh.docx</span> → Ctrl+A → Ctrl+C → Ctrl+V) hoặc chọn file <span class="mono">.txt / .json</span>. Hệ thống sẽ <strong>tự động lọc câu trùng, sắp xếp thứ tự 1→160 và kiểm tra câu còn thiếu</strong>.</p>
 
-      <div class="flex-row" style="margin-bottom:10px;">
-        <label class="btn btn-sm btn-primary" style="cursor:pointer;">
-          Chọn file .py / .json / .txt
-          <input type="file" id="importFileInput" accept=".py,.json,.txt" style="display:none;" />
+      <div class="flex mb-2">
+        <label class="btn btn-soft btn-sm" style="cursor:pointer;">
+          📂 Chọn file .txt / .json
+          <input type="file" id="importFileInput" accept=".txt,.json,.csv" style="display:none;" onchange="handleImportFile(event)" />
         </label>
-        <button class="btn btn-sm" id="btnLoadCurrentJson">Xem dữ liệu hiện tại</button>
-        <button class="btn btn-sm btn-danger" id="btnRestoreDefaultData">Khôi phục mẫu mặc định</button>
+        <button class="btn btn-soft btn-sm" onclick="fillSampleImport()">Điền ví dụ định dạng</button>
+        <button class="btn btn-danger btn-sm" onclick="deleteCustomBank()">Xóa kho tùy chỉnh</button>
       </div>
 
-      <textarea class="modal-textarea" id="importTextarea" placeholder='Dán dictionary Python (ví dụ: de_cuong_on_tap = { "Listening": ..., "Reading": ..., "Writing": ... }) hoặc JSON vào đây...'></textarea>
+      <textarea id="importText" class="text-input" style="min-height:200px;font-family:var(--mono);font-size:12.5px;" placeholder="Dán câu hỏi vào đây. Hỗ trợ các dạng:
+1. Where can you see this notice?
+A. In a school
+B. At a station
+C. In a library
+Answer: A
 
-      <div class="import-msg" id="importMsg"></div>
+Hoặc dạng:
+Câu 2: She ___ to Ha Noi yesterday.
+*A. went   B. go   C. goes"></textarea>
 
-      <div class="flex-row mt-3" style="justify-content:space-between;">
-        <span class="muted" style="font-size:12px;">Hỗ trợ cả kiểu gán <code>de_cuong_on_tap = {...}</code>, comment <code>#</code>, chuỗi 3 nháy, <code>True/False/None</code>.</span>
-        <div class="flex-row">
-          <button class="btn btn-sm" id="btnCancelImport">Đóng</button>
-          <button class="btn btn-sm btn-primary" id="btnApplyImport">Nạp vào web</button>
-        </div>
+      <div id="importReport" class="mt-2" style="display:none;padding:12px;border-radius:10px;background:var(--bg-soft);border:1px solid var(--border);font-size:13px;"></div>
+
+      <div class="flex mt-3" style="justify-content:flex-end;">
+        <button class="btn btn-soft" onclick="analyzeImport()">🔍 Kiểm tra trùng &amp; thiếu (1–160)</button>
+        <button class="btn btn-primary" onclick="confirmImport()">✅ Nạp vào phần Đọc</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: BACKUP / RESTORE ==================== -->
+  <div id="backupModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('backupModal')">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>💾 Sao lưu &amp; Khôi phục dữ liệu (Không cần tài khoản)</h3>
+        <button class="icon-btn" onclick="closeModal('backupModal')">✕</button>
+      </div>
+      <p class="muted mb-2">Toàn bộ tiến độ, điểm số, ghi chú Nghe, nháp Viết và kho câu hỏi tùy chỉnh đều được lưu trong trình duyệt (<span class="mono">localStorage</span>). Bạn có thể tải file <span class="mono">.json</span> về để chuyển sang điện thoại hoặc máy tính khác.</p>
+      <div class="flex">
+        <button class="btn btn-primary" onclick="exportAllData()">⬇ Tải bản sao lưu (.json)</button>
+        <label class="btn btn-soft" style="cursor:pointer;">
+          ⬆ Nhập file sao lưu (.json)
+          <input type="file" accept=".json" style="display:none;" onchange="importAllData(event)" />
+        </label>
+        <button class="btn btn-danger" onclick="factoryReset()">🗑 Đặt lại toàn bộ dữ liệu</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: TIMER ==================== -->
+  <div id="timerModal" class="modal-backdrop" onclick="if(event.target===this)closeModal('timerModal')">
+    <div class="modal" style="max-width:440px;">
+      <div class="modal-head">
+        <h3>⏱ Đồng hồ đếm ngược</h3>
+        <button class="icon-btn" onclick="closeModal('timerModal')">✕</button>
+      </div>
+      <div style="text-align:center;font-family:var(--mono);font-size:44px;font-weight:800;margin:10px 0;" id="timerModalClock">60:00</div>
+      <div class="flex" style="justify-content:center;margin-bottom:14px;">
+        <button class="btn btn-soft btn-sm" onclick="resetTimer(1500)">25p (Nghe)</button>
+        <button class="btn btn-soft btn-sm" onclick="resetTimer(1200)">20p (Đọc)</button>
+        <button class="btn btn-soft btn-sm" onclick="resetTimer(900)">15p (Viết)</button>
+        <button class="btn btn-soft btn-sm" onclick="resetTimer(3600)">60p (Full)</button>
+      </div>
+      <div class="flex" style="justify-content:center;">
+        <button class="btn btn-primary" id="btnTimerStartStop" onclick="pauseTimer()">Bắt đầu</button>
+        <button class="btn btn-soft" onclick="closeModal('timerModal')">Đóng</button>
       </div>
     </div>
   </div>
@@ -1060,1492 +1207,690 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    /* =====================================================================
-       DỮ LIỆU ĐỀ MẪU — Thay biến DEFAULT_EXAM_DATA bằng bộ đề gốc của bạn
-       (hoặc bấm nút "Nhập đề (.py/.json)" trực tiếp trên giao diện web)
-       ===================================================================== */
-    const DEFAULT_EXAM_DATA = {
-      isSample: true,
-      title: "Ôn tập Tiếng Anh TACB1 (Cấu trúc mẫu Nghe - Đọc - Viết)",
-      listening: [
-        {
-          id: "L-S1-1",
-          set: "[MẪU] KET 5 - Track 1",
-          part: "Part 1",
-          youtube: "",
-          transcript: "[MẪU Lời thoại]\nWoman: Hi, what time does the morning bus to the city centre leave?\nMan: It normally leaves at 8:15, but on Saturdays it leaves at 8:30.\nWoman: Thanks, I'll take the Saturday one then.",
-          question: "[MẪU] What time does the bus leave on Saturdays?",
-          options: ["8:00", "8:15", "8:30"],
-          answer: 2,
-          explanation: "Câu mẫu minh họa cách hiện giải thích và lời thoại sau khi nộp bài."
-        },
-        {
-          id: "L-S1-2",
-          set: "[MẪU] KET 5 - Track 1",
-          part: "Part 1",
-          youtube: "",
-          transcript: "[MẪU Lời thoại]\nBoy: Are you going to bring sandwiches for the picnic?\nGirl: I've made pasta salad instead, and Mum bought some apples.",
-          question: "[MẪU] What food did the girl make for the picnic?",
-          options: ["Sandwiches", "Pasta salad", "Apples"],
-          answer: 1,
-          explanation: "Bạn có thể dán link video YouTube của bài nghe trực tiếp vào ô bên trái để học kèm audio."
-        },
-        {
-          id: "L-S2-1",
-          set: "[MẪU] KET 6 - Track 2",
-          part: "Part 2",
-          youtube: "",
-          transcript: "[MẪU Lời thoại]\nNotice: The school library will close early this Friday at 4:00 PM instead of 6:00 PM. Please return borrowed books before Thursday.",
-          question: "[MẪU] Write the closing time of the school library this Friday (e.g. 5:00 PM).",
-          type: "input",
-          answer: "4:00 PM",
-          acceptedAnswers: ["4:00 PM", "4 PM", "4pm", "16:00"],
-          explanation: "Hỗ trợ cả dạng câu hỏi điền từ/số (Part 2 Listening) tự động chấm không phân biệt hoa thường."
-        }
-      ],
-      reading: [
-        {
-          id: "R-P3-1",
-          set: "Reading",
-          part: "Part 3",
-          passage: "[MẪU Hội thoại ngắn / Thông báo]\nSign on the door:\n\"Please keep this door closed. The air conditioner is running.\"",
-          question: "[MẪU] What does the sign tell people to do?",
-          options: [
-            "Turn off the air conditioner before leaving.",
-            "Shut the door behind them.",
-            "Open the window for fresh air."
-          ],
-          answer: 1,
-          explanation: "Cụm 'keep this door closed' tương đương 'shut the door'."
-        },
-        {
-          id: "R-P4-1",
-          set: "Reading",
-          part: "Part 4",
-          passage: "[MẪU Đoạn văn đọc hiểu]\nLan usually rides her bike to university because it takes only 15 minutes and keeps her healthy. When it rains heavily, she takes the bus instead. She never misses her morning lab class on Tuesdays.",
-          question: "[MẪU] How does Lan travel to university on rainy days?",
-          options: ["By bike", "By bus", "On foot", "By motorbike"],
-          answer: 1,
-          explanation: "Câu thứ 2 nêu rõ: 'When it rains heavily, she takes the bus instead.'"
-        },
-        {
-          id: "R-P5-1",
-          set: "Reading",
-          part: "Part 5",
-          passage: "[MẪU Hoàn thành câu trắc nghiệm]\nChoose the best word to complete the sentence.",
-          question: "[MẪU] My classmates and I ______ preparing for the English exam this week.",
-          options: ["is", "are", "be", "was"],
-          answer: 1,
-          explanation: "Chủ ngữ số nhiều 'My classmates and I' đi với động từ 'are'."
-        },
-        {
-          id: "R-P6-1",
-          set: "Reading",
-          part: "Part 6",
-          passage: "[MẪU Điền từ vào chỗ trống — dạng nhập đáp án]\nHi Nam,\nThank you very much ______ helping me fix my presentation slides yesterday. See you in class!",
-          question: "[MẪU] Điền 1 từ còn thiếu vào chỗ trống:",
-          type: "input",
-          answer: "for",
-          acceptedAnswers: ["for"],
-          explanation: "Cấu trúc 'thank someone for + V-ing / N'."
-        },
-        {
-          id: "R-P7-1",
-          set: "Reading",
-          part: "Part 7",
-          passage: "[MẪU Đọc & đối chiếu thông tin]\nCourse Schedule:\n• Monday: Listening Lab (Room 204, 7:30)\n• Wednesday: Reading Practice (Room 301, 9:15)\n• Friday: Writing Workshop (Room 108, 13:30)",
-          question: "[MẪU] Which room is the Writing Workshop held in?",
-          options: ["Room 108", "Room 204", "Room 301"],
-          answer: 0,
-          explanation: "Thông tin dòng thứ 3 ghi 'Writing Workshop (Room 108, 13:30)'."
-        }
-      ],
-      writing: [
-        {
-          id: "W-P6-1",
-          title: "[MẪU] Part 6 — Email / Tin nhắn ngắn",
-          part: "Email ngắn",
-          minWords: 25,
-          maxWords: 50,
-          prompt: "You want to invite your English study partner to practice together before the exam. Write an email to your friend (25–35 words).\nInclude:\n• when you want to meet\n• where you want to study\n• what part (Listening, Reading, or Writing) you want to practice.",
-          checklist: [
-            "Nêu rõ thời gian muốn gặp",
-            "Nêu rõ địa điểm học (thư viện, quán cà phê, phòng tự học...)",
-            "Nêu rõ kỹ năng muốn ôn cùng",
-            "Đủ độ dài từ 25 từ trở lên, có lời chào và ký tên"
-          ],
-          tips: "Cụm gợi ý: 'Would you like to…?', 'Let's meet at…', 'We can practice…', 'Best wishes / See you soon'.",
-          sampleAnswer: "Hi Minh,\nWould you like to study English with me this Saturday morning? Let's meet at the university library at 8:30. We can practice Listening and Reading together for the exam. See you soon!\nDai"
-        },
-        {
-          id: "W-P7-1",
-          title: "[MẪU] Part 7 — Viết đoạn văn / Kể chuyện ngắn",
-          part: "Đoạn văn",
-          minWords: 35,
-          maxWords: 80,
-          prompt: "Write a short paragraph (35 words or more) describing your daily English study routine and how you prepare for the final test.",
-          checklist: [
-            "Sử dụng đúng thì hiện tại đơn cho thói quen hằng ngày",
-            "Có ít nhất 2 hoạt động ôn tập cụ thể (nghe, đọc, từ vựng, viết...)",
-            "Có từ nối (First, Then, After that, Finally / Because...)",
-            "Đạt tối thiểu 35 từ, kiểm tra chính tả và dấu câu"
-          ],
-          tips: "Nên viết 4–6 câu ngắn rõ ý, tránh câu quá dài dễ sai ngữ pháp.",
-          sampleAnswer: "Every evening, I spend about forty minutes studying English after dinner. First, I review twenty new words and listen to a short KET recording to improve my ears. Then, I do one Reading exercise and check my mistakes carefully. Finally, I write a short email on weekends. This routine helps me feel much more confident before the test."
-        }
-      ]
-    };
+    // =========================================================================
+    // 1. VERIFIED MUN ENGLISH KET 5-7 VIDEO DATA (12 TESTS, EXACT TIMESTAMPS)
+    // =========================================================================
+    const YT_TESTS = [
+      { id: "ket5t1", group: "KET 5", title: "KET 5 — Test 1", ytId: "yfKDs7im3z8", length: "26:48", chapters: [["P1", 0], ["P2", 267], ["P3", 443], ["P4", 671], ["P5", 876], ["Đáp án & Script", 1097]] },
+      { id: "ket5t2", group: "KET 5", title: "KET 5 — Test 2", ytId: "gawMhs1nYb0", length: "26:02", chapters: [["P1", 0], ["P2", 276], ["P3", 467], ["P4", 667], ["P5", 861], ["Đáp án & Script", 1084]] },
+      { id: "ket5t3", group: "KET 5", title: "KET 5 — Test 3", ytId: "df8gqnutSRI", length: "26:42", chapters: [["P1", 0], ["P2", 307], ["P3", 488], ["P4", 702], ["P5", 880], ["Đáp án & Script", 1094]] },
+      { id: "ket5t4", group: "KET 5", title: "KET 5 — Test 4", ytId: "7nnlWZIWElM", length: "25:58", chapters: [["P1", 0], ["P2", 311], ["P3", 494], ["P4", 694], ["P5", 881], ["Đáp án & Script", 1082]] },
+      { id: "ket6t1", group: "KET 6", title: "KET 6 — Test 1", ytId: "tE5ihjLrh_U", length: "25:49", chapters: [["P1", 0], ["P2", 301], ["P3", 473], ["P4", 702], ["P5", 899], ["Đáp án & Script", 1071]] },
+      { id: "ket6t2", group: "KET 6", title: "KET 6 — Test 2", ytId: "DkwDyhNRUFQ", length: "28:01", chapters: [["P1", 0], ["P2", 356], ["P3", 534], ["P4", 774], ["P5", 986], ["Đáp án & Script", 1174]] },
+      { id: "ket6t3", group: "KET 6", title: "KET 6 — Test 3", ytId: "BKUXk40X288", length: "26:04", chapters: [["P1", 0], ["P2", 293], ["P3", 476], ["P4", 696], ["P5", 880], ["Đáp án & Script", 1090]] },
+      { id: "ket6t4", group: "KET 6", title: "KET 6 — Test 4", ytId: "QV3kq-iPGu0", length: "27:27", chapters: [["P1", 0], ["P2", 306], ["P3", 464], ["P4", 659], ["P5", 860], ["Đáp án & Script", 1071]] },
+      { id: "ket7t1", group: "KET 7", title: "KET 7 — Test 1", ytId: "AlrHio-ATNg", length: "25:48", chapters: [["P1", 0], ["P2", 280], ["P3", 466], ["P4", 679], ["P5", 892], ["Đáp án & Script", 1060]] },
+      { id: "ket7t2", group: "KET 7", title: "KET 7 — Test 2", ytId: "PA_rGxrgImI", length: "24:58", chapters: [["P1", 0], ["P2", 271], ["P3", 446], ["P4", 661], ["P5", 840], ["Đáp án & Script", 1046]] },
+      { id: "ket7t3", group: "KET 7", title: "KET 7 — Test 3", ytId: "zT6L0YukxXE", length: "25:14", chapters: [["P1", 0], ["P2", 287], ["P3", 489], ["P4", 702], ["P5", 888], ["Đáp án & Script", 1069]] },
+      { id: "ket7t4", group: "KET 7", title: "KET 7 — Test 4", ytId: "uYgV8jhSuaw", length: "26:23", chapters: [["P1", 0], ["P2", 300], ["P3", 517], ["P4", 734], ["P5", 913], ["Đáp án & Script", 1111]] }
+    ];
 
-    /* =====================================================================
-       STATE & STORAGE
-       ===================================================================== */
-    const STORAGE_KEYS = {
-      data: "tacb1_exam_data_v1",
-      progress: "tacb1_progress_v1",
-      wrong: "tacb1_wrong_ids_v1",
-      flagged: "tacb1_flagged_ids_v1",
-      history: "tacb1_history_v1",
-      drafts: "tacb1_writing_drafts_v1",
-      checks: "tacb1_writing_checks_v1",
-      ytOverrides: "tacb1_yt_overrides_v1",
-      theme: "tacb1_theme_v1",
-      prefs: "tacb1_prefs_v1",
-      noticeHidden: "tacb1_notice_hidden_v1"
-    };
+    // =========================================================================
+    // 2. BUILT-IN TTS MINI LISTENING EXERCISES (ORIGINAL, AUTO-GRADED)
+    // =========================================================================
+    const TTS_SETS = [
+      {
+        id: "tts1",
+        title: "Bài nghe mẫu 1 — Đặt vé tàu & Thông báo ga",
+        script: "Good morning, passengers. This is a station announcement for the train to Oxford. The 9:15 train from platform 4 is delayed by twenty minutes because of heavy rain. Passengers travelling to Oxford should wait in the main waiting room next to the coffee shop. Thank you for waiting, and please keep your tickets ready. The train will now leave at 9:35 from platform 6 instead of platform 4.",
+        questions: [
+          { q: "1. Where is the train going?", opts: ["London", "Oxford", "Cambridge"], ans: 1, exp: "Thông báo nói rõ: 'for the train to Oxford'." },
+          { q: "2. What time will the train leave now?", opts: ["9:15", "9:20", "9:35"], ans: 2, exp: "Tàu trễ 20 phút nên rời bến lúc 9:35 ('now leave at 9:35')." },
+          { q: "3. Which platform should passengers go to?", opts: ["Platform 4", "Platform 6", "Platform 2"], ans: 1, exp: "Đổi sân ga sang số 6 ('from platform 6 instead of platform 4')." }
+        ]
+      },
+      {
+        id: "tts2",
+        title: "Bài nghe mẫu 2 — Hội thoại cuối tuần (Mua sắm & Quán ăn)",
+        script: "Hi Anna, it's Ben. I'm calling about our plan for Saturday. The cinema is closed for cleaning this weekend, so we can't watch the new comedy film. Instead, how about going to the new Italian pizza restaurant near the central park? It opens at twelve thirty. If you agree, let's meet outside the bookstore at twelve o'clock so we can walk there together. Oh, and don't forget to bring the umbrella because the weather forecast says it might rain in the afternoon.",
+        questions: [
+          { q: "1. Why can't they go to the cinema?", opts: ["It is too expensive", "It is closed for cleaning", "There are no tickets left"], ans: 1, exp: "Ben nói: 'The cinema is closed for cleaning this weekend'." },
+          { q: "2. Where will they meet?", opts: ["Inside the pizza restaurant", "At the central park", "Outside the bookstore"], ans: 2, exp: "Điểm hẹn là bên ngoài hiệu sách lúc 12 giờ ('outside the bookstore at twelve o'clock')." },
+          { q: "3. What should Anna bring?", opts: ["An umbrella", "A camera", "A map"], ans: 0, exp: "Thời tiết chiều có thể mưa nên Ben dặn mang ô ('bring the umbrella')." }
+        ]
+      }
+    ];
 
-    function loadJSON(key, fallback) {
+    // =========================================================================
+    // 3. BUILT-IN READING QUESTION BANK (36 ORIGINAL KET A2 QUESTIONS)
+    // =========================================================================
+    const BUILTIN_READING = [
+      // --- PART 1: Notices & Short Messages (10) ---
+      { num: 1, part: "Part 1", type: "sign", passage: "CITY LIBRARY\nQuiet zone upstairs.\nPlease turn off mobile phone sounds before entering.", question: "What should visitors do before going upstairs?", options: ["Leave phones at the desk", "Turn off their phone sound", "Stop reading books"], answer: 1, exp: "'Turn off mobile phone sounds' = tắt âm thanh điện thoại (không yêu cầu gửi lại máy)." },
+      { num: 2, part: "Part 1", type: "sign", passage: "SALE: ALL WINTER JACKETS\n50% OFF — THIS WEEKEND ONLY!\nNo refunds on sale items.", question: "What is true about the winter jackets?", options: ["They are half price this Saturday and Sunday", "You can return them for cash next week", "They will be cheaper next month"], answer: 0, exp: "'50% off — this weekend only' = giảm một nửa giá trong cuối tuần này; 'no refunds' = không hoàn tiền." },
+      { num: 3, part: "Part 1", type: "sign", passage: "Hi Minh,\nI missed the 4 o'clock bus. I'm taking the next one at 4:25, so I'll arrive at the café at 4:45. Order me an iced tea!\n— Lan", question: "When will Lan get to the café?", options: ["At 4:00", "At 4:25", "At 4:45"], answer: 2, exp: "Lan bắt chuyến 4:25 và viết rõ sẽ đến quán lúc 4:45 ('I'll arrive at the café at 4:45')." },
+      { num: 4, part: "Part 1", type: "sign", passage: "SWIMMING POOL NOTICE\nChildren under 10 must swim with an adult.", question: "Who can swim alone?", options: ["Children aged 8", "Teenagers aged 14", "All young children"], answer: 1, exp: "Trẻ dưới 10 tuổi phải bơi cùng người lớn; thanh thiếu niên 14 tuổi được bơi một mình." },
+      { num: 5, part: "Part 1", type: "sign", passage: "STATION CAR PARK\nFree for the first 30 minutes.\n£2 per hour after that.", question: "How much do you pay to park for 25 minutes?", options: ["Nothing", "£2", "£1"], answer: 0, exp: "30 phút đầu miễn phí ('Free for the first 30 minutes') → 25 phút không tốn tiền." },
+      { num: 6, part: "Part 1", type: "sign", passage: "PLEASE DO NOT FEED THE DUCKS.\nBread makes them sick.", question: "Why shouldn't people give bread to the ducks?", options: ["The ducks don't like bread", "It is bad for the ducks' health", "The park sells duck food"], answer: 1, exp: "'Bread makes them sick' nghĩa là bánh mì làm vịt bị ốm (có hại cho sức khỏe)." },
+      { num: 7, part: "Part 1", type: "sign", passage: "Email from: Mr. Carter\nStudents: Don't forget to bring your lab goggles for Friday's science lesson. No goggles = no experiment!", question: "What happens if a student forgets their goggles?", options: ["They must go home", "They cannot do the experiment", "They can borrow them from Mr. Carter"], answer: 1, exp: "'No goggles = no experiment!' = không có kính bảo hộ thì không được làm thí nghiệm." },
+      { num: 8, part: "Part 1", type: "sign", passage: "FRESH BAKERY\nClosed on Mondays.\nTue–Sun: 6:30 a.m. – 7:00 p.m.", question: "When is the bakery closed?", options: ["Every Sunday", "Every Monday", "After 6:30 p.m."], answer: 1, exp: "Biển báo ghi rõ 'Closed on Mondays' (đóng cửa vào các ngày thứ Hai)." },
+      { num: 9, part: "Part 1", type: "sign", passage: "NOTICE: Lift out of order.\nPlease use the stairs on the left.", question: "What should people do?", options: ["Wait for the lift", "Take the stairs on the left", "Leave the building"], answer: 1, exp: "'Lift out of order' = thang máy hỏng, hãy đi cầu thang bên trái." },
+      { num: 10, part: "Part 1", type: "sign", passage: "Text from Mom:\nDinner is in the oven. Please turn it off after 15 minutes and don't forget to wash your hands!", question: "What does Mom ask her child to do first?", options: ["Cook a new meal", "Turn off the oven after 15 minutes", "Clean the whole kitchen"], answer: 1, exp: "Mẹ dặn tắt lò sau 15 phút ('turn it off after 15 minutes')." },
+
+      // --- PART 2: Reading Comprehension (10) ---
+      { num: 11, part: "Part 2", type: "passage", passage: "My name is Linh and I love cycling to school every morning. It only takes fifteen minutes from my house to the school gate. On rainy days, however, my father drives me in his car so my books stay dry. After school on Thursdays, I always go to the English club with my best friend, Hoa. We play word games and practise speaking together for an hour.", question: "How long does it take Linh to cycle to school?", options: ["10 minutes", "15 minutes", "30 minutes"], answer: 1, exp: "Đoạn văn nêu rõ: 'It only takes fifteen minutes'." },
+      { num: 12, part: "Part 2", type: "passage", passage: "My name is Linh and I love cycling to school every morning. It only takes fifteen minutes from my house to the school gate. On rainy days, however, my father drives me in his car so my books stay dry. After school on Thursdays, I always go to the English club with my best friend, Hoa. We play word games and practise speaking together for an hour.", question: "How does Linh get to school when it rains?", options: ["By bus", "By bicycle", "By car with her father"], answer: 2, exp: "'On rainy days, however, my father drives me in his car'." },
+      { num: 13, part: "Part 2", type: "passage", passage: "My name is Linh and I love cycling to school every morning. It only takes fifteen minutes from my house to the school gate. On rainy days, however, my father drives me in his car so my books stay dry. After school on Thursdays, I always go to the English club with my best friend, Hoa. We play word games and practise speaking together for an hour.", question: "When does Linh go to the English club?", options: ["Every morning", "On Thursdays after school", "On weekends"], answer: 1, exp: "'After school on Thursdays, I always go to the English club'." },
+      { num: 14, part: "Part 2", type: "passage", passage: "GREEN HILL MUSEUM\nOpened in 1998, Green Hill Museum is one of the most popular places for families in town. The museum has three floors: local history on the first floor, old machines on the second, and a bright art gallery on the top floor. Entry is free for students with a school ID card, while adults pay £8. The museum shop sells postcards, posters, and small wooden toys.", question: "What can visitors see on the second floor?", options: ["Local history", "Old machines", "An art gallery"], answer: 1, exp: "Tầng 1: lịch sử địa phương; tầng 2: máy móc cũ ('old machines on the second'); tầng 3: phòng tranh." },
+      { num: 15, part: "Part 2", type: "passage", passage: "GREEN HILL MUSEUM\nOpened in 1998, Green Hill Museum is one of the most popular places for families in town. The museum has three floors: local history on the first floor, old machines on the second, and a bright art gallery on the top floor. Entry is free for students with a school ID card, while adults pay £8. The museum shop sells postcards, posters, and small wooden toys.", question: "How do students get in for free?", options: ["By visiting on Mondays", "By showing a school ID card", "By buying a postcard"], answer: 1, exp: "'Entry is free for students with a school ID card'." },
+      { num: 16, part: "Part 2", type: "passage", passage: "Three students talk about learning languages:\n• Nam: I like watching short videos with English subtitles every night because I learn new phrases naturally.\n• Mai: I keep a small notebook in my bag and write down ten words every day before breakfast.\n• Quan: Speaking is my favourite part, so I practise talking with an online language partner twice a week.", question: "Who practises with another person online?", options: ["Nam", "Mai", "Quan"], answer: 2, exp: "Quan nói: 'I practise talking with an online language partner twice a week'." },
+      { num: 17, part: "Part 2", type: "passage", passage: "Three students talk about learning languages:\n• Nam: I like watching short videos with English subtitles every night because I learn new phrases naturally.\n• Mai: I keep a small notebook in my bag and write down ten words every day before breakfast.\n• Quan: Speaking is my favourite part, so I practise talking with an online language partner twice a week.", question: "Who writes new words in a notebook?", options: ["Nam", "Mai", "Quan"], answer: 1, exp: "Mai ghi 10 từ mới vào sổ tay mỗi ngày trước bữa sáng." },
+      { num: 18, part: "Part 2", type: "passage", passage: "Three students talk about learning languages:\n• Nam: I like watching short videos with English subtitles every night because I learn new phrases naturally.\n• Mai: I keep a small notebook in my bag and write down ten words every day before breakfast.\n• Quan: Speaking is my favourite part, so I practise talking with an online language partner twice a week.", question: "When does Nam watch videos?", options: ["Before breakfast", "Every night", "Twice a week"], answer: 1, exp: "Nam xem video ngắn có phụ đề tiếng Anh mỗi tối ('every night')." },
+      { num: 19, part: "Part 2", type: "passage", passage: "Last summer, Tom and his cousin visited a small fishing village by the sea. They stayed in a wooden cabin near the beach for five nights. Every morning they woke up early to watch the boats return with fresh fish. Tom tried surfing for the first time on day three; he fell into the water many times, but by the end of the afternoon he could stand on the board for a few seconds.", question: "Where did Tom stay during the holiday?", options: ["In a big hotel", "In a wooden cabin", "On a fishing boat"], answer: 1, exp: "'They stayed in a wooden cabin near the beach'." },
+      { num: 20, part: "Part 2", type: "passage", passage: "Last summer, Tom and his cousin visited a small fishing village by the sea. They stayed in a wooden cabin near the beach for five nights. Every morning they woke up early to watch the boats return with fresh fish. Tom tried surfing for the first time on day three; he fell into the water many times, but by the end of the afternoon he could stand on the board for a few seconds.", question: "What happened when Tom tried surfing?", options: ["He became an expert immediately", "He stopped after ten minutes", "He fell in often but finally stood briefly"], answer: 2, exp: "Tom ngã nhiều lần nhưng cuối buổi đã đứng được trên ván vài giây." },
+
+      // --- PART 3: Grammar & Vocab Multiple Choice (10) ---
+      { num: 21, part: "Part 3", type: "mcq", question: "My brother usually _____ to university by motorbike, but today he is walking.", options: ["go", "goes", "going"], answer: 1, exp: "Thì hiện tại đơn với chủ ngữ số ít 'My brother' và dấu hiệu 'usually' → thêm -es: 'goes'." },
+      { num: 22, part: "Part 3", type: "mcq", question: "We haven't got _____ milk left in the fridge. Can you buy some?", options: ["any", "some", "many"], answer: 0, exp: "Câu phủ định ('haven't got') với danh từ không đếm được ('milk') dùng 'any'." },
+      { num: 23, part: "Part 3", type: "mcq", question: "This laptop is much _____ than my old one.", options: ["fast", "faster", "fastest"], answer: 1, exp: "Cấu trúc so sánh hơn có 'than' → tính từ ngắn thêm -er: 'faster'." },
+      { num: 24, part: "Part 3", type: "mcq", question: "David _____ his keys yesterday, so he couldn't open the door.", options: ["loses", "lost", "has lost"], answer: 1, exp: "Có mốc thời gian quá khứ rõ ràng 'yesterday' → dùng thì quá khứ đơn: 'lost'." },
+      { num: 25, part: "Part 3", type: "mcq", question: "I'm interested _____ learning how to repair electronic circuits.", options: ["on", "at", "in"], answer: 2, exp: "Cấu trúc cố định: 'be interested in + V-ing/N' (hứng thú với việc gì)." },
+      { num: 26, part: "Part 3", type: "mcq", question: "Sarah is the _____ student in our English class.", options: ["cleverer", "most clever", "cleverest"], answer: 2, exp: "So sánh nhất với 'the ... in our class': 'cleverest' (dạng chuẩn thông dụng nhất ở mức A2)." },
+      { num: 27, part: "Part 3", type: "mcq", question: "Could you please _____ me your dictionary for five minutes?", options: ["lend", "borrow", "spend"], answer: 0, exp: "'lend someone something' = cho ai mượn gì; ngược lại 'borrow something from someone' = mượn từ ai." },
+      { num: 28, part: "Part 3", type: "mcq", question: "It started to rain _____ we were waiting at the bus stop.", options: ["during", "while", "until"], answer: 1, exp: "Trước mệnh đề có chủ ngữ + động từ quá khứ tiếp diễn ('we were waiting') dùng liên từ 'while'." },
+      { num: 29, part: "Part 3", type: "mcq", question: "You _____ wear a helmet when you ride a motorbike in Vietnam. It's the law.", options: ["must", "might", "could"], answer: 0, exp: "'It's the law' (quy định bắt buộc của pháp luật) → dùng 'must'." },
+      { num: 30, part: "Part 3", type: "mcq", question: "Look at those dark clouds! It _____ rain very soon.", options: ["is going to", "will be", "goes to"], answer: 0, exp: "Dự đoán tương lai có dấu hiệu rõ ràng trước mắt ('dark clouds') → dùng 'be going to'." },
+
+      // --- PART 4: Open Cloze (1 word) (6) ---
+      { num: 31, part: "Part 4", type: "input", passage: "Dear Alex,\nThanks (31) _____ your email! I am happy to hear about your new job.", question: "Điền đúng 1 từ còn thiếu vào chỗ trống (31):", accepted: ["for"], exp: "'Thanks for + N/V-ing' = cảm ơn vì điều gì." },
+      { num: 32, part: "Part 4", type: "input", passage: "Last Saturday, I went to the cinema (32) _____ my friends from college.", question: "Điền đúng 1 từ còn thiếu vào chỗ trống (32):", accepted: ["with"], exp: "'go somewhere with someone' = đi đâu cùng ai." },
+      { num: 33, part: "Part 4", type: "input", passage: "There (33) _____ a lot of people at the music festival last night.", question: "Điền đúng 1 từ còn thiếu vào chỗ trống (33):", accepted: ["were"], exp: "Danh từ số nhiều 'people' + thời gian quá khứ 'last night' → 'were'." },
+      { num: 34, part: "Part 4", type: "input", passage: "I don't have (34) _____ time today, so let's meet tomorrow morning.", question: "Điền đúng 1 từ còn thiếu vào chỗ trống (34):", accepted: ["much", "enough", "any"], exp: "Trước danh từ không đếm được 'time' trong câu phủ định có thể dùng 'much', 'enough' hoặc 'any'." },
+      { num: 35, part: "Part 4", type: "input", passage: "What time (35) _____ the train leave tomorrow?", question: "Điền đúng 1 từ còn thiếu vào chỗ trống (35):", accepted: ["does", "will"], exp: "Lịch trình tàu xe cố định dùng hiện tại đơn 'does'; cũng có thể dùng 'will'." },
+      { num: 36, part: "Part 4", type: "input", passage: "She has lived in Hai Phong (36) _____ 2020.", question: "Điền đúng 1 từ còn thiếu vào chỗ trống (36):", accepted: ["since"], exp: "Trước mốc thời gian cụ thể ('2020') trong thì hiện tại hoàn thành dùng 'since'." }
+    ];
+
+    // =========================================================================
+    // 4. WRITING LAB DATA (PROMPTS, REWRITE, CLOZE EMAILS, SPELLING)
+    // =========================================================================
+    const WRITING_PROMPTS = [
+      {
+        id: "w1",
+        type: "Email (25–35 từ)",
+        title: "Mời bạn đi xem phim cuối tuần",
+        prompt: "Read this note from your friend Ben:\n\"I have no plans for Saturday evening. Would you like to do something together?\"\n\nWrite an email to Ben. Include:\n• Suggest watching a film at the cinema\n• Say what time to meet\n• Ask him to bring snacks or money",
+        minW: 25, maxW: 45,
+        checklist: ["Có lời chào & kết thư (Hi Ben / See you)", "Gợi ý đi xem phim (cinema / film)", "Nêu giờ gặp cụ thể", "Nhắc mang đồ ăn vặt hoặc tiền", "Đúng ngữ pháp, đủ 25–40 từ"],
+        phrases: ["Hi Ben,", "Would you like to go to...", "Let's meet at...", "Can you bring...?", "See you soon!"],
+        sample: "Hi Ben,\nI'd love to hang out! Let's go to the cinema on Saturday evening to watch a new action film. We can meet outside at 6:30 p.m. Could you bring some snacks?\nBest,\nDai"
+      },
+      {
+        id: "w2",
+        type: "Email (25–35 từ)",
+        title: "Mượn sách / vở ôn thi",
+        prompt: "You missed yesterday's English lesson because you were sick. Write an email to your classmate, Hoa:\n• Explain why you didn't come to class\n• Ask to borrow her notebook\n• Say when you will give it back",
+        minW: 25, maxW: 45,
+        checklist: ["Giải thích lý do nghỉ học", "Hỏi mượn vở của Hoa", "Nêu thời điểm trả lại vở", "Lời chào & cảm ơn lịch sự", "Độ dài 25–40 từ"],
+        phrases: ["Hi Hoa,", "I'm sorry I missed class because...", "Could I borrow your notebook?", "I'll give it back on...", "Thanks a lot!"],
+        sample: "Hi Hoa,\nI couldn't come to class yesterday because I had a bad cold. Could I borrow your English notebook to copy the notes? I'll return it to you on Friday morning.\nThanks,\nDai"
+      },
+      {
+        id: "w3",
+        type: "Email (25–35 từ)",
+        title: "Cảm ơn sau bữa tiệc sinh nhật",
+        prompt: "You went to your friend Minh's birthday party last night. Write an email to Minh:\n• Thank him for the party\n• Say what you enjoyed most\n• Invite him to play badminton next week",
+        minW: 25, maxW: 45,
+        checklist: ["Cảm ơn vì bữa tiệc", "Nói điều thích nhất (đồ ăn, âm nhạc, trò chơi...)", "Mời chơi cầu lông tuần sau", "Giọng văn thân thiện", "Độ dài 25–40 từ"],
+        phrases: ["Dear Minh,", "Thank you for inviting me to...", "My favourite part was...", "Would you like to play... next week?", "Write back soon,"],
+        sample: "Hi Minh,\nThanks so much for inviting me to your birthday party last night! I really loved the chocolate cake and the music. Are you free to play badminton next Wednesday afternoon?\nCheers,\nDai"
+      },
+      {
+        id: "w4",
+        type: "Email (25–35 từ)",
+        title: "Báo để quên đồ",
+        prompt: "You left your jacket at your friend Tom's house yesterday. Write an email to Tom:\n• Describe the jacket (colour/size)\n• Ask if he found it\n• Say when you can pick it up",
+        minW: 25, maxW: 45,
+        checklist: ["Mô tả màu sắc/đặc điểm áo khoác", "Hỏi Tom có thấy áo không", "Nêu thời gian ghé lấy", "Câu cú rõ ràng, tự nhiên", "Độ dài 25–40 từ"],
+        phrases: ["Hi Tom,", "I think I left my ... at your house.", "It is blue and...", "Did you find it?", "I can come and pick it up on..."],
+        sample: "Hi Tom,\nI think I left my blue jacket on your sofa yesterday. Did you see it? If you have it, I can drop by your house after school tomorrow at 5 p.m. to pick it up.\nThanks,\nDai"
+      },
+      {
+        id: "w5",
+        type: "Email (25–35 từ)",
+        title: "Thay đổi lịch hẹn",
+        prompt: "You planned to study at the library with Lan at 2 p.m. today, but you will be late. Write an email to Lan:\n• Apologise for being late\n• Explain why you are late\n• Say what time you will arrive",
+        minW: 25, maxW: 45,
+        checklist: ["Xin lỗi vì đến muộn", "Giải thích lý do cụ thể", "Nêu giờ sẽ tới thư viện", "Lịch sự, súc tích", "Độ dài 25–40 từ"],
+        phrases: ["Hi Lan,", "I'm really sorry, but...", "I missed the bus / My bike broke down.", "I'll arrive at...", "Please wait for me!"],
+        sample: "Hi Lan,\nI'm really sorry, but I'll be late today because the bus broke down on my way here. Please start studying without me—I should arrive at the library by 2:30 p.m.\nSee you soon,\nDai"
+      },
+      {
+        id: "w6",
+        type: "Story / Short Paragraph (35+ từ)",
+        title: "Kể lại một ngày cuối tuần đáng nhớ",
+        prompt: "Write a short story (35–55 words) about a fun weekend trip:\n• Picture 1: Packing bags and leaving home in the morning\n• Picture 2: Having a picnic by the lake and taking photos\n• Picture 3: Going home tired but happy in the evening",
+        minW: 35, maxW: 65,
+        checklist: ["Dùng thì quá khứ đơn nhất quán (went, packed, took, felt)", "Kể đủ cả 3 giai đoạn (Sáng - Trưa - Tối)", "Có từ nối thời gian (In the morning, Then, Finally)", "Đủ tối thiểu 35 từ"],
+        phrases: ["Last Sunday,", "In the morning, they packed...", "When they arrived,", "They took lots of photos...", "Finally, in the evening,"],
+        sample: "Last Sunday, Nam and his friends packed their bags and left home early in the morning. When they arrived at the lake, they enjoyed a lovely picnic and took lots of funny photos together. Finally, they rode home in the evening. Everyone felt tired, yet very happy."
+      }
+    ];
+
+    const REWRITE_TASKS = [
+      { id: "r1", type: "Sắp xếp câu", prompt: "every / gets up / at / 6:30 / Nam / morning / .", accepted: ["Nam gets up at 6:30 every morning."], hint: "Chủ ngữ + trạng từ/động từ + giờ + thời gian.", exp: "Trật tự chuẩn thì hiện tại đơn: Nam gets up at 6:30 every morning." },
+      { id: "r2", type: "Sắp xếp câu", prompt: "did / yesterday / Where / go / you / ?", accepted: ["Where did you go yesterday?"], hint: "Từ để hỏi + trợ động từ quá khứ + S + V nguyên thể + thời gian.", exp: "Where did you go yesterday?" },
+      { id: "r3", type: "Sắp xếp câu", prompt: "is / than / bicycle / My / faster / yours / .", accepted: ["My bicycle is faster than yours."], hint: "So sánh hơn với 'faster than'.", exp: "My bicycle is faster than yours." },
+      { id: "r4", type: "Viết lại câu", prompt: "Viết lại dùng 'like': My sister enjoys listening to music.", accepted: ["My sister likes listening to music.", "My sister likes to listen to music."], hint: "enjoy + V-ing = like + V-ing / to V", exp: "My sister likes listening to music." },
+      { id: "r5", type: "Viết lại câu", prompt: "Viết lại dùng 'Why don't': Let's go swimming this afternoon.", accepted: ["Why don't we go swimming this afternoon?"], hint: "Let's + V = Why don't we + V?", exp: "Why don't we go swimming this afternoon?" },
+      { id: "r6", type: "Viết lại câu", prompt: "Viết lại dùng 'cheaper': That shirt is more expensive than this one.", accepted: ["This shirt is cheaper than that one.", "This one is cheaper than that shirt."], hint: "Đảo hai vật và đổi tính từ sang 'cheaper'.", exp: "This shirt is cheaper than that one." },
+      { id: "r7", type: "Viết lại câu", prompt: "Viết lại dùng 'has got': There are two bedrooms in our flat.", accepted: ["Our flat has got two bedrooms."], hint: "There are X in Y = Y has got X.", exp: "Our flat has got two bedrooms." },
+      { id: "r8", type: "Viết lại câu", prompt: "Viết lại dùng 'how much': What is the price of this ticket?", accepted: ["How much is this ticket?", "How much does this ticket cost?"], hint: "What is the price of X? = How much is X?", exp: "How much is this ticket?" },
+      { id: "r9", type: "Sắp xếp câu", prompt: "never / been / have / Japan / to / I / .", accepted: ["I have never been to Japan."], hint: "S + have + never + been to + nơi chốn.", exp: "I have never been to Japan." },
+      { id: "r10", type: "Viết lại câu", prompt: "Viết lại dùng 'walk': He goes to school on foot every day.", accepted: ["He walks to school every day."], hint: "go on foot = walk", exp: "He walks to school every day." },
+      { id: "r11", type: "Sắp xếp câu", prompt: "weather / tomorrow / What / be / will / the / like / ?", accepted: ["What will the weather be like tomorrow?"], hint: "Cấu trúc hỏi thời tiết tương lai: What will the weather be like...?", exp: "What will the weather be like tomorrow?" },
+      { id: "r12", type: "Viết lại câu", prompt: "Viết lại dùng 'takes': I spend 20 minutes cycling to college.", accepted: ["It takes me 20 minutes to cycle to college."], hint: "S + spend + thời gian + V-ing = It takes + O + thời gian + to V.", exp: "It takes me 20 minutes to cycle to college." }
+    ];
+
+    const CLOZE_EMAILS = [
+      {
+        id: "c1",
+        title: "Email 1 — Kế hoạch sinh nhật cuối tuần",
+        template: "Hi Sam,\nThank you {{0}} your postcard! It arrived yesterday. Next Sunday is my birthday, {{1}} I'm having a small dinner party at home. Would you {{2}} to come? It starts {{3}} 6:30 p.m. Please tell me if you can make {{4}}.\nBest wishes,\nPeter",
+        blanks: [["for"], ["so", "and"], ["like"], ["at"], ["it"]],
+        exp: "(0) Thank you for · (1) so/and · (2) Would you like · (3) at + giờ · (4) make it = tới được."
+      },
+      {
+        id: "c2",
+        title: "Email 2 — Kỳ nghỉ hè ở Đà Nẵng",
+        template: "Dear Emma,\nWe {{0}} having a wonderful time in Da Nang. Yesterday we went {{1}} the beach and swam in the sea. The weather is much hotter {{2}} back home. Tomorrow my family is going {{3}} visit Ba Na Hills. I bought a small gift for {{4}}!\nLove,\nLinh",
+        blanks: [["are"], ["to"], ["than"], ["to"], ["you"]],
+        exp: "(0) are (thì HTTD) · (1) go to the beach · (2) so sánh hơn 'hotter than' · (3) be going to + V · (4) for you."
+      },
+      {
+        id: "c3",
+        title: "Email 3 — Hỏi đường tới câu lạc bộ Tiếng Anh",
+        template: "Hello Quang,\nI want to join the English club {{0}} Friday afternoon. How {{1}} I get to Room 204 from the main gate? Do I need to bring {{2}} notebook and a pen? Also, what time {{3}} the club finish? Thanks very {{4}} for your help!\nSee you soon,\nMai",
+        blanks: [["on"], ["can", "do"], ["a"], ["does"], ["much"]],
+        exp: "(0) on + thứ · (1) How can/do I get to · (2) a notebook (số ít) · (3) does (câu hỏi HTĐ) · (4) very much."
+      }
+    ];
+
+    const SPELLING_TASKS = [
+      { id: "s1", clue: "Phương tiện 2 bánh có động cơ (m _ t _ r _ i _ e)", answer: ["motorbike"], meaning: "xe máy" },
+      { id: "s2", clue: "Quyển từ điển để tra nghĩa từ (d _ c _ i _ n _ r _)", answer: ["dictionary"], meaning: "từ điển" },
+      { id: "s3", clue: "Bữa ăn sáng mỗi ngày (b _ e _ k _ a _ t)", answer: ["breakfast"], meaning: "bữa sáng" },
+      { id: "s4", clue: "Nơi bạn mượn sách miễn phí (l _ b _ a _ y)", answer: ["library"], meaning: "thư viện" },
+      { id: "s5", clue: "Tháng thứ hai trong năm (F _ b _ u _ r _)", answer: ["february"], meaning: "tháng Hai" },
+      { id: "s6", clue: "Thứ tư trong tuần (W _ d _ e _ d _ y)", answer: ["wednesday"], meaning: "thứ Tư" },
+      { id: "s7", clue: "Loại quả/rau màu đỏ hay dùng nấu canh, làm salad (t _ m _ t _)", answer: ["tomato"], meaning: "cà chua" },
+      { id: "s8", clue: "Vận động viên bóng đá / cầu thủ (f _ o _ b _ l _ e _)", answer: ["footballer"], meaning: "cầu thủ bóng đá" },
+      { id: "s9", clue: "Tính từ nghĩa là 'thú vị' (i _ t _ r _ s _ i _ g)", answer: ["interesting"], meaning: "thú vị" },
+      { id: "s10", clue: "Sân bay (a _ r _ o _ t)", answer: ["airport"], meaning: "sân bay" }
+    ];
+
+    // =========================================================================
+    // 5. STATE MANAGEMENT (LOCALSTORAGE SAFE, NO API KEYS)
+    // =========================================================================
+    const STORE_KEY = "ket_study_hub_v2";
+    const defaultState = () => ({
+      theme: "light",
+      listenDone: {},      // { ket5t1: true }
+      listenSheets: {},    // { ket5t1: { 1: "A", ... } }
+      listenKeys: {},      // { ket5t1: { 1: "A", ... } }
+      listenNotes: {},     // { ket5t1: "..." }
+      ttsAnswers: {},      // { "tts1_0": 1 }
+      readAnswers: {},     // { qId: value }
+      readFlags: {},       // { qId: true }
+      readSubmitted: false,
+      customQuestions: [], // Imported 160 R&W questions
+      activeBank: "builtin", // "builtin" | "custom"
+      writeDrafts: {},     // { w1: "text..." }
+      writeChecks: {},     // { w1: [true, false...] }
+      rewriteAnswers: {},  // { r1: "..." }
+      clozeAnswers: {},    // { "c1_0": "..." }
+      spellingAnswers: {}, // { s1: "..." }
+      history: []          // [{ time, section, score, note }]
+    });
+
+    function loadState() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
-      } catch {
-        return fallback;
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultState();
+        return Object.assign(defaultState(), JSON.parse(raw));
+      } catch (e) {
+        return defaultState();
       }
     }
 
-    function saveJSON(key, val) {
-      try { localStorage.setItem(key, JSON.stringify(val)); } catch {}
+    function saveState() {
+      try {
+        localStorage.setItem(STORE_KEY, JSON.stringify(state));
+      } catch (e) {
+        // Ignore storage quota / sandbox restriction errors
+      }
+      updateDashboard();
     }
 
-    let examData = loadJSON(STORAGE_KEYS.data, null) || structuredCloneSafe(DEFAULT_EXAM_DATA);
-    let progressStats = loadJSON(STORAGE_KEYS.progress, { answered: {} }); // id -> { correct: bool, at }
-    let wrongIds = new Set(loadJSON(STORAGE_KEYS.wrong, []));
-    let flaggedIds = new Set(loadJSON(STORAGE_KEYS.flagged, []));
-    let historyLog = loadJSON(STORAGE_KEYS.history, []);
-    let writingDrafts = loadJSON(STORAGE_KEYS.drafts, {});
-    let writingChecks = loadJSON(STORAGE_KEYS.checks, {});
-    let ytOverrides = loadJSON(STORAGE_KEYS.ytOverrides, {});
-    let prefs = loadJSON(STORAGE_KEYS.prefs, {
-      mode: "instant",
-      timerMin: 25,
-      shuffleQ: false,
-      shuffleOpt: false
-    });
-
-    function structuredCloneSafe(obj) {
-      return JSON.parse(JSON.stringify(obj));
-    }
-
-    // Active runtime state
-    let currentView = "home";
-    let quizState = {
-      module: "reading",       // 'listening' | 'reading' | 'review_wrong' | 'review_flagged'
-      setFilter: "ALL",
-      partFilter: "ALL",
-      questions: [],
-      optionOrder: {},         // qId -> array of original indices
-      answers: {},             // qId -> selected original index OR text string
-      checked: {},             // qId -> true if graded (instant mode or submitted)
-      currentIdx: 0,
-      submitted: false,
-      showAll: false,
-      showTranscript: {},
-      startTime: 0,
-      remainingSec: 0,
-      timerHandle: null
-    };
-
-    let writingState = {
-      currentIdx: 0,
-      elapsedSec: 0,
-      running: false,
-      timerHandle: null
-    };
-
-    /* =====================================================================
-       UTILITIES
-       ===================================================================== */
-    const $ = (sel) => document.querySelector(sel);
-    const $$ = (sel) => Array.from(document.querySelectorAll(sel));
+    let state = loadState();
+    let currentYtId = YT_TESTS[0].id;
+    let currentChapterStart = 0;
+    let readPool = [];
+    let readIdx = 0;
+    let wrongMode = false;
+    let timerSeconds = 3600;
+    let timerInterval = null;
+    let timerRunning = false;
+    let shuffleOptCache = {}; // Stable shuffled option orders per render session
 
     function escapeHtml(str) {
-      return String(str ?? "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
+      return String(str ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
     }
 
     function showToast(msg) {
-      const el = $("#toast");
-      el.textContent = msg;
-      el.classList.add("show");
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(showToast._to);
+      showToast._to = setTimeout(() => t.classList.remove("show"), 2600);
     }
 
-    function formatTime(sec) {
-      const s = Math.max(0, Math.floor(sec));
-      const m = Math.floor(s / 60);
-      const r = s % 60;
-      return `${String(m).padStart(2, "0")}:${String(r).padStart(2, "0")}`;
+    function formatMMSS(sec) {
+      const m = Math.floor(sec / 60);
+      const s = sec % 60;
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
     }
 
-    function shuffleArr(arr) {
-      const a = arr.slice();
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
-      }
-      return a;
+    // Beep via Web Audio API (no external audio file)
+    function playBeep() {
+      try {
+        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "sine";
+        osc.frequency.value = 660;
+        gain.gain.value = 0.08;
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start();
+        setTimeout(() => { osc.stop(); ctx.close(); }, 350);
+      } catch (e) {}
     }
 
-    function extractYouTubeId(input) {
-      if (!input) return "";
-      const s = String(input).trim();
-      if (/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
-      const patterns = [
-        /(?:youtube\.com\/watch\?.*v=)([A-Za-z0-9_-]{11})/,
-        /(?:youtu\.be\/)([A-Za-z0-9_-]{11})/,
-        /(?:youtube\.com\/embed\/)([A-Za-z0-9_-]{11})/,
-        /(?:youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/
-      ];
-      for (const p of patterns) {
-        const m = s.match(p);
-        if (m) return m[1];
-      }
-      return "";
+    // =========================================================================
+    // 6. THEME & NAVIGATION
+    // =========================================================================
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("themeBtn").textContent = state.theme === "dark" ? "☀️" : "🌙";
     }
-
-    function countWords(text) {
-      const cleaned = (text || "").trim();
-      if (!cleaned) return 0;
-      return cleaned.split(/\s+/).filter(Boolean).length;
-    }
-
-    function getAllQuizItems() {
-      return [
-        ...examData.listening.map((q) => ({ ...q, _module: "listening" })),
-        ...examData.reading.map((q) => ({ ...q, _module: "reading" }))
-      ];
-    }
-
-    function isQuestionCorrect(q, userAns) {
-      if (userAns === undefined || userAns === null || userAns === "") return false;
-      if (q.type === "input") {
-        const norm = (s) => String(s ?? "").trim().toLowerCase().replace(/\s+/g, " ");
-        const u = norm(userAns);
-        const list = Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length
-          ? q.acceptedAnswers
-          : [q.answer];
-        return list.some((a) => norm(a) === u);
-      }
-      return Number(userAns) === Number(q.answer);
-    }
-
-    function formatCorrectAnswer(q) {
-      if (q.type === "input") {
-        return Array.isArray(q.acceptedAnswers) && q.acceptedAnswers.length
-          ? q.acceptedAnswers.join(" / ")
-          : String(q.answer ?? "");
-      }
-      const idx = Number(q.answer);
-      const letter = String.fromCharCode(65 + idx);
-      const txt = q.options && q.options[idx] !== undefined ? q.options[idx] : "";
-      return `${letter}. ${txt}`;
-    }
-
-    /* =====================================================================
-       THEME & NAVIGATION
-       ===================================================================== */
-    function initTheme() {
-      const saved = localStorage.getItem(STORAGE_KEYS.theme) || "light";
-      document.documentElement.setAttribute("data-theme", saved);
-      $("#btnThemeToggle").textContent = saved === "dark" ? "☀️" : "🌙";
-    }
-
     function toggleTheme() {
-      const cur = document.documentElement.getAttribute("data-theme");
-      const next = cur === "dark" ? "light" : "dark";
-      document.documentElement.setAttribute("data-theme", next);
-      localStorage.setItem(STORAGE_KEYS.theme, next);
-      $("#btnThemeToggle").textContent = next === "dark" ? "☀️" : "🌙";
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      applyTheme();
+      saveState();
     }
 
-    function switchView(view) {
-      currentView = view;
-      $$(".nav-tab").forEach((b) => b.classList.toggle("active", b.dataset.view === view));
-
-      $("#view-home").classList.toggle("hidden", view !== "home");
-      $("#view-quiz").classList.toggle("hidden", !(view === "listening" || view === "reading" || view === "quiz"));
-      $("#view-writing").classList.toggle("hidden", view !== "writing");
-      $("#view-review").classList.toggle("hidden", view !== "review");
-
-      if (view === "home") {
-        stopQuizTimer();
-        renderHome();
-      } else if (view === "listening" || view === "reading") {
-        startQuizModule(view, "ALL", "ALL");
-      } else if (view === "writing") {
-        stopQuizTimer();
-        renderWriting();
-      } else if (view === "review") {
-        stopQuizTimer();
-        renderReview();
-      }
+    function switchView(viewName) {
+      document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
+      document.getElementById(`view-${viewName}`).classList.add("active");
+      document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === viewName));
       window.scrollTo({ top: 0, behavior: "smooth" });
+      if (viewName === "reading") renderCurrentQuestion();
+      if (viewName === "home") updateDashboard();
     }
 
-    /* =====================================================================
-       HOME DASHBOARD
-       ===================================================================== */
-    function renderHome() {
-      const showNotice = examData.isSample && localStorage.getItem(STORAGE_KEYS.noticeHidden) !== "1";
-      $("#sampleNotice").classList.toggle("hidden", !showNotice);
-
-      // Sync controls
-      $("#optMode").value = prefs.mode;
-      $("#optTimer").value = prefs.timerMin;
-      $("#optShuffleQ").checked = !!prefs.shuffleQ;
-      $("#optShuffleOpt").checked = !!prefs.shuffleOpt;
-
-      const listenTotal = examData.listening.length;
-      const readTotal = examData.reading.length;
-      const writeTotal = examData.writing.length;
-      const totalQuiz = listenTotal + readTotal;
-
-      const answeredMap = progressStats.answered || {};
-      const listenDone = examData.listening.filter((q) => answeredMap[q.id]).length;
-      const listenOk = examData.listening.filter((q) => answeredMap[q.id]?.correct).length;
-      const readDone = examData.reading.filter((q) => answeredMap[q.id]).length;
-      const readOk = examData.reading.filter((q) => answeredMap[q.id]?.correct).length;
-      const writeDone = examData.writing.filter((t) => countWords(writingDrafts[t.id] || "") >= (t.minWords || 1)).length;
-
-      const totalDone = listenDone + readDone;
-      const totalOk = listenOk + readOk;
-      const accPct = totalDone ? Math.round((totalOk / totalDone) * 100) : 0;
-
-      $("#statsStrip").innerHTML = `
-        <div class="stat-box">
-          <div class="stat-label">Tổng câu trắc nghiệm / điền từ</div>
-          <div class="stat-val">${totalQuiz}</div>
-          <div class="stat-sub">Nghe: ${listenTotal} · Đọc: ${readTotal}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Đã hoàn thành</div>
-          <div class="stat-val">${totalDone}/${totalQuiz}</div>
-          <div class="stat-sub">Đề viết đạt mục tiêu: ${writeDone}/${writeTotal}</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Độ chính xác</div>
-          <div class="stat-val">${accPct}%</div>
-          <div class="stat-sub">${totalOk} câu đúng / ${totalDone} câu đã làm</div>
-        </div>
-        <div class="stat-box">
-          <div class="stat-label">Câu sai cần ôn</div>
-          <div class="stat-val" style="color:${wrongIds.size ? "var(--danger)" : "var(--success)"}">${wrongIds.size}</div>
-          <div class="stat-sub">Đánh dấu (Flag): ${flaggedIds.size} câu</div>
-        </div>
-      `;
-
-      const listenSets = [...new Set(examData.listening.map((q) => q.set || "Listening"))].length;
-      const readParts = [...new Set(examData.reading.map((q) => q.part || "Reading"))];
-      const lp = listenTotal ? Math.round((listenDone / listenTotal) * 100) : 0;
-      const rp = readTotal ? Math.round((readDone / readTotal) * 100) : 0;
-      const wp = writeTotal ? Math.round((writeDone / writeTotal) * 100) : 0;
-
-      $("#modulesGrid").innerHTML = `
-        <div class="card module-card listening">
-          <div>
-            <div class="flex-row" style="justify-content:space-between;">
-              <span class="pill pill-listening">LISTENING · NGHE</span>
-              ${examData.isSample ? '<span class="pill pill-sample">MẪU</span>' : `<span class="muted">${listenSets} bài</span>`}
-            </div>
-            <h2>Phần Nghe</h2>
-            <p>Hỗ trợ nhúng video YouTube (KET 5, 6, 7...), ẩn/hiện lời thoại (transcript), câu trắc nghiệm và điền thông tin.</p>
-          </div>
-          <div>
-            <div class="progress-bar"><div class="progress-fill" style="width:${lp}%;background:var(--listening);"></div></div>
-            <div class="progress-meta"><span>${listenDone}/${listenTotal} câu</span><span>${lp}%</span></div>
-            <div class="flex-row mt-3">
-              <button class="btn btn-listening btn-sm" style="flex:1;" onclick="switchView('listening')">Bắt đầu luyện Nghe</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card module-card reading">
-          <div>
-            <div class="flex-row" style="justify-content:space-between;">
-              <span class="pill pill-reading">READING · ĐỌC</span>
-              ${examData.isSample ? '<span class="pill pill-sample">MẪU</span>' : `<span class="muted">${readParts.length} phần</span>`}
-            </div>
-            <h2>Phần Đọc</h2>
-            <p>Lọc theo từng Part (${escapeHtml(readParts.join(", ") || "Part 3–7")}), khung bài đọc cố định cạnh câu hỏi, hỗ trợ cả điền từ.</p>
-          </div>
-          <div>
-            <div class="progress-bar"><div class="progress-fill" style="width:${rp}%;background:var(--reading);"></div></div>
-            <div class="progress-meta"><span>${readDone}/${readTotal} câu</span><span>${rp}%</span></div>
-            <div class="flex-row mt-3">
-              <button class="btn btn-primary btn-sm" style="flex:1;" onclick="switchView('reading')">Bắt đầu luyện Đọc</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card module-card writing">
-          <div>
-            <div class="flex-row" style="justify-content:space-between;">
-              <span class="pill pill-writing">WRITING · VIẾT</span>
-              ${examData.isSample ? '<span class="pill pill-sample">MẪU</span>' : `<span class="muted">${writeTotal} đề</span>`}
-            </div>
-            <h2>Phần Viết</h2>
-            <p>Đếm từ thời gian thực, thanh mục tiêu độ dài, checklist yêu cầu đề bài, tự lưu nháp và xuất file <code>.txt</code>.</p>
-          </div>
-          <div>
-            <div class="progress-bar"><div class="progress-fill" style="width:${wp}%;background:var(--writing);"></div></div>
-            <div class="progress-meta"><span>${writeDone}/${writeTotal} đề đạt</span><span>${wp}%</span></div>
-            <div class="flex-row mt-3">
-              <button class="btn btn-writing btn-sm" style="flex:1;" onclick="switchView('writing')">Mở khung luyện Viết</button>
-            </div>
-          </div>
-        </div>
-      `;
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+    function openImportModal() { document.getElementById("importModal").classList.add("open"); }
+    function openBackupModal() { document.getElementById("backupModal").classList.add("open"); }
+    function toggleTimerModal() {
+      document.getElementById("timerModalClock").textContent = formatMMSS(timerSeconds);
+      document.getElementById("btnTimerStartStop").textContent = timerRunning ? "Tạm dừng" : "Bắt đầu";
+      document.getElementById("timerModal").classList.add("open");
     }
 
-    /* =====================================================================
-       QUIZ ENGINE (LISTENING + READING + REVIEW)
-       ===================================================================== */
-    function stopQuizTimer() {
-      if (quizState.timerHandle) {
-        clearInterval(quizState.timerHandle);
-        quizState.timerHandle = null;
-      }
+    // =========================================================================
+    // 7. TIMER & MOCK EXAM
+    // =========================================================================
+    function renderTimer() {
+      const display = formatMMSS(timerSeconds);
+      document.getElementById("timerDisplay").textContent = display;
+      document.getElementById("timerModalClock").textContent = display;
+      const pill = document.getElementById("timerPill");
+      pill.classList.toggle("warn", timerSeconds <= 600 && timerSeconds > 300);
+      pill.classList.toggle("danger", timerSeconds <= 300);
     }
 
-    function startQuizTimer() {
-      stopQuizTimer();
-      const badge = $("#quizTimer");
-      if (!prefs.timerMin || prefs.timerMin <= 0) {
-        badge.textContent = "⏱ Không giới hạn";
-        badge.className = "timer-badge";
-        return;
-      }
-      quizState.remainingSec = Math.round(prefs.timerMin * 60);
-      const updateUI = () => {
-        badge.textContent = `⏱ ${formatTime(quizState.remainingSec)}`;
-        badge.className = "timer-badge";
-        if (quizState.remainingSec <= 60) badge.classList.add("urgent");
-        else if (quizState.remainingSec <= 300) badge.classList.add("warn");
-      };
-      updateUI();
-      quizState.timerHandle = setInterval(() => {
-        if (quizState.submitted) { stopQuizTimer(); return; }
-        quizState.remainingSec--;
-        updateUI();
-        if (quizState.remainingSec <= 0) {
-          stopQuizTimer();
-          showToast("Hết giờ! Hệ thống tự động nộp bài.");
-          submitQuiz();
-        }
-      }, 1000);
-    }
-
-    function startQuizModule(module, setFilter = "ALL", partFilter = "ALL") {
-      let pool = [];
-      if (module === "listening") pool = examData.listening.map((q) => ({ ...q, _module: "listening" }));
-      else if (module === "reading") pool = examData.reading.map((q) => ({ ...q, _module: "reading" }));
-      else if (module === "review_wrong") pool = getAllQuizItems().filter((q) => wrongIds.has(q.id));
-      else if (module === "review_flagged") pool = getAllQuizItems().filter((q) => flaggedIds.has(q.id));
-
-      if (setFilter !== "ALL") pool = pool.filter((q) => (q.set || "") === setFilter);
-      if (partFilter !== "ALL") pool = pool.filter((q) => (q.part || "") === partFilter);
-
-      if (prefs.shuffleQ) pool = shuffleArr(pool);
-
-      const optionOrder = {};
-      pool.forEach((q) => {
-        if (q.type !== "input" && Array.isArray(q.options)) {
-          const idxs = q.options.map((_, i) => i);
-          optionOrder[q.id] = prefs.shuffleOpt ? shuffleArr(idxs) : idxs;
-        }
-      });
-
-      quizState = {
-        ...quizState,
-        module,
-        setFilter,
-        partFilter,
-        questions: pool,
-        optionOrder,
-        answers: {},
-        checked: {},
-        currentIdx: 0,
-        submitted: false,
-        showTranscript: {},
-        startTime: Date.now()
-      };
-
-      $("#quizSummaryBox").classList.add("hidden");
-      $("#view-home").classList.add("hidden");
-      $("#view-writing").classList.add("hidden");
-      $("#view-review").classList.add("hidden");
-      $("#view-quiz").classList.remove("hidden");
-
-      const pill = $("#quizModulePill");
-      if (module === "listening") {
-        pill.className = "pill pill-listening"; pill.textContent = "NGHE · LISTENING";
-        $("#quizTitleLabel").textContent = setFilter === "ALL" ? "Tất cả bài Nghe" : setFilter;
-      } else if (module === "reading") {
-        pill.className = "pill pill-reading"; pill.textContent = "ĐỌC · READING";
-        $("#quizTitleLabel").textContent = partFilter === "ALL" ? "Tất cả bài Đọc" : partFilter;
-      } else if (module === "review_wrong") {
-        pill.className = "pill pill-sample"; pill.textContent = "ÔN CÂU SAI";
-        $("#quizTitleLabel").textContent = "Luyện lại câu trả lời sai";
+    function pauseTimer() {
+      if (timerRunning) {
+        clearInterval(timerInterval);
+        timerRunning = false;
+        document.getElementById("btnTimerStartStop").textContent = "Tiếp tục";
+        document.getElementById("mockStatusBadge").textContent = "Đang tạm dừng";
       } else {
-        pill.className = "pill pill-reading"; pill.textContent = "ĐÁNH DẤU";
-        $("#quizTitleLabel").textContent = "Câu hỏi đã đánh dấu";
-      }
-
-      renderQuizFilters();
-      if (pool.length) startQuizTimer();
-      else stopQuizTimer();
-      renderQuizContent();
-    }
-
-    function renderQuizFilters() {
-      const setBox = $("#quizSetChips");
-      const partBox = $("#quizPartChips");
-      if (quizState.module !== "listening" && quizState.module !== "reading") {
-        setBox.innerHTML = `<button class="chip active" onclick="switchView('review')">← Quay lại danh sách ôn tập</button>`;
-        partBox.innerHTML = "";
-        return;
-      }
-      const raw = quizState.module === "listening" ? examData.listening : examData.reading;
-      const sets = [...new Set(raw.map((q) => q.set).filter(Boolean))];
-      const parts = [...new Set(raw.map((q) => q.part).filter(Boolean))];
-      const cls = quizState.module === "listening" ? "listening" : "";
-
-      setBox.innerHTML = sets.length > 1
-        ? [`<button class="chip ${quizState.setFilter === "ALL" ? "active " + cls : ""}" onclick="startQuizModule('${quizState.module}','ALL','${escapeAttr(quizState.partFilter)}')">Tất cả bài</button>`,
-          ...sets.map((s) => `<button class="chip ${quizState.setFilter === s ? "active " + cls : ""}" onclick="startQuizModule('${quizState.module}','${escapeAttr(s)}','${escapeAttr(quizState.partFilter)}')">${escapeHtml(s)}</button>`)].join("")
-        : "";
-
-      partBox.innerHTML = parts.length > 0
-        ? [`<button class="chip ${quizState.partFilter === "ALL" ? "active " + cls : ""}" onclick="startQuizModule('${quizState.module}','${escapeAttr(quizState.setFilter)}','ALL')">Mọi Part</button>`,
-          ...parts.map((p) => `<button class="chip ${quizState.partFilter === p ? "active " + cls : ""}" onclick="startQuizModule('${quizState.module}','${escapeAttr(quizState.setFilter)}','${escapeAttr(p)}')">${escapeHtml(p)}</button>`)].join("")
-        : "";
-    }
-
-    function escapeAttr(s) {
-      return String(s ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'").replace(/"/g, "&quot;");
-    }
-
-    function recordAnswerOutcome(q, correct) {
-      progressStats.answered = progressStats.answered || {};
-      progressStats.answered[q.id] = { correct, at: Date.now() };
-      saveJSON(STORAGE_KEYS.progress, progressStats);
-      if (correct) wrongIds.delete(q.id);
-      else wrongIds.add(q.id);
-      saveJSON(STORAGE_KEYS.wrong, [...wrongIds]);
-    }
-
-    function selectMcqOption(qId, origIdx) {
-      const q = quizState.questions.find((x) => x.id === qId);
-      if (!q || quizState.submitted) return;
-      if (prefs.mode === "instant" && quizState.checked[qId]) return;
-
-      quizState.answers[qId] = origIdx;
-      if (prefs.mode === "instant") {
-        quizState.checked[qId] = true;
-        recordAnswerOutcome(q, isQuestionCorrect(q, origIdx));
-      }
-      renderQuizContent();
-    }
-
-    function handleInputAnswer(qId, val, commitCheck = false) {
-      const q = quizState.questions.find((x) => x.id === qId);
-      if (!q || quizState.submitted) return;
-      quizState.answers[qId] = val;
-      if (commitCheck && prefs.mode === "instant") {
-        if (!String(val).trim()) { showToast("Hãy nhập đáp án trước khi kiểm tra."); return; }
-        quizState.checked[qId] = true;
-        recordAnswerOutcome(q, isQuestionCorrect(q, val));
-        renderQuizContent();
-      } else {
-        updateQuizProgressLabel();
-      }
-    }
-
-    function toggleFlag(qId) {
-      if (flaggedIds.has(qId)) {
-        flaggedIds.delete(qId);
-        showToast("Đã bỏ đánh dấu câu.");
-      } else {
-        flaggedIds.add(qId);
-        showToast("Đã đánh dấu câu để xem lại.");
-      }
-      saveJSON(STORAGE_KEYS.flagged, [...flaggedIds]);
-      renderQuizContent();
-    }
-
-    function toggleTranscript(key) {
-      quizState.showTranscript[key] = !quizState.showTranscript[key];
-      renderQuizContent();
-    }
-
-    function saveYtOverride(setKey, inputId) {
-      const val = document.getElementById(inputId)?.value.trim() || "";
-      const id = extractYouTubeId(val);
-      if (!id) { showToast("Link hoặc ID YouTube không hợp lệ."); return; }
-      ytOverrides[setKey] = id;
-      saveJSON(STORAGE_KEYS.ytOverrides, ytOverrides);
-      showToast("Đã gắn video YouTube cho bài nghe này!");
-      renderQuizContent();
-    }
-
-    function submitQuiz() {
-      if (!quizState.questions.length || quizState.submitted) return;
-      stopQuizTimer();
-      quizState.submitted = true;
-      let correctCount = 0;
-      const byPart = {};
-
-      quizState.questions.forEach((q) => {
-        quizState.checked[q.id] = true;
-        const ok = isQuestionCorrect(q, quizState.answers[q.id]);
-        if (ok) correctCount++;
-        const p = q.part || "Chung";
-        byPart[p] = byPart[p] || { ok: 0, total: 0 };
-        byPart[p].total++;
-        if (ok) byPart[p].ok++;
-        if (quizState.answers[q.id] !== undefined && quizState.answers[q.id] !== "") {
-          recordAnswerOutcome(q, ok);
-        } else {
-          // Unanswered counts as wrong in exam submission
-          recordAnswerOutcome(q, false);
-        }
-      });
-
-      const total = quizState.questions.length;
-      const pct = Math.round((correctCount / total) * 100);
-      const durationSec = Math.round((Date.now() - quizState.startTime) / 1000);
-
-      historyLog.unshift({
-        at: new Date().toLocaleString("vi-VN"),
-        module: quizState.module === "listening" ? "Nghe" : quizState.module === "reading" ? "Đọc" : "Ôn tập",
-        label: $("#quizTitleLabel").textContent,
-        mode: prefs.mode === "exam" ? "Thi thử" : "Luyện tập",
-        score: `${correctCount}/${total}`,
-        pct,
-        duration: formatTime(durationSec)
-      });
-      historyLog = historyLog.slice(0, 40);
-      saveJSON(STORAGE_KEYS.history, historyLog);
-
-      const breakdownHtml = Object.entries(byPart)
-        .map(([p, s]) => `<span class="pill pill-neutral">${escapeHtml(p)}: ${s.ok}/${s.total}</span>`)
-        .join(" ");
-
-      const wrongInSession = quizState.questions.filter((q) => !isQuestionCorrect(q, quizState.answers[q.id])).length;
-      const box = $("#quizSummaryBox");
-      box.className = "result-banner";
-      box.innerHTML = `
-        <div>
-          <div class="muted" style="font-weight:700;text-transform:uppercase;font-size:11.5px;">Kết quả bài làm</div>
-          <div class="score-big">${correctCount} / ${total} <span style="font-size:18px;color:var(--text-muted);">(${pct}%)</span></div>
-          <div class="flex-row mt-2">${breakdownHtml} <span class="muted">· Thời gian: ${formatTime(durationSec)}</span></div>
-        </div>
-        <div class="flex-row">
-          ${wrongInSession > 0 ? `<button class="btn btn-primary btn-sm" onclick="startQuizModule('review_wrong')">Ôn lại câu sai (${wrongInSession})</button>` : ""}
-          <button class="btn btn-sm" onclick="startQuizModule('${quizState.module}','${escapeAttr(quizState.setFilter)}','${escapeAttr(quizState.partFilter)}')">Làm lại bộ này</button>
-        </div>
-      `;
-
-      renderQuizContent();
-      window.scrollTo({ top: 0, behavior: "smooth" });
-    }
-
-    function updateQuizProgressLabel() {
-      const total = quizState.questions.length;
-      const answered = quizState.questions.filter((q) => {
-        const v = quizState.answers[q.id];
-        return v !== undefined && v !== null && String(v).trim() !== "";
-      }).length;
-      $("#quizProgressLabel").textContent = `${answered}/${total} đã trả lời`;
-    }
-
-    function renderMediaOrPassagePanel(q) {
-      const isListen = q._module === "listening";
-      const ytKey = q.set || q.id;
-      const ytId = extractYouTubeId(ytOverrides[ytKey] || q.youtube || "");
-      const hasTranscript = Boolean((q.transcript || "").trim());
-      const hasPassage = Boolean((q.passage || "").trim());
-
-      if (isListen) {
-        const trOpen = !!quizState.showTranscript[q.id];
-        const safeInputId = `ytIn_${q.id.replace(/[^a-zA-Z0-9]/g, "_")}`;
-        return `
-          <div class="card sticky-col">
-            <div class="flex-row" style="justify-content:space-between;margin-bottom:10px;">
-              <span class="pill pill-listening">${escapeHtml(q.set || "Listening")}</span>
-              <span class="muted">${escapeHtml(q.part || "")}</span>
-            </div>
-            <div class="video-wrap">
-              ${ytId
-                ? `<iframe src="https://www.youtube.com/embed/${ytId}" title="YouTube audio player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`
-                : `<div class="video-placeholder">
-                    <div style="font-size:28px;">🎧</div>
-                    <strong>Chưa gắn link YouTube cho bài nghe này</strong>
-                    <p>Dán link video (ví dụ playlist KET 5, 6, 7 của Mun English) vào ô bên dưới để nghe trực tiếp khi làm bài.</p>
-                  </div>`
-              }
-            </div>
-            <div class="inline-yt-input">
-              <input id="${safeInputId}" type="text" placeholder="Dán link YouTube hoặc ID 11 ký tự..." value="${escapeHtml(ytOverrides[ytKey] || q.youtube || "")}" />
-              <button class="btn btn-sm btn-listening" onclick="saveYtOverride('${escapeAttr(ytKey)}','${safeInputId}')">Gắn video</button>
-            </div>
-            ${hasTranscript ? `
-              <div class="mt-3">
-                <button class="btn btn-sm" onclick="toggleTranscript('${escapeAttr(q.id)}')">
-                  ${trOpen ? "Ẩn lời thoại (Transcript)" : "Xem lời thoại (Transcript)"}
-                </button>
-                ${trOpen ? `<div class="transcript-box">${escapeHtml(q.transcript)}</div>` : ""}
-              </div>
-            ` : ""}
-          </div>
-        `;
-      }
-
-      if (hasPassage) {
-        return `
-          <div class="card sticky-col">
-            <div class="flex-row" style="justify-content:space-between;">
-              <span class="pill pill-reading">Ngữ liệu / Đoạn đọc</span>
-              <span class="muted">${escapeHtml(q.part || "")}</span>
-            </div>
-            <div class="passage-box">${escapeHtml(q.passage)}</div>
-          </div>
-        `;
-      }
-      return "";
-    }
-
-    function renderQuestionCard(q, index, total, showNavFooter = true) {
-      const isGraded = !!quizState.checked[q.id];
-      const userAns = quizState.answers[q.id];
-      const isCorrect = isGraded ? isQuestionCorrect(q, userAns) : null;
-      const isFlagged = flaggedIds.has(q.id);
-
-      let answerHtml = "";
-      if (q.type === "input") {
-        const cls = isGraded ? (isCorrect ? "correct" : "wrong") : "";
-        answerHtml = `
-          <div class="fill-input-wrap">
-            <input class="fill-input ${cls}" type="text"
-              placeholder="Nhập câu trả lời của bạn..."
-              value="${escapeHtml(userAns ?? "")}"
-              ${isGraded ? "disabled" : ""}
-              oninput="handleInputAnswer('${escapeAttr(q.id)}', this.value, false)"
-              onkeydown="if(event.key==='Enter'){handleInputAnswer('${escapeAttr(q.id)}', this.value, true);}" />
-            ${!isGraded && prefs.mode === "instant"
-              ? `<div><button class="btn btn-primary btn-sm" onclick="handleInputAnswer('${escapeAttr(q.id)}', this.parentElement.previousElementSibling.value, true)">Kiểm tra đáp án</button></div>`
-              : ""}
-          </div>
-        `;
-      } else {
-        const order = quizState.optionOrder[q.id] || (q.options || []).map((_, i) => i);
-        answerHtml = `<div class="options-list">` + order.map((origIdx, dispIdx) => {
-          const letter = String.fromCharCode(65 + dispIdx);
-          const optText = q.options[origIdx];
-          let cls = "";
-          if (isGraded) {
-            if (origIdx === Number(q.answer)) cls = "correct";
-            else if (origIdx === Number(userAns)) cls = "wrong";
-          } else if (userAns !== undefined && Number(userAns) === origIdx) {
-            cls = "selected";
+        if (timerSeconds <= 0) timerSeconds = 3600;
+        timerRunning = true;
+        document.getElementById("btnTimerStartStop").textContent = "Tạm dừng";
+        document.getElementById("mockStatusBadge").textContent = "Đang thi thử";
+        timerInterval = setInterval(() => {
+          timerSeconds--;
+          if (timerSeconds === 600 || timerSeconds === 300) {
+            showToast(timerSeconds === 600 ? "⏳ Còn 10 phút!" : "⚠️ Chỉ còn 5 phút cuối!");
+            playBeep();
           }
-          return `
-            <button class="opt-btn ${cls}" ${isGraded ? "disabled" : ""} onclick="selectMcqOption('${escapeAttr(q.id)}', ${origIdx})">
-              <span class="opt-key">${letter}</span>
-              <span>${escapeHtml(optText)}</span>
-            </button>
-          `;
-        }).join("") + `</div>`;
-      }
-
-      const explainHtml = isGraded ? `
-        <div class="explain-box ${isCorrect ? "ok" : "bad"}">
-          <strong>${isCorrect ? "✓ Chính xác!" : "✗ Chưa đúng."}</strong>
-          ${!isCorrect ? ` Đáp án đúng: <strong>${escapeHtml(formatCorrectAnswer(q))}</strong>.` : ""}
-          ${q.explanation ? `<div class="mt-2">${escapeHtml(q.explanation)}</div>` : ""}
-        </div>
-      ` : "";
-
-      const navFooter = showNavFooter ? `
-        <div class="q-footer">
-          <button class="btn btn-sm" ${index <= 0 ? "disabled" : ""} onclick="quizState.currentIdx=${index - 1};renderQuizContent();">← Câu trước</button>
-          <span class="muted">Câu ${index + 1} / ${total}</span>
-          ${index < total - 1
-            ? `<button class="btn btn-primary btn-sm" onclick="quizState.currentIdx=${index + 1};renderQuizContent();">Câu tiếp →</button>`
-            : `<button class="btn btn-primary btn-sm" ${quizState.submitted ? "disabled" : ""} onclick="submitQuiz()">Hoàn thành & Nộp bài</button>`}
-        </div>
-      ` : "";
-
-      return `
-        <div class="card">
-          <div class="q-header">
-            <div class="flex-row">
-              <span class="pill ${q._module === "listening" ? "pill-listening" : "pill-reading"}">Câu ${index + 1}</span>
-              ${q.part ? `<span class="pill pill-neutral">${escapeHtml(q.part)}</span>` : ""}
-              ${q.set && q._module === "listening" ? `<span class="muted">${escapeHtml(q.set)}</span>` : ""}
-            </div>
-            <button class="btn btn-sm ${isFlagged ? "btn-primary" : ""}" onclick="toggleFlag('${escapeAttr(q.id)}')">
-              ${isFlagged ? "★ Đã đánh dấu" : "☆ Đánh dấu"}
-            </button>
-          </div>
-          <div class="q-text">${escapeHtml(q.question)}</div>
-          ${answerHtml}
-          ${explainHtml}
-          ${navFooter}
-        </div>
-      `;
-    }
-
-    function renderPaletteCard() {
-      const btns = quizState.questions.map((q, i) => {
-        const classes = ["pal-btn"];
-        if (i === quizState.currentIdx && !quizState.showAll) classes.push("current");
-        if (quizState.checked[q.id]) {
-          classes.push(isQuestionCorrect(q, quizState.answers[q.id]) ? "correct" : "wrong");
-        } else if (quizState.answers[q.id] !== undefined && String(quizState.answers[q.id]).trim() !== "") {
-          classes.push("answered");
-        }
-        if (flaggedIds.has(q.id)) classes.push("flagged");
-        return `<button class="${classes.join(" ")}" onclick="quizState.currentIdx=${i};quizState.showAll=false;renderQuizContent();">${i + 1}</button>`;
-      }).join("");
-
-      return `
-        <div class="card sticky-col">
-          <div class="flex-row" style="justify-content:space-between;">
-            <strong style="font-size:13.5px;">Danh sách câu (${quizState.questions.length})</strong>
-            <span class="muted" style="font-size:11.5px;">Chấm vàng = Đánh dấu</span>
-          </div>
-          <div class="palette-grid">${btns}</div>
-        </div>
-      `;
-    }
-
-    function renderQuizContent() {
-      updateQuizProgressLabel();
-      $("#btnToggleLayout").textContent = quizState.showAll ? "Xem từng câu" : "Xem tất cả";
-      $("#btnSubmitQuiz").disabled = quizState.submitted || !quizState.questions.length;
-
-      const focusEl = $("#quizFocusContainer");
-      const allEl = $("#quizAllContainer");
-
-      if (!quizState.questions.length) {
-        focusEl.classList.remove("hidden");
-        allEl.classList.add("hidden");
-        focusEl.innerHTML = `<div class="card empty-box"><h3>Không có câu hỏi nào trong mục này</h3><p class="mt-2">Thử đổi bộ lọc hoặc nạp thêm câu hỏi ở nút <strong>Nhập đề (.py/.json)</strong>.</p></div>`;
-        return;
-      }
-
-      if (quizState.showAll) {
-        focusEl.classList.add("hidden");
-        allEl.classList.remove("hidden");
-        allEl.innerHTML = quizState.questions.map((q, i) => {
-          const left = (q._module === "listening" || (q.passage && q.passage.trim())) ? renderMediaOrPassagePanel(q) : "";
-          return left
-            ? `<div class="workspace-split" style="margin-bottom:18px;">${left}${renderQuestionCard(q, i, quizState.questions.length, false)}</div>`
-            : `<div style="margin-bottom:16px;">${renderQuestionCard(q, i, quizState.questions.length, false)}</div>`;
-        }).join("");
-        return;
-      }
-
-      focusEl.classList.remove("hidden");
-      allEl.classList.add("hidden");
-      if (quizState.currentIdx >= quizState.questions.length) quizState.currentIdx = 0;
-      const q = quizState.questions[quizState.currentIdx];
-      const sideMedia = (q._module === "listening" || (q.passage && q.passage.trim())) ? renderMediaOrPassagePanel(q) : "";
-
-      if (sideMedia) {
-        focusEl.innerHTML = `
-          <div class="workspace-split">
-            ${sideMedia}
-            <div>
-              ${renderQuestionCard(q, quizState.currentIdx, quizState.questions.length, true)}
-              <div class="mt-3">${renderPaletteCard()}</div>
-            </div>
-          </div>
-        `;
-      } else {
-        focusEl.innerHTML = `
-          <div class="workspace-single">
-            ${renderQuestionCard(q, quizState.currentIdx, quizState.questions.length, true)}
-            ${renderPaletteCard()}
-          </div>
-        `;
-      }
-    }
-
-    /* =====================================================================
-       WRITING STUDIO
-       ===================================================================== */
-    function toggleWritingTimer() {
-      if (writingState.running) {
-        clearInterval(writingState.timerHandle);
-        writingState.running = false;
-        $("#btnWritingTimerToggle").textContent = "Tiếp tục đếm giờ";
-      } else {
-        writingState.running = true;
-        $("#btnWritingTimerToggle").textContent = "Tạm dừng";
-        writingState.timerHandle = setInterval(() => {
-          writingState.elapsedSec++;
-          $("#writingTimer").textContent = `⏱ ${formatTime(writingState.elapsedSec)}`;
+          if (timerSeconds <= 0) {
+            clearInterval(timerInterval);
+            timerRunning = false;
+            timerSeconds = 0;
+            playBeep();
+            showToast("🔔 Hết giờ làm bài!");
+            document.getElementById("mockStatusBadge").textContent = "Hết giờ";
+          }
+          renderTimer();
         }, 1000);
       }
     }
 
-    function resetWritingTimer() {
-      clearInterval(writingState.timerHandle);
-      writingState.running = false;
-      writingState.elapsedSec = 0;
-      $("#writingTimer").textContent = "⏱ 00:00";
-      $("#btnWritingTimerToggle").textContent = "Bắt đầu đếm giờ";
+    function resetTimer(sec = 3600) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerSeconds = sec;
+      document.getElementById("btnTimerStartStop").textContent = "Bắt đầu";
+      document.getElementById("mockStatusBadge").textContent = "Sẵn sàng";
+      renderTimer();
     }
 
-    function renderWriting() {
-      const tasks = examData.writing || [];
-      if (!tasks.length) {
-        $("#writingTaskChips").innerHTML = "";
-        $("#writingWorkspace").innerHTML = `<div class="card empty-box" style="grid-column:1/-1;">Chưa có đề Viết nào. Bấm <strong>Nhập đề (.py/.json)</strong> để thêm bài viết.</div>`;
-        return;
-      }
-      if (writingState.currentIdx >= tasks.length) writingState.currentIdx = 0;
+    function initMockSelect() {
+      const sel = document.getElementById("mockListenSelect");
+      sel.innerHTML = YT_TESTS.map(t => `<option value="${t.id}">${escapeHtml(t.title)} (${t.length})</option>`).join("");
+    }
 
-      $("#writingTaskChips").innerHTML = tasks.map((t, i) => `
-        <button class="chip ${i === writingState.currentIdx ? "active writing" : ""}" onclick="writingState.currentIdx=${i};renderWriting();">
-          ${escapeHtml(t.title || t.part || `Đề ${i + 1}`)}
+    function startMockExam() {
+      const chosenTest = document.getElementById("mockListenSelect").value;
+      selectYtTest(chosenTest);
+      // Disable instant feedback for realistic exam
+      document.getElementById("chkInstant").checked = false;
+      state.readSubmitted = false;
+      const countVal = document.getElementById("mockReadCount").value;
+      const base = getActiveReadingBank();
+      let arr = [...base];
+      if (countVal !== "all") {
+        arr = arr.sort(() => Math.random() - 0.5).slice(0, Number(countVal));
+      }
+      readPool = arr;
+      readIdx = 0;
+      wrongMode = false;
+      resetTimer(3600);
+      pauseTimer();
+      saveState();
+      showToast("🚀 Đã bắt đầu Thi thử 60 phút! Chuyển sang Nghe để mở đề.");
+      switchView("listening");
+    }
+
+    // =========================================================================
+    // 8. LISTENING MODULE (12 MUN ENGLISH TESTS + TTS AUTO-GRADED)
+    // =========================================================================
+    function switchListenTab(tab) {
+      document.querySelectorAll("[data-ltab]").forEach(b => b.classList.toggle("active", b.dataset.ltab === tab));
+      document.getElementById("ltab-youtube").style.display = tab === "youtube" ? "block" : "none";
+      document.getElementById("ltab-tts").style.display = tab === "tts" ? "block" : "none";
+      if (tab === "tts") renderTTS();
+    }
+
+    function renderYtList() {
+      const listEl = document.getElementById("ytTestList");
+      const groups = ["KET 5", "KET 6", "KET 7"];
+      let html = "";
+      groups.forEach(g => {
+        html += `<div class="group-label">${g}</div>`;
+        YT_TESTS.filter(t => t.group === g).forEach(t => {
+          const done = !!state.listenDone[t.id];
+          const active = t.id === currentYtId;
+          html += `
+            <button class="test-item ${active ? "active" : ""}" onclick="selectYtTest('${t.id}')">
+              <div>
+                <div class="title">${escapeHtml(t.title)}</div>
+                <div class="meta">${t.length}</div>
+              </div>
+              <span class="badge ${done ? "badge-success" : ""}">${done ? "✓ Xong" : "Chưa làm"}</span>
+            </button>`;
+        });
+      });
+      listEl.innerHTML = html;
+      const doneCount = Object.values(state.listenDone).filter(Boolean).length;
+      document.getElementById("listenDoneBadge").textContent = `${doneCount}/12`;
+    }
+
+    function selectYtTest(id, seekSec = 0) {
+      const test = YT_TESTS.find(t => t.id === id) || YT_TESTS[0];
+      currentYtId = test.id;
+      currentChapterStart = seekSec;
+      document.getElementById("ytTitle").textContent = test.title;
+      document.getElementById("ytMeta").textContent = `Mun English · Thời lượng ${test.length}`;
+      document.getElementById("sheetTestLabel").textContent = test.title;
+      document.getElementById("ytExtLink").href = `https://www.youtube.com/watch?v=${test.ytId}&t=${seekSec}s`;
+
+      const autoplay = seekSec > 0 ? "&autoplay=1" : "";
+      document.getElementById("ytIframe").src = `https://www.youtube-nocookie.com/embed/${test.ytId}?start=${seekSec}&rel=0${autoplay}`;
+
+      const btnDone = document.getElementById("btnMarkListen");
+      const isDone = !!state.listenDone[test.id];
+      btnDone.textContent = isDone ? "✓ Đã hoàn thành" : "✓ Đánh dấu xong";
+      btnDone.className = `btn btn-sm ${isDone ? "btn-success" : "btn-outline"}`;
+
+      const chapHtml = test.chapters.map(([lbl, sec]) => `
+        <button class="chapter-btn ${currentChapterStart === sec ? "active" : ""}" onclick="selectYtTest('${test.id}', ${sec})">
+          <span>${escapeHtml(lbl)}</span><span class="ts">${formatMMSS(sec)}</span>
         </button>
       `).join("");
+      document.getElementById("ytChapters").innerHTML = chapHtml;
 
-      const task = tasks[writingState.currentIdx];
-      const draft = writingDrafts[task.id] || "";
-      const taskChecks = writingChecks[task.id] || {};
-      const wc = countWords(draft);
-      const minW = task.minWords || 0;
-      const maxW = task.maxWords || 999;
-      const pct = minW ? Math.min(100, Math.round((wc / minW) * 100)) : 100;
-      const statusColor = wc >= minW && wc <= maxW ? "var(--success)" : wc > maxW ? "var(--warning)" : "var(--writing)";
-      const statusText = wc === 0 ? "Chưa bắt đầu" : wc < minW ? `Cần thêm ${minW - wc} từ nữa` : wc > maxW ? "Đã vượt gợi ý tối đa" : "✓ Đạt mục tiêu số từ!";
+      document.getElementById("listenNotes").value = state.listenNotes[test.id] || "";
+      document.getElementById("listenScoreBanner").style.display = "none";
+      document.getElementById("keyEditorBox").style.display = "none";
 
-      $("#writingWorkspace").innerHTML = `
-        <div class="card sticky-col">
-          <div class="flex-row" style="justify-content:space-between;">
-            <span class="pill pill-writing">${escapeHtml(task.part || "Writing")}</span>
-            <span class="muted">Mục tiêu: ${minW}${maxW < 999 ? "–" + maxW : "+"} từ</span>
-          </div>
-          <h2 style="font-size:18px;font-weight:800;margin-top:8px;">${escapeHtml(task.title)}</h2>
-          <div class="passage-box" style="margin-top:10px;max-height:none;">${escapeHtml(task.prompt)}</div>
-
-          ${Array.isArray(task.checklist) && task.checklist.length ? `
-            <h4 style="font-size:13.5px;font-weight:700;margin-top:14px;">Checklist tự kiểm tra</h4>
-            <div class="checklist">
-              ${task.checklist.map((item, idx) => `
-                <label class="check-row">
-                  <input type="checkbox" ${taskChecks[idx] ? "checked" : ""} onchange="toggleWritingCheck('${escapeAttr(task.id)}', ${idx}, this.checked)" />
-                  <span>${escapeHtml(item)}</span>
-                </label>
-              `).join("")}
-            </div>
-          ` : ""}
-
-          ${task.tips ? `<div class="explain-box mt-3"><strong>Gợi ý từ vựng / cấu trúc:</strong> ${escapeHtml(task.tips)}</div>` : ""}
-
-          ${task.sampleAnswer ? `
-            <div class="mt-3">
-              <button class="btn btn-sm" onclick="document.getElementById('sampleWriteBox').classList.toggle('hidden')">Hiện / ẩn bài mẫu tham khảo</button>
-              <div id="sampleWriteBox" class="transcript-box hidden">${escapeHtml(task.sampleAnswer)}</div>
-            </div>
-          ` : ""}
-        </div>
-
-        <div class="card">
-          <div class="flex-row" style="justify-content:space-between;margin-bottom:10px;">
-            <strong style="font-size:15px;">Bài viết của bạn</strong>
-            <span class="muted" id="writingSaveStatus" style="font-size:12px;">Tự động lưu nháp trên trình duyệt</span>
-          </div>
-          <textarea class="writing-textarea" id="writingEditor" placeholder="Bắt đầu viết bài tiếng Anh tại đây..." oninput="onWritingInput('${escapeAttr(task.id)}', this.value, ${minW}, ${maxW})">${escapeHtml(draft)}</textarea>
-
-          <div class="progress-bar mt-3"><div class="progress-fill" id="writingWordBar" style="width:${pct}%;background:${statusColor};"></div></div>
-          <div class="word-stats">
-            <span id="wWordCount">${wc} từ</span>
-            <span class="muted" id="wCharCount">${draft.length} ký tự</span>
-            <span id="wStatusBadge" style="color:${statusColor};">${statusText}</span>
-          </div>
-
-          <div class="flex-row mt-4" style="justify-content:space-between;">
-            <button class="btn btn-sm btn-danger" onclick="clearWritingDraft('${escapeAttr(task.id)}')">Xóa nháp</button>
-            <button class="btn btn-sm btn-writing" onclick="downloadWritingDraft('${escapeAttr(task.id)}')">Tải bài viết (.txt)</button>
-          </div>
-        </div>
-      `;
+      renderListeningSheet();
+      renderYtList();
     }
 
-    function onWritingInput(taskId, val, minW, maxW) {
-      writingDrafts[taskId] = val;
-      saveJSON(STORAGE_KEYS.drafts, writingDrafts);
-      const wc = countWords(val);
-      const pct = minW ? Math.min(100, Math.round((wc / minW) * 100)) : 100;
-      const statusColor = wc >= minW && wc <= maxW ? "var(--success)" : wc > maxW ? "var(--warning)" : "var(--writing)";
-      const statusText = wc === 0 ? "Chưa bắt đầu" : wc < minW ? `Cần thêm ${minW - wc} từ nữa` : wc > maxW ? "Đã vượt gợi ý tối đa" : "✓ Đạt mục tiêu số từ!";
-
-      $("#wWordCount").textContent = `${wc} từ`;
-      $("#wCharCount").textContent = `${val.length} ký tự`;
-      const bar = $("#writingWordBar");
-      bar.style.width = `${pct}%`;
-      bar.style.background = statusColor;
-      const badge = $("#wStatusBadge");
-      badge.textContent = statusText;
-      badge.style.color = statusColor;
-      $("#writingSaveStatus").textContent = `Đã lưu lúc ${new Date().toLocaleTimeString("vi-VN")}`;
-    }
-
-    function toggleWritingCheck(taskId, idx, checked) {
-      writingChecks[taskId] = writingChecks[taskId] || {};
-      writingChecks[taskId][idx] = checked;
-      saveJSON(STORAGE_KEYS.checks, writingChecks);
-    }
-
-    function clearWritingDraft(taskId) {
-      if (!confirm("Xóa toàn bộ nội dung nháp của đề viết này?")) return;
-      delete writingDrafts[taskId];
-      saveJSON(STORAGE_KEYS.drafts, writingDrafts);
-      renderWriting();
-      showToast("Đã xóa nháp.");
-    }
-
-    function downloadWritingDraft(taskId) {
-      const task = examData.writing.find((t) => t.id === taskId);
-      const txt = `=== ${task ? task.title : "Writing Task"} ===\nĐề bài:\n${task ? task.prompt : ""}\n\n=== Bài làm ===\n${writingDrafts[taskId] || ""}\n`;
-      const blob = new Blob([txt], { type: "text/plain;charset=utf-8" });
-      const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
-      a.download = `${(taskId || "writing").toLowerCase()}.txt`;
-      a.click();
-      URL.revokeObjectURL(a.href);
-    }
-
-    /* =====================================================================
-       REVIEW & HISTORY
-       ===================================================================== */
-    function renderReview() {
-      $("#wrongCountPill").textContent = `${wrongIds.size} câu`;
-      $("#flagCountPill").textContent = `${flaggedIds.size} câu`;
-      $("#btnRetryWrong").disabled = wrongIds.size === 0;
-      $("#btnRetryFlagged").disabled = flaggedIds.size === 0;
-
-      const all = getAllQuizItems();
-      const wrongItems = all.filter((q) => wrongIds.has(q.id));
-      $("#wrongListBody").innerHTML = wrongItems.length
-        ? wrongItems.map((q) => `
-            <div style="padding:12px 0;border-bottom:1px solid var(--border);">
-              <div class="flex-row">
-                <span class="pill ${q._module === "listening" ? "pill-listening" : "pill-reading"}">${q._module === "listening" ? "Nghe" : "Đọc"}</span>
-                ${q.part ? `<span class="pill pill-neutral">${escapeHtml(q.part)}</span>` : ""}
-              </div>
-              <div style="font-weight:700;margin-top:6px;">${escapeHtml(q.question)}</div>
-              <div class="muted mt-2">Đáp án đúng: <strong style="color:var(--success);">${escapeHtml(formatCorrectAnswer(q))}</strong></div>
-              ${q.explanation ? `<div class="muted" style="font-size:12.5px;margin-top:2px;">${escapeHtml(q.explanation)}</div>` : ""}
-            </div>
-          `).join("")
-        : `<div class="empty-box" style="padding:20px;">Tuyệt vời! Hiện chưa có câu sai nào được lưu.</div>`;
-
-      $("#historyTableWrap").innerHTML = historyLog.length
-        ? `<table>
-            <thead><tr><th>Thời gian</th><th>Phần</th><th>Bộ đề</th><th>Chế độ</th><th>Điểm</th><th>Thời lượng</th></tr></thead>
-            <tbody>
-              ${historyLog.map((h) => `
-                <tr>
-                  <td>${escapeHtml(h.at)}</td>
-                  <td>${escapeHtml(h.module)}</td>
-                  <td>${escapeHtml(h.label)}</td>
-                  <td>${escapeHtml(h.mode)}</td>
-                  <td><strong>${escapeHtml(h.score)}</strong> (${h.pct}%)</td>
-                  <td>${escapeHtml(h.duration)}</td>
-                </tr>
-              `).join("")}
-            </tbody>
-          </table>`
-        : `<div class="empty-box" style="padding:20px;">Chưa có lịch sử làm bài.</div>`;
-    }
-
-    /* =====================================================================
-       SAFE PYTHON DICT LITERAL -> JS PARSER + AUTO NORMALIZER
-       (No eval! Supports #, single/double/triple quotes, True/False/None)
-       ===================================================================== */
-    function parsePythonOrJson(rawInput) {
-      let src = String(rawInput || "").trim();
-      if (!src) throw new Error("Nội dung trống.");
-
-      // 1. Try strict JSON first
-      try {
-        return JSON.parse(src);
-      } catch {}
-
-      // 2. Strip leading variable assignment like `de_cuong_on_tap = { ... }`
-      src = src.replace(/^\s*(?:const|let|var\s+)?[A-Za-z_]\w*\s*=\s*/, "");
-
-      // 3. Tokenize Python literal safely into JSON-compatible representation
-      const tokens = [];
-      let i = 0;
-      const n = src.length;
-
-      while (i < n) {
-        const ch = src[i];
-        // Whitespace
-        if (/\s/.test(ch)) { i++; continue; }
-        // Comment
-        if (ch === "#") {
-          while (i < n && src[i] !== "\n") i++;
-          continue;
-        }
-        // Strings (single, double, triple)
-        if (ch === "'" || ch === '"') {
-          let quote = ch;
-          if (src.slice(i, i + 3) === quote.repeat(3)) {
-            quote = quote.repeat(3);
-            i += 3;
-          } else {
-            i += 1;
-          }
-          let str = "";
-          while (i < n) {
-            if (src.slice(i, i + quote.length) === quote) {
-              i += quote.length;
-              break;
-            }
-            if (src[i] === "\\" && i + 1 < n) {
-              const nxt = src[i + 1];
-              if (nxt === "n") str += "\n";
-              else if (nxt === "t") str += "\t";
-              else if (nxt === "r") str += "\r";
-              else if (nxt === "u" && /^[0-9a-fA-F]{4}$/.test(src.slice(i + 2, i + 6))) {
-                str += String.fromCharCode(parseInt(src.slice(i + 2, i + 6), 16));
-                i += 4;
-              } else str += nxt;
-              i += 2;
-            } else {
-              str += src[i++];
-            }
-          }
-          tokens.push({ t: "str", v: str });
-          continue;
-        }
-        // Prefixed string r"..." / u"..." / f"..." (only simple literal support)
-        if ((ch === "r" || ch === "u" || ch === "b") && (src[i + 1] === "'" || src[i + 1] === '"')) {
-          const isRaw = ch === "r";
-          i++;
-          let quote = src[i];
-          if (src.slice(i, i + 3) === quote.repeat(3)) {
-            quote = quote.repeat(3); i += 3;
-          } else { i += 1; }
-          let str = "";
-          while (i < n && src.slice(i, i + quote.length) !== quote) {
-            if (!isRaw && src[i] === "\\" && i + 1 < n) { str += src[i + 1]; i += 2; }
-            else str += src[i++];
-          }
-          i += quote.length;
-          tokens.push({ t: "str", v: str });
-          continue;
-        }
-        // Punctuation
-        if ("{}[],:()".includes(ch)) {
-          tokens.push({ t: ch, v: ch });
-          i++;
-          continue;
-        }
-        // Numbers
-        if (/[0-9-]/.test(ch)) {
-          let m = src.slice(i).match(/^-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/);
-          if (m) {
-            tokens.push({ t: "num", v: Number(m[0]) });
-            i += m[0].length;
-            continue;
-          }
-        }
-        // Identifiers / Keywords
-        let mId = src.slice(i).match(/^[A-Za-z_]\w*/);
-        if (mId) {
-          const w = mId[0];
-          i += w.length;
-          if (w === "True") tokens.push({ t: "lit", v: true });
-          else if (w === "False") tokens.push({ t: "lit", v: false });
-          else if (w === "None") tokens.push({ t: "lit", v: null });
-          else tokens.push({ t: "id", v: w });
-          continue;
-        }
-        throw new Error(`Ký tự không hợp lệ gần vị trí ${i}: "${src.slice(i, i + 20)}"`);
+    function toggleListenDone() {
+      state.listenDone[currentYtId] = !state.listenDone[currentYtId];
+      if (state.listenDone[currentYtId]) {
+        const t = YT_TESTS.find(x => x.id === currentYtId);
+        addHistory(`Nghe · ${t.title}`, "Hoàn thành", "Tự đánh dấu");
+        showToast("🎉 Đã đánh dấu hoàn thành bài nghe!");
       }
-
-      // Recursive descent parser
-      let pos = 0;
-      const peek = () => tokens[pos];
-      const next = () => tokens[pos++];
-
-      function parseValue() {
-        const tok = peek();
-        if (!tok) throw new Error("Dữ liệu kết thúc đột ngột.");
-        if (tok.t === "str") {
-          next();
-          // Python implicit adjacent string concatenation
-          let combined = tok.v;
-          while (peek() && peek().t === "str") combined += next().v;
-          return combined;
-        }
-        if (tok.t === "num" || tok.t === "lit") return next().v;
-        if (tok.t === "[" || tok.t === "(") {
-          const close = tok.t === "[" ? "]" : ")";
-          next();
-          const arr = [];
-          while (peek() && peek().t !== close) {
-            arr.push(parseValue());
-            if (peek() && peek().t === ",") next();
-            else break;
-          }
-          if (!peek() || peek().t !== close) throw new Error(`Thiếu dấu đóng '${close}'.`);
-          next();
-          return arr;
-        }
-        if (tok.t === "{") {
-          next();
-          const obj = {};
-          while (peek() && peek().t !== "}") {
-            const kTok = peek();
-            let k;
-            if (kTok.t === "str" || kTok.t === "id" || kTok.t === "num") k = String(next().v);
-            else throw new Error("Khóa (key) trong dictionary phải là chuỗi hoặc tên.");
-            if (!peek() || peek().t !== ":") throw new Error(`Thiếu dấu ':' sau khóa "${k}".`);
-            next();
-            obj[k] = parseValue();
-            if (peek() && peek().t === ",") next();
-            else break;
-          }
-          if (!peek() || peek().t !== "}") throw new Error("Thiếu dấu đóng '}'.");
-          next();
-          return obj;
-        }
-        throw new Error(`Không nhận diện được token "${tok.v}".`);
-      }
-
-      return parseValue();
+      saveState();
+      selectYtTest(currentYtId, currentChapterStart);
     }
 
-    function normalizeOptionAnswer(ans, options) {
-      if (typeof ans === "number") {
-        // If 1-based? Keep 0-based unless out of range
-        if (ans >= 0 && ans < options.length) return ans;
-        if (ans > 0 && ans <= options.length) return ans - 1;
-        return 0;
-      }
-      const s = String(ans ?? "").trim();
-      const letterMatch = s.match(/^([A-Da-d])(?:\.|\)|$)/);
-      if (letterMatch) {
-        const idx = letterMatch[1].toUpperCase().charCodeAt(0) - 65;
-        if (idx >= 0 && idx < options.length) return idx;
-      }
-      const exactIdx = options.findIndex((o) => String(o).trim().toLowerCase() === s.toLowerCase());
-      return exactIdx >= 0 ? exactIdx : 0;
+    function saveListenNote() {
+      state.listenNotes[currentYtId] = document.getElementById("listenNotes").value;
+      saveState();
     }
 
-    function normalizeQuestionItem(raw, fallbackMeta, idx) {
-      const qText = raw.question ?? raw.q ?? raw.prompt ?? raw.cau_hoi ?? "";
-      if (!qText) return null;
-      const rawOpts = raw.options ?? raw.choices ?? raw.dap_an_chon ?? raw.answers ?? null;
-      let options = null;
-      if (Array.isArray(rawOpts)) {
-        options = rawOpts.map((x) => typeof x === "object" ? (x.text ?? x.label ?? JSON.stringify(x)) : String(x));
-      } else if (rawOpts && typeof rawOpts === "object") {
-        options = Object.keys(rawOpts).sort().map((k) => `${rawOpts[k]}`);
-      }
-      const ansRaw = raw.answer ?? raw.correct ?? raw.key ?? raw.dap_an ?? "";
-      const isInput = raw.type === "input" || !options || options.length === 0;
-      return {
-        id: raw.id || `${fallbackMeta.prefix}-${Date.now().toString(36)}-${idx}`,
-        set: raw.set || raw.test || fallbackMeta.set || "",
-        part: raw.part || fallbackMeta.part || "",
-        youtube: raw.youtube || raw.video || raw.url || raw.audio || fallbackMeta.youtube || "",
-        transcript: raw.transcript || raw.script || fallbackMeta.transcript || "",
-        passage: raw.passage || raw.text || raw.context || fallbackMeta.passage || "",
-        question: String(qText),
-        type: isInput ? "input" : "mcq",
-        options: isInput ? undefined : options,
-        answer: isInput ? String(ansRaw) : normalizeOptionAnswer(ansRaw, options),
-        acceptedAnswers: isInput
-          ? (Array.isArray(raw.acceptedAnswers) ? raw.acceptedAnswers : [String(ansRaw)])
-          : undefined,
-        explanation: raw.explanation || raw.explain || raw.note || raw.giai_thich || ""
+    function setSheetVal(qNum, val) {
+      if (!state.listenSheets[currentYtId]) state.listenSheets[currentYtId] = {};
+      state.listenSheets[currentYtId][qNum] = val;
+      saveState();
+      renderListeningSheet();
+    }
+
+    function renderListeningSheet(showResult = false) {
+      const sheet = state.listenSheets[currentYtId] || {};
+      const key = state.listenKeys[currentYtId] || {};
+
+      const statusCls = (qNum) => {
+        if (!showResult || !key[qNum]) return "";
+        const u = String(sheet[qNum] || "").trim().toLowerCase();
+        const k = String(key[qNum]).trim().toLowerCase();
+        return u === k ? "correct" : "wrong";
       };
+
+      // Part 1 (1-5) & Part 3 (11-15): A/B/C
+      let p13 = "";
+      [1,2,3,4,5,11,12,13,14,15].forEach(n => {
+        const val = (sheet[n] || "").toUpperCase();
+        p13 += `<div class="sheet-q ${statusCls(n)}">
+          <label>#${n}</label>
+          <div class="sheet-opts">
+            ${["A","B","C"].map(ch => `<button class="opt-mini ${val===ch?"sel":""}" onclick="setSheetVal(${n},'${ch}')">${ch}</button>`).join("")}
+          </div>
+        </div>`;
+      });
+      document.getElementById("sheetPart13").innerHTML = p13;
+
+      // Part 2 (6-10): A-H dropdown
+      let p2 = "";
+      [6,7,8,9,10].forEach(n => {
+        const val = (sheet[n] || "").toUpperCase();
+        p2 += `<div class="sheet-q ${statusCls(n)}">
+          <label>#${n}</label>
+          <select class="sheet-input" onchange="setSheetVal(${n}, this.value)">
+            <option value="">--</option>
+            ${["A","B","C","D","E","F","G","H"].map(ch => `<option value="${ch}" ${val===ch?"selected":""}>${ch}</option>`).join("")}
+          </select>
+        </div>`;
+      });
+      document.getElementById("sheetPart2").innerHTML = p2;
+
+      // Part 4 & 5 (16-25): Free input
+      let p45 = "";
+      for (let n = 16; n <= 25; n++) {
+        const val = sheet[n] || "";
+        const hintKey = showResult && key[n] ? ` title="Đáp án: ${escapeHtml(key[n])}"` : "";
+        p45 += `<div class="sheet-q ${statusCls(n)}"${hintKey} style="flex-direction:column;align-items:stretch;gap:4px;">
+          <div class="between"><label>#${n}</label>${showResult && key[n] && statusCls(n)==="wrong" ? `<span style="font-size:11px;color:var(--danger);font-weight:700;">${escapeHtml(key[n])}</span>` : ""}</div>
+          <input class="sheet-input" type="text" value="${escapeHtml(val)}" placeholder="Nhập từ/số..." oninput="if(!state.listenSheets[currentYtId])state.listenSheets[currentYtId]={};state.listenSheets[currentYtId][${n}]=this.value;saveState();" />
+        </div>`;
+      }
+      document.getElementById("sheetPart45").innerHTML = p45;
     }
 
-    function flattenBranchQuestions(node, meta, out) {
-      if (!node) return;
-      if (Array.isArray(node)) {
-        node.forEach((item, idx) => {
-          if (item && typeof item === "object") {
-            const norm = normalizeQuestionItem(item, meta, out.length + idx);
-            if (norm) out.push(norm);
-          }
-        });
-        return;
-      }
-      if (typeof node === "object") {
-        // Container holding { questions: [...], youtube, transcript, passage }
-        const childMeta = {
-          ...meta,
-          youtube: node.youtube || node.video || node.url || meta.youtube,
-          transcript: node.transcript || node.script || meta.transcript,
-          passage: node.passage || node.context || meta.passage
-        };
-        if (Array.isArray(node.questions)) {
-          flattenBranchQuestions(node.questions, childMeta, out);
-          return;
-        }
-        // Else recurse on nested dict keys (e.g., { "KET 5": { "Part 1": [...] } })
-        Object.entries(node).forEach(([k, v]) => {
-          if (["youtube", "video", "url", "transcript", "script", "passage", "context", "title"].includes(k)) return;
-          const nextMeta = { ...childMeta };
-          if (/part\s*\d/i.test(k)) nextMeta.part = k;
-          else if (!nextMeta.set || /ket|test|track|đề/i.test(k)) nextMeta.set = k;
-          else if (!nextMeta.part) nextMeta.part = k;
-          flattenBranchQuestions(v, nextMeta, out);
-        });
+    function toggleKeyEditor() {
+      const box = document.getElementById("keyEditorBox");
+      box.style.display = box.style.display === "none" ? "block" : "none";
+      const curKey = state.listenKeys[currentYtId] || {};
+      if (Object.keys(curKey).length) {
+        document.getElementById("keyEditorInput").value = Object.entries(curKey).sort((a,b)=>a[0]-b[0]).map(([k,v]) => `${k}: ${v}`).join("\n");
       }
     }
 
-    function normalizeImportedData(obj) {
-      const result = { isSample: false, title: obj.title || "Bộ đề Tiếng Anh TACB1", listening: [], reading: [], writing: [] };
-
-      if (typeof obj !== "object" || obj === null) throw new Error("Dữ liệu gốc phải là dictionary/object JSON.");
-
-      // Find Listening / Reading / Writing branches case-insensitively
-      Object.entries(obj).forEach(([k, v]) => {
-        const kl = k.toLowerCase();
-        if (kl === "title" || kl === "issample") return;
-        if (kl.includes("listen") || kl.includes("nghe")) {
-          flattenBranchQuestions(v, { prefix: "L", set: "", part: "" }, result.listening);
-        } else if (kl.includes("read") || kl.includes("đọc") || kl.includes("doc")) {
-          flattenBranchQuestions(v, { prefix: "R", set: "Reading", part: "" }, result.reading);
-        } else if (kl.includes("writ") || kl.includes("viết") || kl.includes("viet")) {
-          const arr = Array.isArray(v) ? v : Object.values(v || {});
-          arr.forEach((w, idx) => {
-            if (w && typeof w === "object") {
-              result.writing.push({
-                id: w.id || `W-${idx + 1}`,
-                title: w.title || w.name || `Đề viết ${idx + 1}`,
-                part: w.part || "Writing",
-                minWords: Number(w.minWords || w.min_words || 25),
-                maxWords: Number(w.maxWords || w.max_words || 100),
-                prompt: w.prompt || w.question || w.de_bai || "",
-                checklist: Array.isArray(w.checklist) ? w.checklist : [],
-                tips: w.tips || w.hints || w.goi_y || "",
-                sampleAnswer: w.sampleAnswer || w.sample || w.bai_mau || ""
-              });
-            }
-          });
+    function saveListeningKey() {
+      const raw = document.getElementById("keyEditorInput").value;
+      const parsed = {};
+      // Match patterns like "1A", "1. A", "16: 7.30", "17 green"
+      const lines = raw.split(/[\n,;]+/).map(s => s.trim()).filter(Boolean);
+      lines.forEach(line => {
+        // Check compact pairs like "1A 2B 3C"
+        const compacts = [...line.matchAll(/\b([1-9]|1[0-9]|2[0-5])\s*[:.\-\s]?\s*([A-Ha-h])\b/g)];
+        if (compacts.length >= 2 || (compacts.length === 1 && compacts[0][0].trim() === line)) {
+          compacts.forEach(m => { parsed[Number(m[1])] = m[2].toUpperCase(); });
+        } else {
+          const m = line.match(/^([1-9]|1[0-9]|2[0-5])\s*[:.\-\s]+\s*(.+)$/);
+          if (m) parsed[Number(m[1])] = m[2].trim();
         }
       });
-
-      // Fallback: if no recognized top-level branch, treat all arrays as Reading
-      if (!result.listening.length && !result.reading.length && !result.writing.length) {
-        flattenBranchQuestions(obj, { prefix: "Q", set: "Tổng hợp", part: "" }, result.reading);
+      const count = Object.keys(parsed).length;
+      if (count === 0) {
+        document.getElementById("keyStatusMsg").textContent = "Chưa nhận diện được đáp án. Thử viết dạng: 1A 2B hoặc 16: green";
+        return;
       }
+      state.listenKeys[currentYtId] = parsed;
+      saveState();
+      document.getElementById("keyStatusMsg").textContent = `Đã lưu ${count}/25 đáp án!`;
+      showToast(`✅ Đã lưu ${count} đáp án cho đề này.`);
+    }
 
-      if (!result.listening.length && !result.reading.length && !result.writing.length) {
-        throw new Error("Không trích xuất được câu hỏi nào. Hãy kiểm tra lại cấu trúc keys (Listening, Reading, Writing, question, options, answer).");
+    function gradeListeningSheet() {
+      const key = state.listenKeys[currentYtId] || {};
+      const sheet = state.listenSheets[currentYtId] || {};
+      const totalKey = Object.keys(key).length;
+      if (totalKey === 0) {
+        showToast("Hãy bấm 'Nhập / Sửa Key tự chấm' hoặc mở mốc Đáp án trên video trước nhé!");
+        document.getElementById("keyEditorBox").style.display = "block";
+        return;
       }
-      return result;
+      let correct = 0;
+      Object.entries(key).forEach(([n, ans]) => {
+        if (String(sheet[n] || "").trim().toLowerCase() === String(ans).trim().toLowerCase()) correct++;
+      });
+      renderListeningSheet(true);
+      const banner = document.getElementById("listenScoreBanner");
+      banner.style.display = "block";
+      const pct = Math.round((correct / totalKey) * 100);
+      banner.style.background = pct >= 70 ? "var(--success-soft)" : "var(--warning-soft)";
+      banner.style.color = pct >= 70 ? "var(--success)" : "var(--warning)";
+      banner.textContent = `Kết quả: ${correct}/${totalKey} câu đúng (${pct}%)`;
+      const t = YT_TESTS.find(x => x.id === currentYtId);
+      addHistory(`Nghe · ${t.title}`, `${correct}/${totalKey} (${pct}%)`, "Chấm bằng key");
+      saveState();
     }
 
-    function openImportModal(prefillCurrent = false) {
-      $("#importMsg").style.display = "none";
-      $("#importTextarea").value = prefillCurrent ? JSON.stringify(examData, null, 2) : "";
-      $("#importModal").classList.add("open");
+    function resetListeningSheet() {
+      state.listenSheets[currentYtId] = {};
+      document.getElementById("listenScoreBanner").style.display = "none";
+      saveState();
+      renderListeningSheet(false);
     }
 
-    function closeImportModal() {
-      $("#importModal").classList.remove("open");
-    }
-
-    function applyImport() {
-      const msgEl = $("#importMsg");
-      try {
-        const parsed = parsePythonOrJson($("#importTextarea").value);
-        const normalized = normalizeImportedData(parsed);
-        examData = normalized;
-        saveJSON(STORAGE_KEYS.data, examData);
-        msgEl.className = "import-msg ok";
-        msgEl.style.display = "block";
-        msgEl.textContent = `Nạp thành công! Nghe: ${normalized.listening.length} câu · Đọc: ${normalized.reading.length} câu · Viết: ${normalized.writing.length} đề.`;
-        showToast("Đã cập nhật bộ đề mới!");
-        setTimeout(() => {
-          closeImportModal();
-          switchView("home");
-        }, 900);
-      } catch (err) {
-        msgEl.className = "import-msg err";
-        msgEl.style.display = "block";
-        msgEl.textContent = `Lỗi đọc dữ liệu: ${err.message}`;
+    // Web Speech API TTS Listening
+    function speakScript(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast("Trình duyệt không hỗ trợ Web Speech TTS.");
+        return;
       }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "en-GB";
+      u.rate = parseFloat(document.getElementById("ttsRate").value || "0.9");
+      window.speechSynthesis.speak(u);
+    }
+    function stopTTS() {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
     }
 
-    /* =====================================================================
-       EVENT BINDINGS & INIT
-       ===================================================================== */
-    function bindEvents() {
-      $("#btnHomeLogo").onclick = () => switchView("home");
-      $("#btnThemeToggle").onclick = toggleTheme;
-      $$(".nav-tab").forEach((b) => b.onclick = () => switchView(b.dataset.view));
+    function renderTTS() {
+      const box = document.getElementById("ttsExercises");
+      box.innerHTML = TTS_SETS.map(set => `
+        <div class="card mb-2">
+          <div class="between mb-2">
+            <h4>${escapeHtml(set.title)}</h4>
+            <div class="flex">
+              <button class="btn btn-primary btn-sm" onclick="speakScript(TTS_SETS.find(s=>s.id==='${set.id}').script)">▶ Nghe audio</button>
+              <button class="btn btn-soft btn-sm" onclick="const el=document.getElementById('sc_${set.id}');el.style.display=el.style.display==='none'?'block':'none';">📄 Hiện / Ẩn Transcript</button>
+            </div>
+          </div>
+          <div id="sc_${set.id}" class="passage-box mb-2" style="display:none;">${escapeHtml(set.script)}</div>
+          <div style="display:flex;flex-direction:column;gap:12px;">
+            ${set.questions.map((item, qi) => {
+              const k = `${set.id}_${qi}`;
+              const chosen = state.ttsAnswers[k];
+              const isAnswered = chosen !== undefined;
+              return `<div>
+                <div style="font-weight:700;margin-bottom:6px;">${escapeHtml(item.q)}</div>
+                <div class="options-list" style="flex-direction:row;flex-wrap:wrap;">
+                  ${item.opts.map((opt, oi) => {
+                    let cls = "";
+                    if (isAnswered) {
+                      if (oi === item.ans) cls = "correct";
+                      else if (oi === chosen) cls = "wrong";
+                    }
+                    return `<button class="option-card ${cls}" style="width:auto;flex:1;min-width:180px;padding:9px 12px;" onclick="pickTTS('${k}', ${oi})">
+                      <span class="opt-key">${["A","B","C"][oi]}</span><span>${escapeHtml(opt)}</span>
+                    </button>`;
+                  }).join("")}
+                </div>
+                ${isAnswered ? `<div class="explain-box mt-1"><strong>Giải thích:</strong> ${escapeHtml(item.exp)}</div>` : ""}
+              </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `).join("");
+    }
+    function pickTTS(key, oi) {
+      state.ttsAnswers[key] = oi;
+      saveState();
+      renderTTS();
+    }
 
-      $("#btnOpenImport").onclick = () => openImportModal(false);
-      $("#btnNoticeImport").onclick = () => openImportModal(false);
-      $("#btnLoadCurrentJson").onclick = () => { $("#importTextarea").value = JSON.stringify(examData, null, 2); };
-      $("#btnCloseImport").onclick = closeImportModal;
-      $("#btnCancelImport").onclick = closeImportModal;
-      $("#btnApplyImport").onclick = applyImport;
-      $("#importModal").onclick = (e) => { if (e.target.id === "importModal") closeImportModal(); };
+    // =========================================================================
+    // 9. WRITING LAB MODULE
+    // =========================================================================
+    function switchWriteTab(tab) {
+      document.querySelectorAll("[data-wtab]").forEach(b => b.classList.toggle("active", b.dataset.wtab === tab));
+      ["studio", "rewrite", "cloze", "spelling"].forEach(t => {
+        document.getElementById(`wtab-${t}`).style.display = t === tab ? "block" : "none";
+      });
+    }
 
-      $("#importFileInput").onchange = (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        const reader = new FileReader();
-        reader.onload = () => { $("#importTextarea").value = String(reader.result || ""); };
-        reader.readAsText(file, "utf-8");
-      };
-
-      $("#btnRestoreDefaultData").onclick = () => {
-        if (!confirm("Khôi phục lại dữ liệu mẫu mặc định?")) return;
-        examData = structuredCloneSafe(DEFAULT_EXAM_DATA);
-        localStorage.removeItem(STORAGE_KEYS.data);
-        localStorage.removeItem(STORAGE_KEYS.noticeHidden);
-        showToast("Đã khôi phục dữ liệu mẫu.");
-        closeImportModal();
-        switchView("home");
-      };
-
-      $("#btnHideNotice").onclick = () => {
-        localStorage.setItem(STORAGE_KEYS.noticeHidden, "1");
-        $("#sampleNotice").classList.add("hidden");
-      };
-
-      $("#btnExportJson").onclick = () => {
-        const blob = new Blob([JSON.stringify(examData, null, 2)], { type: "applica
+    function countWords(txt) {
+      return (txt || "
