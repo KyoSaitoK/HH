@@ -1,0 +1,1958 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn tập Listening KET 5 – 6 – 7 (12 Tests)</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --card: #ffffff;
+      --surface: #eef2f7;
+      --text: #162032;
+      --muted: #5a677d;
+      --border: #d9e1ec;
+      --primary: #2563eb;
+      --primary-hover: #1d4ed8;
+      --primary-soft: #e0ebff;
+      --ok: #15803d;
+      --ok-soft: #dcfce7;
+      --bad: #b91c1c;
+      --bad-soft: #fee2e2;
+      --warn: #b45309;
+      --warn-soft: #fef3c7;
+      --shadow: 0 2px 10px rgba(15, 23, 42, 0.06);
+      --radius: 14px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --surface: #273449;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #334155;
+      --primary: #3b82f6;
+      --primary-hover: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.2);
+      --ok: #4ade80;
+      --ok-soft: rgba(22, 163, 74, 0.22);
+      --bad: #f87171;
+      --bad-soft: rgba(220, 38, 38, 0.22);
+      --warn: #fbbf24;
+      --warn-soft: rgba(217, 119, 6, 0.22);
+      --shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    a { color: var(--primary); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: var(--card);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+    .header-inner {
+      max-width: 1220px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand small {
+      color: var(--muted);
+      font-size: 0.8rem;
+    }
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .container {
+      max-width: 1220px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+
+    button, select, input[type="text"], textarea {
+      font: inherit;
+      color: var(--text);
+    }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 0.88rem;
+      font-weight: 500;
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .btn:hover { background: var(--surface); }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-ok { background: var(--ok-soft); border-color: var(--ok); color: var(--ok); }
+    .btn-bad { background: var(--bad-soft); border-color: var(--bad); color: var(--bad); }
+    .btn-warn { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+    .btn-sm { padding: 4px 9px; font-size: 0.8rem; border-radius: 8px; }
+    .btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Filter & Stats Bar */
+    .top-panel {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+    }
+    .pills { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+
+    .summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .summary-strip strong { color: var(--text); }
+
+    /* Test Grid */
+    .test-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .test-card {
+      text-align: left;
+      background: var(--card);
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 11px 13px;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+      transition: transform 0.12s, border-color 0.15s;
+    }
+    .test-card:hover { transform: translateY(-1px); border-color: var(--primary); }
+    .test-card.active {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .test-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+    .badge {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      background: var(--surface);
+      color: var(--muted);
+    }
+    .badge-ok { background: var(--ok-soft); color: var(--ok); }
+    .badge-warn { background: var(--warn-soft); color: var(--warn); }
+    .test-card-meta {
+      margin-top: 4px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+    }
+    .progress-track {
+      height: 5px;
+      border-radius: 999px;
+      background: var(--surface);
+      margin-top: 8px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: var(--primary);
+      transition: width 0.25s;
+    }
+
+    /* Main Workspace */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05fr) minmax(0, 1.15fr);
+      gap: 16px;
+      align-items: start;
+    }
+    @media (max-width: 940px) {
+      .workspace { grid-template-columns: 1fr; }
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+    }
+    .sticky-player {
+      position: sticky;
+      top: 76px;
+    }
+    @media (max-width: 940px) {
+      .sticky-player { position: static; }
+    }
+
+    .video-wrap {
+      position: relative;
+      width: 100%;
+      padding-top: 56.25%;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #000;
+      margin: 10px 0;
+    }
+    .video-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .chapters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin: 10px 0;
+    }
+    .timer-box {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      margin-top: 10px;
+    }
+    .timer-display {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 1.25rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+    }
+    .timer-danger { color: var(--bad); }
+
+    .note-box { margin-top: 12px; }
+    .note-box label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--muted);
+    }
+    .note-box textarea {
+      width: 100%;
+      min-height: 82px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: var(--surface);
+      padding: 9px 11px;
+      resize: vertical;
+      font-size: 0.88rem;
+    }
+
+    /* Parts & Questions */
+    .part-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .part-section {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      margin-bottom: 12px;
+    }
+    .part-header {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+    }
+    .part-header h3 { margin: 0; font-size: 1rem; }
+    .part-desc {
+      margin: 0 0 10px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .q-row {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      margin-bottom: 8px;
+      background: var(--card);
+    }
+    .q-row.is-ok { border-color: var(--ok); background: var(--ok-soft); }
+    .q-row.is-bad { border-color: var(--bad); background: var(--bad-soft); }
+
+    .q-top {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .q-label {
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .q-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-top: 8px;
+    }
+    .opt-btn {
+      min-width: 38px;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.86rem;
+    }
+    .opt-btn.selected {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+    .text-inp, .key-inp, .match-sel {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      padding: 6px 10px;
+      font-size: 0.88rem;
+    }
+    .text-inp { flex: 1; min-width: 170px; }
+    .key-inp { width: 58px; text-align: center; text-transform: uppercase; }
+    .hint-box {
+      margin-top: 7px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      font-size: 0.83rem;
+      border-left: 3px solid var(--primary);
+    }
+    .hint-box.warn { border-left-color: var(--warn); background: var(--warn-soft); }
+
+    .result-banner {
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface);
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.9rem;
+    }
+    .muted-small { font-size: 0.78rem; color: var(--muted); }
+    .hidden { display: none !important; }
+
+    .file-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>KET 5 – 6 – 7 Listening Hub</h1>
+        <small>12 đề nghe nguồn Mun English • Lưu tiến độ tự động • Tối ưu cho GitHub Pages</small>
+      </div>
+      <div class="toolbar">
+        <button class="btn btn-sm" id="btn-theme" title="Đổi giao diện Sáng / Tối">🌙 Tối</button>
+        <button class="btn btn-sm" id="btn-export">⬇ Xuất JSON</button>
+        <label class="btn btn-sm file-label" for="inp-import">
+          ⬆ Nhập JSON
+          <input type="file" id="inp-import" accept=".json" class="hidden" />
+        </label>
+        <button class="btn btn-sm btn-bad" id="btn-reset-all">Xóa tất cả</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="top-panel">
+      <div class="filter-bar">
+        <div class="pills" id="book-filters">
+          <button class="btn btn-sm active" data-book="ALL">Tất cả (12)</button>
+          <button class="btn btn-sm" data-book="KET 5">KET 5 (4)</button>
+          <button class="btn btn-sm" data-book="KET 6">KET 6 (4)</button>
+          <button class="btn btn-sm" data-book="KET 7">KET 7 (4)</button>
+        </div>
+        <div class="summary-strip" id="global-stats"></div>
+      </div>
+
+      <div class="test-grid" id="test-grid"></div>
+    </section>
+
+    <section class="workspace">
+      <!-- Left: YouTube Player & Controls -->
+      <div class="panel sticky-player">
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; flex-wrap:wrap;">
+          <div>
+            <h2 id="active-title" style="margin:0; font-size:1.1rem;"></h2>
+            <div class="muted-small" id="active-subtitle"></div>
+          </div>
+          <a id="active-yt-link" target="_blank" rel="noopener" class="btn btn-sm">Mở YouTube ↗</a>
+        </div>
+
+        <div class="video-wrap">
+          <iframe
+            id="yt-player"
+            title="YouTube KET Listening Player"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen>
+          </iframe>
+        </div>
+
+        <div class="muted-small">Nhảy nhanh tới từng phần trong video:</div>
+        <div class="chapters" id="chapter-buttons"></div>
+
+        <div class="timer-box">
+          <div>
+            <span class="muted-small">Đồng hồ thi thử (30 phút)</span><br />
+            <span class="timer-display" id="timer-display">30:00</span>
+          </div>
+          <div style="display:flex; gap:6px; flex-wrap:wrap;">
+            <button class="btn btn-sm btn-primary" id="btn-timer-start">Bắt đầu</button>
+            <button class="btn btn-sm" id="btn-timer-pause">Tạm dừng</button>
+            <button class="btn btn-sm" id="btn-timer-reset">Đặt lại</button>
+          </div>
+        </div>
+
+        <div class="note-box">
+          <label for="test-notes">Ghi chú từ vựng / bẫy nghe dễ sai của đề này:</label>
+          <textarea id="test-notes" placeholder="VD: chú ý số phòng, cách đánh vần tên riêng, thông tin bị đổi ý ở cuối hội thoại..."></textarea>
+        </div>
+
+        <div class="muted-small" style="margin-top:8px;">
+          Playlist gốc: <a href="https://youtube.com/playlist?list=PLTxDdRciGNFfFgKbJORrtUEPv9wNYIqIC" target="_blank" rel="noopener">Key English Test (KET A2) - Mun English</a>.
+          Nếu mở trực tiếp file cục bộ (<code>file://</code>) bị lỗi video, hãy chạy trên GitHub Pages hoặc bấm <em>Mở YouTube ↗</em>.
+        </div>
+      </div>
+
+      <!-- Right: Interactive Answer Sheet -->
+      <div class="panel">
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center; margin-bottom:10px;">
+          <div class="pills" id="part-tabs">
+            <button class="btn btn-sm active" data-part="ALL">Tất cả</button>
+            <button class="btn btn-sm" data-part="P1">Part 1</button>
+            <button class="btn btn-sm" data-part="P2">Part 2</button>
+            <button class="btn btn-sm" data-part="P3">Part 3</button>
+            <button class="btn btn-sm" data-part="P4">Part 4</button>
+            <button class="btn btn-sm" data-part="P5">Part 5</button>
+            <button class="btn btn-sm" data-part="WRONG">Ôn câu sai</button>
+          </div>
+        </div>
+
+        <div style="display:flex; flex-wrap:wrap; gap:8px; margin-bottom:12px;">
+          <button class="btn btn-sm btn-primary" id="btn-check-test">✔ Chấm điểm (P4–P5 & Key đã lưu)</button>
+          <button class="btn btn-sm" id="btn-toggle-hints">👁 Hiện tất cả gợi ý đáp án</button>
+          <button class="btn btn-sm" id="btn-toggle-key-edit">🔑 Khóa / Sửa Key chữ (P1–P3)</button>
+          <button class="btn btn-sm btn-bad" id="btn-reset-test">Làm lại đề này</button>
+        </div>
+
+        <div class="result-banner" id="score-banner"></div>
+
+        <div id="questions-container" style="margin-top:12px;"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =====================================================================
+       DỮ LIỆU 12 ĐỀ NGHE KET 5, 6, 7 (NGUỒN: MUN ENGLISH PLAYLIST)
+       Có thể copy nguyên biến KET_567_TESTS này sang file index.html khác.
+       ===================================================================== */
+    const KET_567_TESTS = [
+      /* ---------------- KET 5 ---------------- */
+      {
+        id: "ket5-t1", book: "KET 5", test: 1, title: "KET 5 – Test 1",
+        videoId: "yfKDs7im3z8", duration: "26:48",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 267, time: "04:27" },
+          { id: "P3", label: "Part 3", sec: 443, time: "07:23" },
+          { id: "P4", label: "Part 4", sec: 671, time: "11:11" },
+          { id: "P5", label: "Part 5", sec: 876, time: "14:36" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1097, time: "18:17" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video. Bấm 'Gợi ý' để đối chiếu chi tiết nghe được.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Cách Jill đến trận bóng", hint: "walk (đi bộ)" },
+              { id: "2", label: "Q2 – Ai sắp đến thăm người phụ nữ", hint: "sister's son / nephew (nay đã làm bố, không mang em bé)" },
+              { id: "3", label: "Q3 – Ruby sẽ làm gì tối nay", hint: "go to the cinema (đi xem phim)" },
+              { id: "4", label: "Q4 – Giá chiếc bàn của người phụ nữ", hint: "£66.50 (người đàn ông £60.50)" },
+              { id: "5", label: "Q5 – Đồng hồ người đàn ông ở đâu", hint: "on the bath (trên bồn tắm)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Nối nhà hàng – vấn đề (A–H)",
+            desc: "6 mục liệt kê theo thứ tự xuất hiện trong băng (mục đầu thường là Ví dụ 0).",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "The Rose Garden", hint: "too cold / bàn để ngoài trời" },
+              { id: "p2-2", label: "Carla's Cafe", hint: "not big enough / quá nhỏ cho cả lớp" },
+              { id: "p2-3", label: "Pizza Place", hint: "lights too low / quá tối khó đọc menu" },
+              { id: "p2-4", label: "Curry House", hint: "fully booked / đã kín bàn thứ Bảy" },
+              { id: "p2-5", label: "Captain Crab", hint: "music too loud / nhạc quá ồn" },
+              { id: "p2-6", label: "Carlton Hotel", hint: "too expensive / quá đắt" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Helen & Sam – Ban nhạc rock",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Ngày Sam đến tập thử", hint: "Thursday (thứ Sáu Nick bận)" },
+              { id: "12", label: "Q12 – Hẹn gặp lúc/ở đâu", hint: "Helen's flat at 7:30 (tập ở gara nhà bố Nick)" },
+              { id: "13", label: "Q13 – Sam nên mang theo gì", hint: "a warm sweater (áo len ấm)" },
+              { id: "14", label: "Q14 – Buổi diễn tiếp theo ở đâu", hint: "at the college (trước sinh nhật 18 tuổi anh trai)" },
+              { id: "15", label: "Q15 – Tiền công mỗi người/đêm", hint: "£25 (cả nhóm £110, Nick giữ £10 quảng cáo)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Tiệc họp lớp Romford School",
+            desc: "Chấm tự động theo dữ liệu trong băng nghe.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Date (ngày tổ chức)", answers: ["7 september", "7th september", "september 7", "7 sept"], hint: "7 September" },
+              { id: "17", label: "Day (thứ)", answers: ["saturday"], hint: "Saturday" },
+              { id: "18", label: "Margaret's new surname (họ)", answers: ["jaggard"], hint: "Jaggard (J-A-G-G-A-R-D)" },
+              { id: "19", label: "Address (số nhà, Park Road)", answers: ["11", "11 park road"], hint: "11 Park Road" },
+              { id: "20", label: "Bring (mang theo gì)", answers: ["photos", "some photos", "photographs"], hint: "photos" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – SeaWorld",
+            desc: "Chấm tự động. Chú ý giờ chiếu phim và giờ ngồi vào chỗ.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Closed in (tháng đóng cửa)", answers: ["march"], hint: "March" },
+              { id: "22", label: "Short film time / nơi xem", answers: ["11:00", "11", "11 am", "visitor centre", "visitor center"], hint: "11:00 (tại Visitor Centre)" },
+              { id: "23", label: "Dolphin Show time", answers: ["2:15", "2:15 pm", "14:15", "2:00", "2"], hint: "2:15 (ngồi vào ghế trước 2:00)" },
+              { id: "24", label: "Shop sells (cửa hàng bán gì)", answers: ["toys and books", "toys", "books"], hint: "toys and books" },
+              { id: "25", label: "Child ticket price (vé trẻ em)", answers: ["4.25", "£4.25"], hint: "£4.25 (người lớn £7)" }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket5-t2", book: "KET 5", test: 2, title: "KET 5 – Test 2",
+        videoId: "gawMhs1nYb0", duration: "26:02",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 276, time: "04:36" },
+          { id: "P3", label: "Part 3", sec: 467, time: "07:47" },
+          { id: "P4", label: "Part 4", sec: 667, time: "11:07" },
+          { id: "P5", label: "Part 5", sec: 861, time: "14:21" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1084, time: "18:04" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Nơi gặp nhau", hint: "outside the cinema (6:00)" },
+              { id: "2", label: "Q2 – Ngày sinh nhật Emma", hint: "21st July" },
+              { id: "3", label: "Q3 – Đồng hồ của Nora ở đâu", hint: "her mum is wearing it (mẹ đang đeo nhầm)" },
+              { id: "4", label: "Q4 – Giá vé trận bóng rổ tối nay", hint: "£3.50 (bình thường £6)" },
+              { id: "5", label: "Q5 – Anh/em trai của cậu bé", hint: "blonde hair + glasses (tóc vàng, đeo kính)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Chuyến mua sắm của Amy – ai mua gì (A–H)",
+            desc: "Các mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "Amy", hint: "video" },
+              { id: "p2-2", label: "Alison", hint: "suitcase (vali)" },
+              { id: "p2-3", label: "Helen", hint: "magazine (tạp chí về điện thoại)" },
+              { id: "p2-4", label: "Lucy", hint: "sweater (tặng sinh nhật mẹ)" },
+              { id: "p2-5", label: "Carrie / Kerry", hint: "picture of band / CD (⚠ kiểm tra mục đáp án 18:04)", warn: true }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Jamie & mẹ – Căn hộ mới",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Khoảng cách tới trường", hint: "20 minutes by bicycle" },
+              { id: "12", label: "Q12 – Cửa hàng dưới tầng", hint: "shoe shop (ít khách, khá yên tĩnh)" },
+              { id: "13", label: "Q13 – Tiền thuê mỗi người/tuần", hint: "£40 (£200 chia 5)" },
+              { id: "14", label: "Q14 – Thiết bị căn hộ không có", hint: "washing machine (máy giặt)" },
+              { id: "15", label: "Q15 – Ngày chuyển nhà", hint: "Sunday (bố mẹ giúp Chủ nhật)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Vé nhà hát Queen's Theatre",
+            desc: "Chấm tự động theo dữ liệu trong băng.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Day / time chosen", answers: ["wednesday evening", "wednesday"], hint: "Wednesday evening" },
+              { id: "17", label: "Seats / Price per ticket", answers: ["8.50", "£8.50", "17", "£17", "near the back"], hint: "near the back / £8.50 each (£17 total)" },
+              { id: "18", label: "Ticket office street", answers: ["ferret", "ferret road", "feret", "feret road"], hint: "Ferret / Feret Road (⚠ kiểm tra chính tả khi đánh vần ở phần nghe)", warn: true },
+              { id: "19", label: "Show starts", answers: ["7:45", "7:45 pm", "19:45"], hint: "7:45 p.m." },
+              { id: "20", label: "Bus number", answers: ["136"], hint: "136" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Cuộc thi du lịch Scotland",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Length of stay (số đêm)", answers: ["3", "3 nights", "three", "three nights"], hint: "3 nights" },
+              { id: "22", label: "Hotel name", answers: ["falkirk", "the falkirk"], hint: "Falkirk (F-A-L-K-I-R-K)" },
+              { id: "23", label: "Hotel facility (được dùng miễn phí)", answers: ["golf course", "golf"], hint: "golf course" },
+              { id: "24", label: "Competition closes (ngày đóng)", answers: ["thursday", "thursday midnight"], hint: "Thursday (midnight)" },
+              { id: "25", label: "Phone number", answers: ["020 86873", "02086873"], hint: "020 86... 873 (⚠ đối chiếu đủ chữ số ở phần Đáp án)", warn: true }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket5-t3", book: "KET 5", test: 3, title: "KET 5 – Test 3",
+        videoId: "df8gqnutSRI", duration: "26:42",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 307, time: "05:07" },
+          { id: "P3", label: "Part 3", sec: 488, time: "08:08" },
+          { id: "P4", label: "Part 4", sec: 702, time: "11:42" },
+          { id: "P5", label: "Part 5", sec: 880, time: "14:40" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1094, time: "18:14" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Cậu bé nào là Peter", hint: "standing in the middle (đứng ở giữa)" },
+              { id: "2", label: "Q2 – Ngày đi xem phim", hint: "Tuesday (thứ Ba)" },
+              { id: "3", label: "Q3 – Sẽ làm gì thứ Bảy", hint: "go to the beach (đi biển)" },
+              { id: "4", label: "Q4 – Số nhà của Paul", hint: "33 (Kevin ở 31, nhà bán 32)" },
+              { id: "5", label: "Q5 – Đặt máy tính ở đâu", hint: "living room (phòng khách)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Trang phục từng người mặc đi tiệc (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "Sue", hint: "long skirt (váy dài)" },
+              { id: "p2-2", label: "Emma", hint: "sweater with gold flowers" },
+              { id: "p2-3", label: "Mike", hint: "black jeans" },
+              { id: "p2-4", label: "Michelle", hint: "blue Chinese dress" },
+              { id: "p2-5", label: "Rachel", hint: "blouse with silver buttons" },
+              { id: "p2-6", label: "Jason", hint: "T-shirt (áo thun đi làm)" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Zach & Maria – Túi thể thao",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Màu túi thể thao", hint: "blue (cặp sách mới màu đen trắng)" },
+              { id: "12", label: "Q12 – Kích cỡ / tình trạng", hint: "quite large, needs a wash" },
+              { id: "13", label: "Q13 – Túi đang ở đâu", hint: "in the classroom" },
+              { id: "14", label: "Q14 – Bên trong có gì", hint: "school uniform (đồng phục)" },
+              { id: "15", label: "Q15 – Đem túi đến đâu tối nay", hint: "Zach's home (về nhà chiều nay)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Hồ bơi",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Closed on (ngày nghỉ)", answers: ["monday"], hint: "Monday" },
+              { id: "17", label: "Opens at (giờ mở cửa)", answers: ["6:00", "6", "6 am", "6:00 am"], hint: "6:00 a.m." },
+              { id: "18", label: "Price for 10 lessons", answers: ["70", "£70", "7.50", "£7.50"], hint: "£70 (lẻ £7.50/buổi)" },
+              { id: "19", label: "Next course begins", answers: ["9 march", "9th march", "march 9"], hint: "9 March" },
+              { id: "20", label: "Teacher's surname", answers: ["fowler", "roy fowler"], hint: "Roy Fowler (F-O-W-L-E-R)" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Vé xem phim miễn phí",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Usual ticket price", answers: ["5", "£5"], hint: "£5" },
+              { id: "22", label: "Film name", answers: ["the elephant doctor", "elephant doctor"], hint: "The Elephant Doctor" },
+              { id: "23", label: "Address (27 ... Road)", answers: ["argyle", "27 argyle road", "argyle road"], hint: "27 Argyle Road (⚠ kiểm tra chữ cuối khi đánh vần)", warn: true },
+              { id: "24", label: "Arrive before (hạn chót)", answers: ["30 july", "30th july", "july 30"], hint: "30 July (Saturday)" },
+              { id: "25", label: "Max tickets / free gift", answers: ["4", "four", "book", "a book"], hint: "4 tickets/family; free gift: a book" }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket5-t4", book: "KET 5", test: 4, title: "KET 5 – Test 4",
+        videoId: "7nnlWZIWElM", duration: "25:58",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 311, time: "05:11" },
+          { id: "P3", label: "Part 3", sec: 494, time: "08:14" },
+          { id: "P4", label: "Part 4", sec: 694, time: "11:34" },
+          { id: "P5", label: "Part 5", sec: 881, time: "14:41" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1082, time: "18:02" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Hai cậu bé sẽ làm gì", hint: "play tennis (in the park)" },
+              { id: "2", label: "Q2 – Chiếc lều cô gái chọn", hint: "tent for 2 people (nhẹ hơn)" },
+              { id: "3", label: "Q3 – Xe đạp của Ruth", hint: "bag on back + water bottle" },
+              { id: "4", label: "Q4 – Nghề bố của Sarah hiện tại", hint: "drives an ambulance (tài xế xe cứu thương)" },
+              { id: "5", label: "Q5 – Bức tranh đang hỏi", hint: "summer flowers (bên dưới tranh núi)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Sắp xếp đồ trong phòng Carrie (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "Computer", hint: "desk (bàn học)" },
+              { id: "p2-2", label: "Dictionaries (books)", hint: "floor near the desk" },
+              { id: "p2-3", label: "Plant", hint: "big cupboard (by the window)" },
+              { id: "p2-4", label: "Lamp", hint: "table (near bed)" },
+              { id: "p2-5", label: "Pillow", hint: "sofa" },
+              { id: "p2-6", label: "Toy bear", hint: "shelf (kệ)" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Jim & Sarah – Đồ đi du lịch Áo",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Giày mua ở đâu / nước nào", hint: "Austria (giày Ý)" },
+              { id: "12", label: "Q12 – Sarah có thể mua ở đâu", hint: "new supermarket (Jim mua ở market)" },
+              { id: "13", label: "Q13 – Giá Jim đã trả", hint: "£48 (giá gốc £68)" },
+              { id: "14", label: "Q14 – Nên mang thêm gì", hint: "hat & lots of T-shirts (5 ngày đi bộ)" },
+              { id: "15", label: "Q15 – Vì sao nên mang điện thoại", hint: "if you get lost in the mountains" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Bài tập Sinh học",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Book name", answers: ["rivers"], hint: "Rivers" },
+              { id: "17", label: "Author (tác giả)", answers: ["martin cooper", "cooper"], hint: "Martin Cooper (C-O-O-P-E-R)" },
+              { id: "18", label: "Part / Pages", answers: ["7", "part 7", "123-127", "123 to 127"], hint: "Part 7, pages 123–127 (3rd shelf)" },
+              { id: "19", label: "Topic (nội dung)", answers: ["fish"], hint: "fish" },
+              { id: "20", label: "Finish by (hạn nộp)", answers: ["friday"], hint: "Friday" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Trường âm nhạc mùa hè",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Dates (ngày bắt đầu)", answers: ["5 july", "5th july", "july 5", "30 july", "5 july to 30 july"], hint: "5 July – 30 July" },
+              { id: "22", label: "Ages (độ tuổi)", answers: ["8-17", "8 to 17", "8 - 17"], hint: "8 to 17" },
+              { id: "23", label: "Class times (giờ học)", answers: ["9:15-11:45", "9:15 to 11:45", "9:15", "11:45"], hint: "9:15 – 11:45 (nhạc cụ: piano, guitar, drums)" },
+              { id: "24", label: "Price (học phí)", answers: ["3.25", "£3.25", "15", "£15"], hint: "£3.25/day or £15/week" },
+              { id: "25", label: "Phone number", answers: ["217 381", "217381"], hint: "217 381" }
+            ]
+          }
+        }
+      },
+
+      /* ---------------- KET 6 ---------------- */
+      {
+        id: "ket6-t1", book: "KET 6", test: 1, title: "KET 6 – Test 1",
+        videoId: "tE5ihjLrh_U", duration: "25:49",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 301, time: "05:01" },
+          { id: "P3", label: "Part 3", sec: 473, time: "07:53" },
+          { id: "P4", label: "Part 4", sec: 702, time: "11:42" },
+          { id: "P5", label: "Part 5", sec: 899, time: "14:59" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1071, time: "17:51" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Phải tắt thiết bị gì", hint: "television (TV)" },
+              { id: "2", label: "Q2 – Bút xanh của cô gái ở đâu", hint: "by the phone (cạnh điện thoại)" },
+              { id: "3", label: "Q3 – Cậu bé làm gì tối nay", hint: "watch Matthew play football" },
+              { id: "4", label: "Q4 – Con vật thấy ở Kenya", hint: "monkeys (khỉ)" },
+              { id: "5", label: "Q5 – Người đàn ông muốn mua gì", hint: "sweater (áo len ấm mặc dưới áo khoác)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Giờ học vẽ – ai vẽ ở đâu (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "David", hint: "museum (bảo tàng)" },
+              { id: "p2-2", label: "Eva", hint: "market (người mua rau)" },
+              { id: "p2-3", label: "Luke", hint: "park (picnic)" },
+              { id: "p2-4", label: "Mary", hint: "sports centre (học bơi)" },
+              { id: "p2-5", label: "Patrick", hint: "bank (lau cửa sổ)" },
+              { id: "p2-6", label: "Christina", hint: "cafe / waiter talking to customer" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Chuyến đi California của Dawn",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Cách mua vé concert", hint: "by phone (gọi phòng vé)" },
+              { id: "12", label: "Q12 – Giá vé máy bay Dawn trả", hint: "£230 (vé sinh viên)" },
+              { id: "13", label: "Q13 – Ở đâu tại California", hint: "apartment (căn hộ bạn mẹ)" },
+              { id: "14", label: "Q14 – Điều khiến Dawn bực", hint: "finished an hour early" },
+              { id: "15", label: "Q15 – Hoạt động chính các ngày", hint: "buying clothes (đi mua quần áo)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Lớp học tennis với Paul",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Day (thứ học)", answers: ["wednesday"], hint: "Wednesday" },
+              { id: "17", label: "Cost per hour", answers: ["12", "£12"], hint: "£12 (Maria trả £18 ở CLB)" },
+              { id: "18", label: "Street name", answers: ["gerald", "gerald street"], hint: "Gerald Street (G-E-R-A-L-D)" },
+              { id: "19", label: "Time", answers: ["6:15-7:15", "6:15 to 7:15", "6:15", "7:15", "6:45"], hint: "6:15 – 7:15 (⚠ nghe kỹ 'quarter past/to 7')", warn: true },
+              { id: "20", label: "Clothes (trang phục)", answers: ["shorts and a t-shirt", "shorts and t-shirt", "shorts", "t-shirt"], hint: "shorts and a T-shirt" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Khách sạn ở Ireland",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Best month (tháng đẹp nhất)", answers: ["june"], hint: "June" },
+              { id: "22", label: "Island (đảo)", answers: ["achill", "achill island"], hint: "Achill (A-C-H-I-L-L)" },
+              { id: "23", label: "Built in (năm xây dựng)", answers: ["1859"], hint: "1859" },
+              { id: "24", label: "Bedrooms (số phòng ngủ)", answers: ["36", "thirty six"], hint: "36 (tối đa 50 khách)" },
+              { id: "25", label: "Famous food (món nổi tiếng)", answers: ["fish", "fish with tomatoes"], hint: "fish (cooked with tomatoes)" }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket6-t2", book: "KET 6", test: 2, title: "KET 6 – Test 2",
+        videoId: "DkwDyhNRUFQ", duration: "28:01",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 356, time: "05:56" },
+          { id: "P3", label: "Part 3", sec: 534, time: "08:54" },
+          { id: "P4", label: "Part 4", sec: 774, time: "12:54" },
+          { id: "P5", label: "Part 5", sec: 986, time: "16:26" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1174, time: "19:34" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Ngày hẹn bác sĩ", hint: "Monday morning (9:00)" },
+              { id: "2", label: "Q2 – Cô ấy sẽ ăn gì", hint: "chicken and salad" },
+              { id: "3", label: "Q3 – Chuyến tàu sẽ đi", hint: "12:45 (đổi tàu)" },
+              { id: "4", label: "Q4 – Giá đã trả cho máy ảnh", hint: "£160 (£175 giảm £15)" },
+              { id: "5", label: "Q5 – Cuộc thi cô bé về nhất", hint: "bicycle race (bơi về nhì)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Địa điểm tổ chức tiệc – vấn đề (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "University Hotel", hint: "old / được chọn (rộng đẹp)" },
+              { id: "p2-2", label: "Brown's Cafe", hint: "closed (sửa bếp 2 tháng)" },
+              { id: "p2-3", label: "River's Hotel", hint: "not very clean / dirty" },
+              { id: "p2-4", label: "Bridge Restaurant", hint: "no rooms free / fully booked" },
+              { id: "p2-5", label: "Garden House", hint: "expensive (đắt)" },
+              { id: "p2-6", label: "Opera Cafe", hint: "too small / not big enough" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Joe hỏi khóa học tiếng Pháp",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Ngày học lớp mới bắt đầu", hint: "Wednesday" },
+              { id: "12", label: "Q12 – Khóa học phù hợp", hint: "French for tourists" },
+              { id: "13", label: "Q13 – Sĩ số lớp (tính cả Joe)", hint: "15 (đang có 14)" },
+              { id: "14", label: "Q14 – Cần tự mang theo", hint: "dictionary (sách & vở được phát)" },
+              { id: "15", label: "Q15 – Học phí cho cư dân thành phố", hint: "£145 (£170 giảm £25)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Xe buýt đi Kendal",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "First bus leaves", answers: ["6:45", "6:45 am"], hint: "6:45 a.m." },
+              { id: "17", label: "Single ticket price", answers: ["8.25", "£8.25"], hint: "£8.25 single (⚠ kiểm tra giá vé khứ hồi ở 13:37)", warn: true },
+              { id: "18", label: "Buy ticket from", answers: ["driver", "the driver", "bus driver"], hint: "driver (on the bus)" },
+              { id: "19", label: "Bus station street", answers: ["gately", "gately street", "gatelly", "gatelly street"], hint: "Gately / Gatelly (⚠ kiểm tra chính tả ở 14:00, cạnh museum)", warn: true },
+              { id: "20", label: "Shop sells", answers: ["newspapers and drinks", "drinks and newspapers"], hint: "newspapers and drinks" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Đi xem kịch cùng Michael",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Name of play", answers: ["the dinner party", "dinner party"], hint: "The Dinner Party" },
+              { id: "22", label: "Date (ngày diễn)", answers: ["29 august", "29th august", "august 29"], hint: "29 August" },
+              { id: "23", label: "Street (đường của New Theatre)", answers: ["church", "church street"], hint: "Church Street (đối diện library)" },
+              { id: "24", label: "Meet at (giờ gặp ở coffee bar)", answers: ["6:45", "6:45 pm", "18:45"], hint: "6:45 (kịch bắt đầu 8:00)" },
+              { id: "25", label: "Mobile number", answers: ["074 32316", "07432316"], hint: "074 32316... (⚠ kiểm tra đủ chữ số ở phần Đáp án)", warn: true }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket6-t3", book: "KET 6", test: 3, title: "KET 6 – Test 3",
+        videoId: "BKUXk40X288", duration: "26:04",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 293, time: "04:53" },
+          { id: "P3", label: "Part 3", sec: 476, time: "07:56" },
+          { id: "P4", label: "Part 4", sec: 696, time: "11:36" },
+          { id: "P5", label: "Part 5", sec: 880, time: "14:40" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1090, time: "18:10" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Bức ảnh đang ở đâu", hint: "on the wall next to the window" },
+              { id: "2", label: "Q2 – Ngày Susie có thể đến ăn tối", hint: "9th (Saturday next weekend)" },
+              { id: "3", label: "Q3 – Jane đã đi nghỉ ở đâu", hint: "by the beach (nhà dì Vera)" },
+              { id: "4", label: "Q4 – Maria bị đau chỗ nào", hint: "arm (cánh tay)" },
+              { id: "5", label: "Q5 – Claire đón Jack lúc mấy giờ", hint: "5:45 (quarter to 6)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Khóa học buổi tối theo ngày (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "Monday", hint: "guitar" },
+              { id: "p2-2", label: "Tuesday", hint: "cooking (nấu ăn)" },
+              { id: "p2-3", label: "Wednesday", hint: "cinema / films (Ý & Pháp)" },
+              { id: "p2-4", label: "Thursday", hint: "business / companies (máy tính)" },
+              { id: "p2-5", label: "Friday", hint: "moon and stars (thiên văn)" },
+              { id: "p2-6", label: "Saturday", hint: "painters / art (hội họa)" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Chuyến xe khách đi Edinburgh",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Giá vé sinh viên", hint: "£7 (người lớn £9, trẻ em £5)" },
+              { id: "12", label: "Q12 – Điểm đón xe cô gái chọn", hint: "outside the library" },
+              { id: "13", label: "Q13 – Giờ xe đến thư viện", hint: "8:55 (rời Bridge St lúc 8:45)" },
+              { id: "14", label: "Q14 – Địa điểm có tham quan", hint: "cathedral and castle (không đi shop/bảo tàng)" },
+              { id: "15", label: "Q15 – Tổng thời gian chuyến đi", hint: "4 hours 15 minutes" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Cửa hàng giày Forsters",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Shop name", answers: ["forsters", "forster's"], hint: "Forsters (F-O-R-S-T-E-R-S)" },
+              { id: "17", label: "Size available", answers: ["38"], hint: "38" },
+              { id: "18", label: "Colour (màu)", answers: ["green"], hint: "green" },
+              { id: "19", label: "Sale price (giá giảm)", answers: ["65", "£65"], hint: "£65 (giảm £40)" },
+              { id: "20", label: "Closes tomorrow at", answers: ["2:00", "2", "2 pm", "14:00"], hint: "2:00 p.m." }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Lớp vẽ gia đình (Hadley College)",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Date (ngày học)", answers: ["9 october", "9th october", "october 9"], hint: "9 October" },
+              { id: "22", label: "Start – end time", answers: ["10:15", "10:15-12:15", "10:15 to 12:15"], hint: "10:15 – 12:15 (2 tiếng)" },
+              { id: "23", label: "Writer's surname", answers: ["hayward", "jp hayward"], hint: "J.P. Hayward (H-A-Y-W-A-R-D)" },
+              { id: "24", label: "Book title", answers: ["dark lake"], hint: "Dark Lake" },
+              { id: "25", label: "Family ticket / Phone", answers: ["8.70", "£8.70", "497 6390", "4976390"], hint: "£8.70 (4 người); ĐT: 497 6390" }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket6-t4", book: "KET 6", test: 4, title: "KET 6 – Test 4",
+        videoId: "QV3kq-iPGu0", duration: "27:27",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 306, time: "05:06" },
+          { id: "P3", label: "Part 3", sec: 464, time: "07:44" },
+          { id: "P4", label: "Part 4", sec: 659, time: "10:59" },
+          { id: "P5", label: "Part 5", sec: 860, time: "14:20" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1071, time: "17:51" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Mang gì ra tiệm sửa", hint: "CD player" },
+              { id: "2", label: "Q2 – Cách đi đến trung tâm thể thao", hint: "walk (đi bộ)" },
+              { id: "3", label: "Q3 – Giải thưởng cuộc thi", hint: "£200 (đã có £100, cần £300)" },
+              { id: "4", label: "Q4 – Thời tiết trưa mai", hint: "windy (gió mạnh từ phía Đông)" },
+              { id: "5", label: "Q5 – Giờ rời khỏi nhà", hint: "7:50 (10 to 8)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Trang phục Ben mặc mỗi ngày (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "Sunday", hint: "jeans" },
+              { id: "p2-2", label: "Monday", hint: "suit (bộ vest)" },
+              { id: "p2-3", label: "Tuesday", hint: "grey trousers" },
+              { id: "p2-4", label: "Wednesday", hint: "coat (áo khoác dày)" },
+              { id: "p2-5", label: "Thursday", hint: "swimming shorts" },
+              { id: "p2-6", label: "Friday", hint: "blue shirt" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Khóa học tennis của Duncan",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Số ngày học", hint: "5 days" },
+              { id: "12", label: "Q12 – Vị trí khách sạn", hint: "high in the mountains (nhìn xuống hồ)" },
+              { id: "13", label: "Q13 – Quốc tịch giáo viên", hint: "Canadian (nói tiếng Pháp & Anh)" },
+              { id: "14", label: "Q14 – Giá Duncan trả / đồ mới mua", hint: "mua mới: new shoes (⚠ kiểm tra giá student ở 08:59)", warn: true },
+              { id: "15", label: "Q15 – Hoạt động tối cuối cùng", hint: "danced and sang songs (trong vườn)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Chuyến tàu sông Dee",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Days (các ngày chạy)", answers: ["friday and sunday", "fridays and sundays"], hint: "Friday and Sunday" },
+              { id: "17", label: "Starts at (giờ khởi hành)", answers: ["12:15", "12:15 pm"], hint: "12:15 (rời gần bridge)" },
+              { id: "18", label: "Destination (đến đâu)", answers: ["aldford"], hint: "Aldford (A-L-D-F-O-R-D)" },
+              { id: "19", label: "Food on boat", answers: ["ice cream and cold drinks", "ice cream", "cold drinks"], hint: "ice cream and cold drinks" },
+              { id: "20", label: "Adult / Child ticket", answers: ["3.95", "£3.95", "2.75", "£2.75"], hint: "£3.95 adult / £2.75 child" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Trường kịch Silver Star",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Price per week (14–16 tuổi)", answers: ["89", "£89"], hint: "£89 (dưới 14 tuổi £95)" },
+              { id: "22", label: "Must bring (cần mang theo)", answers: ["lunch"], hint: "lunch" },
+              { id: "23", label: "Special show (buổi diễn)", answers: ["friday afternoon", "friday"], hint: "Friday afternoon" },
+              { id: "24", label: "First summer course", answers: ["21 july", "21st july", "july 21"], hint: "21 July (book trước 12 July)" },
+              { id: "25", label: "Phone number", answers: ["847 6953", "8476953"], hint: "847 6953" }
+            ]
+          }
+        }
+      },
+
+      /* ---------------- KET 7 ---------------- */
+      {
+        id: "ket7-t1", book: "KET 7", test: 1, title: "KET 7 – Test 1",
+        videoId: "AlrHio-ATNg", duration: "25:48",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 280, time: "04:40" },
+          { id: "P3", label: "Part 3", sec: 466, time: "07:46" },
+          { id: "P4", label: "Part 4", sec: 679, time: "11:19" },
+          { id: "P5", label: "Part 5", sec: 892, time: "14:52" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1060, time: "17:40" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Chiếc áo thun cô ấy mua", hint: "with a flower on (£8)" },
+              { id: "2", label: "Q2 – Giờ học bơi tuần sau", hint: "11:00 (sau cuộc thi 9–11h)" },
+              { id: "3", label: "Q3 – Trạm xe buýt cần đến", hint: "by the train station (West Street)" },
+              { id: "4", label: "Q4 – Áo mưa của người đàn ông", hint: "short, no belt (ngắn, không thắt lưng)" },
+              { id: "5", label: "Q5 – Người quản lý văn phòng mới", hint: "short hair, no glasses" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Phân công tiệc sinh nhật Sally (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "Chris", hint: "cake (làm bánh)" },
+              { id: "p2-2", label: "Amy", hint: "booking the room (đặt phòng)" },
+              { id: "p2-3", label: "James", hint: "inviting friends (gọi mời bạn)" },
+              { id: "p2-4", label: "Claire", hint: "music (nhạc)" },
+              { id: "p2-5", label: "Tom", hint: "drinks (nước ép & nước chanh)" },
+              { id: "p2-6", label: "Jane", hint: "present (khuyên tai)" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Lớp học nhảy (Jessica & Frank)",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Độ dài buổi học", hint: "45 minutes" },
+              { id: "12", label: "Q12 – Thứ KHÔNG cần mang", hint: "trainers / shoes (để ở nhà)" },
+              { id: "13", label: "Q13 – Lưu ý cho học viên mới", hint: "tell teacher if never danced before" },
+              { id: "14", label: "Q14 – Giá buổi học hiện tại", hint: "£6 (tăng từ £5)" },
+              { id: "15", label: "Q15 – Điểm hẹn trước giờ học", hint: "cafe in the sports centre" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Tour tham quan lâu đài",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Tour duration / arrive early", answers: ["45", "45 minutes", "15", "15 minutes"], hint: "45 minutes (đến sớm 15 phút)" },
+              { id: "17", label: "Family ticket price", answers: ["22", "£22"], hint: "£22 (adult £8, child £5)" },
+              { id: "18", label: "Free drink at cafe", answers: ["tea or soft drink", "tea", "soft drink"], hint: "tea or soft drink" },
+              { id: "19", label: "Gardens name", answers: ["highclere", "highclere gardens"], hint: "Highclere (H-I-G-H-C-L-E-R-E)" },
+              { id: "20", label: "Old tree age (số năm)", answers: ["800", "800 years"], hint: "800 years (cầu 600 năm)" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Chương trình nấu ăn trên TV",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Day on TV (thứ phát sóng)", answers: ["friday"], hint: "Friday" },
+              { id: "22", label: "Time (giờ phát sóng)", answers: ["3:15-4:30", "3:15 to 4:30", "3:15", "4:30"], hint: "3:15 – 4:30" },
+              { id: "23", label: "Number of programmes", answers: ["6", "six"], hint: "6" },
+              { id: "24", label: "First programme date", answers: ["5 july", "5th july", "july 5"], hint: "5 July" },
+              { id: "25", label: "First chef's name", answers: ["chris white", "white"], hint: "Chris White" }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket7-t2", book: "KET 7", test: 2, title: "KET 7 – Test 2",
+        videoId: "PA_rGxrgImI", duration: "24:58",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 271, time: "04:31" },
+          { id: "P3", label: "Part 3", sec: 446, time: "07:26" },
+          { id: "P4", label: "Part 4", sec: 661, time: "11:01" },
+          { id: "P5", label: "Part 5", sec: 840, time: "14:00" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1046, time: "17:26" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Món người phụ nữ gọi", hint: "burger + salad + chips" },
+              { id: "2", label: "Q2 – Cỡ giày cô ấy sẽ thử", hint: "38" },
+              { id: "3", label: "Q3 – Xuống xe buýt ở đâu", hint: "next to the park (cạnh công viên)" },
+              { id: "4", label: "Q4 – Số sách muốn mượn thêm", hint: "3 (đang có 6, trả 2, tối đa 8)" },
+              { id: "5", label: "Q5 – Nghề anh/em trai Mark hiện tại", hint: "waiter (bồi bàn)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Hoạt động cuối tuần trước (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "John", hint: "fishing (câu cá)" },
+              { id: "p2-2", label: "Pete", hint: "cycling (đạp xe)" },
+              { id: "p2-3", label: "Emily", hint: "tennis" },
+              { id: "p2-4", label: "Jenny", hint: "skateboarding (trượt ván)" },
+              { id: "p2-5", label: "Joe", hint: "football (gãy chân)" },
+              { id: "p2-6", label: "Andy", hint: "table tennis (bóng bàn)" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Cửa hàng quần áo mới (Susie)",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Vị trí cửa hàng", hint: "across from the newsagent's" },
+              { id: "12", label: "Q12 – Mặt hàng KHÔNG bán", hint: "bags (túi xách)" },
+              { id: "13", label: "Q13 – Ngày mở muộn tới 8 giờ tối", hint: "Thursday" },
+              { id: "14", label: "Q14 – Ngày đóng cửa", hint: "Monday" },
+              { id: "15", label: "Q15 – Cách xin việc", hint: "go in and talk to the manager" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Căn hộ cho thuê 25A Green Street",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Monthly rent now", answers: ["825", "£825"], hint: "£825 (giảm từ £875)" },
+              { id: "17", label: "Walk from station (phút)", answers: ["15", "15 minutes"], hint: "15 minutes (buýt 5 phút)" },
+              { id: "18", label: "Number of bedrooms", answers: ["2", "two"], hint: "2 (tổng 5 phòng)" },
+              { id: "19", label: "No furniture (thiếu gì)", answers: ["beds", "bed"], hint: "beds (có bàn & sofa)" },
+              { id: "20", label: "Day to visit (ngày xem nhà)", answers: ["monday"], hint: "Monday" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Langley College",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Sports centre (12 months)", answers: ["79", "£79"], hint: "£79 (£6.70/lượt)" },
+              { id: "22", label: "Cafe opens (weekdays)", answers: ["10:00", "10", "10 am", "10:00-3:00", "10 am to 3 pm"], hint: "10:00 a.m. – 3:00 p.m." },
+              { id: "23", label: "Receptionist surname", answers: ["myatt", "mrs myatt"], hint: "Mrs Myatt (M-Y-A-T-T)" },
+              { id: "24", label: "Phone number", answers: ["09365 412704", "09365412704"], hint: "09365 412704 (⚠ đối chiếu số đầu ở 15:25)", warn: true },
+              { id: "25", label: "Bring for ID card", answers: ["photo", "a photo"], hint: "a photo (lấy thứ Sáu tuần sau)" }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket7-t3", book: "KET 7", test: 3, title: "KET 7 – Test 3",
+        videoId: "zT6L0YukxXE", duration: "25:14",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 287, time: "04:47" },
+          { id: "P3", label: "Part 3", sec: 489, time: "08:09" },
+          { id: "P4", label: "Part 4", sec: 702, time: "11:42" },
+          { id: "P5", label: "Part 5", sec: 888, time: "14:48" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1069, time: "17:49" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Nhạc cụ Edward đang học", hint: "guitar (đã bỏ piano)" },
+              { id: "2", label: "Q2 – Bữa sáng hôm nay của Anna", hint: "bread and jam" },
+              { id: "3", label: "Q3 – Giá chiếc đồng hồ hiện tại", hint: "€18 (giảm từ €22)" },
+              { id: "4", label: "Q4 – Công việc anh/em trai Mandy", hint: "teacher (dạy ở đại học)" },
+              { id: "5", label: "Q5 – Ai đến ở cuối tuần này", hint: "Auntie Susie & baby (cousin)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Khóa học máy tính – số chỗ trống mỗi ngày (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "Monday", hint: "3 places" },
+              { id: "p2-2", label: "Tuesday", hint: "0 / full (hết chỗ)" },
+              { id: "p2-3", label: "Wednesday", hint: "5 places" },
+              { id: "p2-4", label: "Thursday", hint: "1 place" },
+              { id: "p2-5", label: "Friday", hint: "2 places" },
+              { id: "p2-6", label: "Saturday", hint: "4 places" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Nấu súp cà chua (Steven & Jenny)",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Loại cà chua Jenny dùng", hint: "a can of tomatoes (đóng hộp)" },
+              { id: "12", label: "Q12 – Ai dạy Jenny nấu", hint: "her mother" },
+              { id: "13", label: "Q13 – Lượng nước / nguyên liệu thêm", hint: "2 cups water; milk (rẻ hơn cream)" },
+              { id: "14", label: "Q14 – Thời gian nấu tối đa", hint: "under 20 minutes" },
+              { id: "15", label: "Q15 – Món chính hôm nay", hint: "pasta (tráng miệng: fruit cake)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Cây cảnh York Garden Centre",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Colour of flowers", answers: ["pink"], hint: "pink (loại Sweet William)" },
+              { id: "17", label: "Flowers come in (mùa)", answers: ["spring"], hint: "spring" },
+              { id: "18", label: "Put outside in (tháng)", answers: ["september"], hint: "September" },
+              { id: "19", label: "Height in 2–3 years", answers: ["40", "40 cm", "40cm"], hint: "40 cm" },
+              { id: "20", label: "Price this weekend", answers: ["8", "£8"], hint: "£8 (giá gốc £10)" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Chuyến đi trong ngày North Lake",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Travel by (phương tiện)", answers: ["train", "the train"], hint: "train" },
+              { id: "22", label: "Meet at (giờ tập trung)", answers: ["1:15", "1:15 pm", "13:15"], hint: "1:15 (ăn trưa lúc 12:30)" },
+              { id: "23", label: "Activities (không được bơi)", answers: ["walking or fishing", "walking", "fishing"], hint: "walking or fishing" },
+              { id: "24", label: "Money to bring", answers: ["12", "£12"], hint: "£12 (vé £8)" },
+              { id: "25", label: "Meet outside ... Hotel", answers: ["aster", "aster hotel"], hint: "Aster Hotel (A-S-T-E-R)" }
+            ]
+          }
+        }
+      },
+      {
+        id: "ket7-t4", book: "KET 7", test: 4, title: "KET 7 – Test 4",
+        videoId: "uYgV8jhSuaw", duration: "26:23",
+        chapters: [
+          { id: "P1", label: "Part 1", sec: 0, time: "00:00" },
+          { id: "P2", label: "Part 2", sec: 300, time: "05:00" },
+          { id: "P3", label: "Part 3", sec: 517, time: "08:37" },
+          { id: "P4", label: "Part 4", sec: 734, time: "12:14" },
+          { id: "P5", label: "Part 5", sec: 913, time: "15:13" },
+          { id: "ANS", label: "Đáp án & Dịch", sec: 1111, time: "18:31" }
+        ],
+        parts: {
+          P1: {
+            title: "Part 1 (Q1–Q5): Trắc nghiệm tranh A / B / C",
+            desc: "Chọn A/B/C theo hình trong video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "1", label: "Q1 – Đi xem concert bằng gì", hint: "bus (xe buýt)" },
+              { id: "2", label: "Q2 – Thời tiết kỳ nghỉ của Beth", hint: "cloudy (nhiều mây)" },
+              { id: "3", label: "Q3 – Từ điển được cô cất ở đâu", hint: "library (thư viện)" },
+              { id: "4", label: "Q4 – Hôm qua Paul chạy bộ qua đâu", hint: "through the woods (trong rừng)" },
+              { id: "5", label: "Q5 – Karen còn cần mượn gì", hint: "sunglasses (kính râm)" }
+            ]
+          },
+          P2: {
+            title: "Part 2 (Q6–Q10): Gemma thích điều gì nhất ở mỗi nước (A–H)",
+            desc: "6 mục theo thứ tự lời thoại.",
+            type: "match", options: ["A","B","C","D","E","F","G","H"],
+            items: [
+              { id: "p2-1", label: "France", hint: "weather (thời tiết)" },
+              { id: "p2-2", label: "Italy", hint: "shopping (mua sắm)" },
+              { id: "p2-3", label: "Mexico", hint: "food / meals (đồ ăn)" },
+              { id: "p2-4", label: "India", hint: "countryside (vùng quê phía bắc)" },
+              { id: "p2-5", label: "Australia", hint: "zoo (sở thú nổi tiếng)" },
+              { id: "p2-6", label: "Canada", hint: "hotel (khách sạn)" }
+            ]
+          },
+          P3: {
+            title: "Part 3 (Q11–Q15): Cuộc thi CLB Khoa học (Tony & Lisa)",
+            desc: "Chọn A/B/C theo đề trên video.",
+            type: "mcq", options: ["A", "B", "C"],
+            items: [
+              { id: "11", label: "Q11 – Ngày thi đấu", hint: "Wednesday (tập thứ Ba)" },
+              { id: "12", label: "Q12 – Địa điểm / phương tiện", hint: "university (near town hall); đi bằng bus" },
+              { id: "13", label: "Q13 – Thời lượng / số câu hỏi", hint: "45 min, 25 questions (nghỉ 15 phút)" },
+              { id: "14", label: "Q14 – Môn có nhiều câu nhất", hint: "chemistry (hóa học)" },
+              { id: "15", label: "Q15 – Giải nhất", hint: "cinema tickets (vé xem phim)" }
+            ]
+          },
+          P4: {
+            title: "Part 4 (Q16–Q20): Điền thông tin – Việc làm hè Southfield Farm",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "16", label: "Work hours (giờ làm)", answers: ["6:30-2:00", "6:30 am - 2 pm", "6:30 to 2:00", "6:30"], hint: "6:30 a.m. – 2:00 p.m. (nghỉ trưa 12:15)" },
+              { id: "17", label: "Work with (làm với gì)", answers: ["soft fruit", "fruit"], hint: "soft fruit" },
+              { id: "18", label: "Pay per week (lương/tuần)", answers: ["300", "£300"], hint: "£300 (bao ăn trưa, tự trả vé buýt)" },
+              { id: "19", label: "Apply before (hạn nộp)", answers: ["10 may", "10th may", "may 10"], hint: "10 May" },
+              { id: "20", label: "Job starts (ngày bắt đầu)", answers: ["24 may", "24th may", "may 24"], hint: "24 May" }
+            ]
+          },
+          P5: {
+            title: "Part 5 (Q21–Q25): Điền thông tin – Giải đua xe đạp Cardiff",
+            desc: "Chấm tự động.",
+            type: "fill",
+            items: [
+              { id: "21", label: "Date (ngày đua)", answers: ["22 september", "22nd september", "september 22"], hint: "22 September" },
+              { id: "22", label: "Clothes colour (màu áo)", answers: ["blue"], hint: "blue (không mặc đen)" },
+              { id: "23", label: "Teams (số đội / người)", answers: ["4", "four", "4 teams"], hint: "4 teams (mỗi đội 3 người)" },
+              { id: "24", label: "Start time (giờ xuất phát)", answers: ["8:30", "8:30 am"], hint: "8:30 a.m. (ăn sáng trước 7:00)" },
+              { id: "25", label: "First prize / snack", answers: ["sports watch", "watch", "cake and orange juice"], hint: "sports watch (đồ ăn ở 20km: cake & orange juice)" }
+            ]
+          }
+        }
+      }
+    ];
+
+    /* =====================================================================
+       STATE & PERSISTENCE (localStorage)
+       ===================================================================== */
+    const STORE_KEY = "ket_567_hub_v1";
+    const defaultState = () => ({
+      theme: "light",
+      activeBook: "ALL",
+      activeTestId: KET_567_TESTS[0].id,
+      activePart: "ALL",
+      progress: {} // testId -> { answers: {}, selfMark: {}, customKeys: {}, notes: "", checked: false }
+    });
+
+    let state = loadState();
+    let showAllHints = false;
+    let editKeyMode = false;
+    let timerSeconds = 30 * 60;
+    let timerHandle = null;
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return defaultState();
+        const parsed = JSON.parse(raw);
+        return Object.assign(defaultState(), parsed);
+      } catch {
+        return defaultState();
+      }
+    }
+    function saveState() {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch {}
+    }
+    function getTestProgress(testId) {
+      if (!state.progress[testId]) {
+        state.progress[testId] = { answers: {}, selfMark: {}, customKeys: {}, notes: "", checked: false };
+      }
+      return state.progress[testId];
+    }
+
+    function escHtml(s) {
+      return String(s ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function normalizeAns(s) {
+      return String(s || "")
+        .toLowerCase()
+        .replace(/[£€$]/g, "")
+        .replace(/(\d+)(st|nd|rd|th)\b/g, "$1")
+        .replace(/\b(a\.?m\.?|p\.?m\.?)\b/g, m => m.replace(/\./g, ""))
+        .replace(/\bcolour\b/g, "color")
+        .replace(/\bcentre\b/g, "center")
+        .replace(/\btheatre\b/g, "theater")
+        .replace(/\bgrey\b/g, "gray")
+        .replace(/\bprogramme\b/g, "program")
+        .replace(/\bfavourite\b/g, "favorite")
+        .replace(/\b(\d+)\s*:\s*(\d+)\b/g, "$1:$2")
+        .replace(/[.,;!?]+$/g, "")
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function evaluateItem(part, item, prog) {
+      const userVal = (prog.answers[item.id] || "").trim();
+      if (part.type === "fill") {
+        if (!userVal) return "unanswered";
+        const nUser = normalizeAns(userVal);
+        const ok = item.answers.some(a => normalizeAns(a) === nUser);
+        return ok ? "ok" : "bad";
+      }
+      // mcq / match: auto-grade if customKey set, else use selfMark
+      const key = (prog.customKeys[item.id] || "").trim().toUpperCase();
+      if (key && userVal) {
+        return userVal.toUpperCase() === key ? "ok" : "bad";
+      }
+      if (prog.selfMark[item.id] === "ok") return "ok";
+      if (prog.selfMark[item.id] === "bad") return "bad";
+      return userVal ? "answered" : "unanswered";
+    }
+
+    function getTestStats(test) {
+      const prog = getTestProgress(test.id);
+      let total = 0, answered = 0, ok = 0, bad = 0;
+      Object.values(test.parts).forEach(part => {
+        part.items.forEach(item => {
+          total++;
+          const val = (prog.answers[item.id] || "").trim();
+          if (val) answered++;
+          const status = evaluateItem(part, item, prog);
+          if (status === "ok") ok++;
+          if (status === "bad") bad++;
+        });
+      });
+      return { total, answered, ok, bad };
+    }
+
+    /* =====================================================================
+       RENDERING
+       ===================================================================== */
+    function applyTheme() {
+      document.documentElement.setAttribute("data-theme", state.theme);
+      document.getElementById("btn-theme").textContent = state.theme === "dark" ? "☀ Sáng" : "🌙 Tối";
+    }
+
+    function getActiveTest() {
+      return KET_567_TESTS.find(t => t.id === state.activeTestId) || KET_567_TESTS[0];
+    }
+
+    function renderBookFiltersAndGrid() {
+      document.querySelectorAll("#book-filters button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.book === state.activeBook);
+      });
+
+      let sumTotal = 0, sumDone = 0, sumOk = 0, completedTests = 0;
+      KET_567_TESTS.forEach(t => {
+        const st = getTestStats(t);
+        sumTotal += st.total;
+        sumDone += st.answered;
+        sumOk += st.ok;
+        if (st.answered === st.total) completedTests++;
+      });
+      document.getElementById("global-stats").innerHTML =
+        `<span>Đã hoàn thành: <strong>${completedTests}/12 đề</strong></span>` +
+        `<span>Đã điền: <strong>${sumDone}/${sumTotal} mục</strong></span>` +
+        `<span>Đã chấm đúng: <strong>${sumOk}</strong></span>`;
+
+      const filtered = state.activeBook === "ALL"
+        ? KET_567_TESTS
+        : KET_567_TESTS.filter(t => t.book === state.activeBook);
+
+      const grid = document.getElementById("test-grid");
+      grid.innerHTML = filtered.map(t => {
+        const st = getTestStats(t);
+        const pct = Math.round((st.answered / st.total) * 100);
+        const badgeCls = st.ok > 0 && st.bad === 0 && st.answered === st.total ? "badge badge-ok"
+          : st.answered > 0 ? "badge badge-warn" : "badge";
+        const badgeTxt = st.ok + st.bad > 0 ? `Đúng ${st.ok}/${st.ok + st.bad}` : `${st.answered}/${st.total}`;
+        return `
+          <button class="test-card ${t.id === state.activeTestId ? "active" : ""}" data-testid="${t.id}">
+            <div class="test-card-head">
+              <span>${escHtml(t.title)}</span>
+              <span class="${badgeCls}">${badgeTxt}</span>
+            </div>
+            <div class="test-card-meta">
+              <span>⏱ ${escHtml(t.duration)}</span>
+              <span>${pct}% đã làm</span>
+            </div>
+            <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+          </button>
+        `;
+      }).join("");
+
+      grid.querySelectorAll(".test-card").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.activeTestId = btn.dataset.testid;
+          state.activePart = "ALL";
+          saveState();
+          renderAll(true);
+        });
+      });
+    }
+
+    function loadVideo(videoId, startSec = 0, autoplay = false) {
+      const iframe = document.getElementById("yt-player");
+      const params = new URLSearchParams({ rel: "0" });
+      if (startSec > 0) params.set("start", String(startSec));
+      if (autoplay) params.set("autoplay", "1");
+      iframe.src = `https://www.youtube.com/embed/${videoId}?${params.toString()}`;
+    }
+
+    function renderPlayer(reloadIframe = false) {
+      const t = getActiveTest();
+      document.getElementById("active-title").textContent = t.title;
+      document.getElementById("active-subtitle").textContent = `Mun English • Thời lượng ${t.duration} • Mã video: ${t.videoId}`;
+      document.getElementById("active-yt-link").href = `https://www.youtube.com/watch?v=${t.videoId}`;
+
+      if (reloadIframe || !document.getElementById("yt-player").src.includes(t.videoId)) {
+        loadVideo(t.videoId, 0, false);
+      }
+
+      const chBox = document.getElementById("chapter-buttons");
+      chBox.innerHTML = t.chapters.map(c =>
+        `<button class="btn btn-sm ${c.id === "ANS" ? "btn-warn" : ""}" data-sec="${c.sec}">${escHtml(c.label)} (${c.time})</button>`
+      ).join("");
+      chBox.querySelectorAll("button").forEach(btn => {
+        btn.addEventListener("click", () => {
+          loadVideo(t.videoId, Number(btn.dataset.sec), true);
+        });
+      });
+
+      const prog = getTestProgress(t.id);
+      document.getElementById("test-notes").value = prog.notes || "";
+    }
+
+    function renderPartTabs() {
+      document.querySelectorAll("#part-tabs button").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.part === state.activePart);
+      });
+    }
+
+    function renderScoreBanner(test, prog) {
+      const st = getTestStats(test);
+      const graded = st.ok + st.bad;
+      const pct = graded ? Math.round((st.ok / graded) * 100) : 0;
+      document.getElementById("score-banner").innerHTML = `
+        <span>Tiến độ: <strong>${st.answered}/${st.total}</strong> mục đã nhập</span>
+        <span>Kết quả đã chấm: <strong>${st.ok} đúng / ${st.bad} sai</strong> ${graded ? `(${pct}%)` : ""}</span>
+        ${prog.checked ? `<span class="badge badge-ok">Đã chấm bài</span>` : `<span class="muted-small">Bấm "Chấm điểm" để kiểm tra P4–P5 & Key đã khóa</span>`}
+      `;
+    }
+
+    function renderQuestions() {
+      const test = getActiveTest();
+      const prog = getTestProgress(test.id);
+      renderScoreBanner(test, prog);
+
+      const container = document.getElementById("questions-container");
+      const showOnlyWrong = state.activePart === "WRONG";
+      const partKeys = (state.activePart === "ALL" || showOnlyWrong)
+        ? Object.keys(test.parts)
+        : [state.activePart];
+
+      let html = "";
+      let visibleCount = 0;
+
+      partKeys.forEach(pKey => {
+        const part = test.parts[pKey];
+        if (!part) return;
+        const itemsToShow = showOnlyWrong
+          ? part.items.filter(it => evaluateItem(part, it, prog) === "bad")
+          : part.items;
+        if (!itemsToShow.length) return;
+        visibleCount += itemsToShow.length;
+
+        const ch = test.chapters.find(c => c.id === pKey);
+        html += `<div class="part-section">
+          <div class="part-header">
+            <h3>${escHtml(part.title)}</h3>
+            ${ch ? `<button class="btn btn-sm" data-jump-sec="${ch.sec}">▶ Nghe ${ch.label} (${ch.time})</button>` : ""}
+          </div>
+          <p class="part-desc">${escHtml(part.desc)}</p>`;
+
+        itemsToShow.forEach(item => {
+          const val = prog.answers[item.id] || "";
+          const status = evaluateItem(part, item, prog);
+          const showRowState = (prog.checked || prog.selfMark[item.id]);
+          const rowCls = showRowState && status === "ok" ? "q-row is-ok"
+            : showRowState && status === "bad" ? "q-row is-bad" : "q-row";
+          const customKey = prog.customKeys[item.id] || "";
+
+          html += `<div class="${rowCls}" data-item-id="${escHtml(item.id)}">
+            <div class="q-top">
+              <span class="q-label">${escHtml(item.label)} ${item.warn ? `<span class="badge badge-warn">⚠ kiểm tra video</span>` : ""}</span>
+              <div style="display:flex; gap:5px; align-items:center;">
+                ${part.type !== "fill" ? `
+                  <button class="btn btn-sm ${prog.selfMark[item.id] === "ok" ? "btn-ok" : ""}" data-self="ok" data-id="${escHtml(item.id)}" title="Đánh dấu đúng">✓</button>
+                  <button class="btn btn-sm ${prog.selfMark[item.id] === "bad" ? "btn-bad" : ""}" data-self="bad" data-id="${escHtml(item.id)}" title="Đánh dấu sai">✗</button>
+                ` : ""}
+                <button class="btn btn-sm" data-toggle-one-hint="${escHtml(item.id)}">Gợi ý</button>
+              </div>
+            </div>
+            <div class="q-controls">`;
+
+          if (part.type === "mcq") {
+            part.options.forEach(opt => {
+              html += `<button class="opt-btn ${val === opt ? "selected" : ""}" data-opt="${opt}" data-id="${escHtml(item.id)}">${opt}</button>`;
+            });
+            if (editKeyMode) {
+              html += `<span class="muted-small" style="margin-left:6px;">Key:</span>
+                <input class="key-inp" maxlength="1" data-key-id="${escHtml(item.id)}" value="${escHtml(customKey)}" placeholder="A-C" />`;
+            } else if (customKey) {
+              html += `<span class="badge">Key: ${escHtml(customKey)}</span>`;
+            }
+          } else if (part.type === "match") {
+            html += `<select class="match-sel" data-match-id="${escHtml(item.id)}">
+              <option value="">-- Chọn chữ (A–H) --</option>
+              ${part.options.map(opt => `<option value="${opt}" ${val === opt ? "selected" : ""}>${opt}</option>`).join("")}
+            </select>`;
+            if (editKeyMode) {
+              html += `<span class="muted-small">Key:</span>
+                <input class="key-inp" maxlength="1" data-key-id="${escHtml(item.id)}" value="${escHtml(customKey)}" placeholder="A-H" />`;
+            } else if (customKey) {
+              html += `<span class="badge">Key: ${escHtml(customKey)}</span>`;
+            }
+          } else {
+            html += `<input type="text" class="text-inp" data-fill-id="${escHtml(item.id)}" value="${escHtml(val)}" placeholder="Nhập đáp án (số / từ)..." />`;
+            if (prog.checked) {
+              html += status === "ok"
+                ? `<span class="badge badge-ok">Đúng</span>`
+                : `<span class="badge badge-warn">${status === "unanswered" ? "Chưa nhập" : "Sai"}</span>`;
+            }
+          }
+
+          html += `</div>
+            <div class="hint-box ${item.warn ? "warn" : ""} ${showAllHints ? "" : "hidden"}" id="hint-${escHtml(test.id)}-${escHtml(item.id)}">
+              <strong>Đáp án / Nội dung từ băng nghe:</strong> ${escHtml(item.hint)}
+              ${part.type === "fill" && prog.checked && status !== "ok" ? `<br><span class="muted-small">Đáp án chấp nhận: ${escHtml(item.answers.join(" | "))}</span>` : ""}
+            </div>
+          </div>`;
+        });
+        html += `</div>`;
+      });
+
+      if (showOnlyWrong && visibleCount === 0) {
+        html = `<div class="part-section" style="text-align:center; color:var(--muted);">
+          Chưa có câu nào bị đánh dấu sai trong đề này. Hãy làm bài và bấm <strong>Chấm điểm</strong> (hoặc đánh dấu ✗ ở P1–P3).
+        </div>`;
+      }
+
+      container.innerHTML = html;
+
+      // Bind chapter jump inside part headers
+      container.querySelectorAll("[data-jump-sec]").forEach(btn => {
+        btn.addEventListener("click", () => loadVideo(test.videoId, Number(btn.dataset.jumpSec), true));
+      });
+      // Bind MCQ buttons
+      container.querySelectorAll("[data-opt]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          prog.answers[id] = prog.answers[id] === btn.dataset.opt ? "" : btn.dataset.opt;
+          saveState();
+          renderQuestions();
+          renderBookFiltersAndGrid();
+        });
+      });
+      // Bind Match selects
+      container.querySelectorAll("[data-match-id]").forEach(sel => {
+        sel.addEventListener("change", () => {
+          prog.answers[sel.dataset.matchId] = sel.value;
+          saveState();
+          renderScoreBanner(test, prog);
+          renderBookFiltersAndGrid();
+        });
+      });
+      // Bind Fill inputs
+      container.querySelectorAll("[data-fill-id]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          prog.answers[inp.dataset.fillId] = inp.value;
+          saveState();
+          renderScoreBanner(test, prog);
+          renderBookFiltersAndGrid();
+        });
+      });
+      // Bind Custom Key inputs
+      container.querySelectorAll("[data-key-id]").forEach(inp => {
+        inp.addEventListener("input", () => {
+          prog.customKeys[inp.dataset.keyId] = inp.value.trim().toUpperCase();
+          saveState();
+        });
+      });
+      // Bind self mark
+      container.querySelectorAll("[data-self]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const id = btn.dataset.id;
+          const mark = btn.dataset.self;
+          prog.selfMark[id] = prog.selfMark[id] === mark ? "" : mark;
+          saveState();
+          renderQuestions();
+          renderBookFiltersAndGrid();
+        });
+      });
+      // Bind per-item hint toggle
+      container.querySelectorAll("[data-toggle-one-hint]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const el = document.getElementById(`hint-${test.id}-${btn.dataset.toggleOneHint}`);
+          if (el) el.classList.toggle("hidden");
+        });
+      });
+    }
+
+    function renderAll(reloadIframe = false) {
+      applyTheme();
+      renderBookFiltersAndGrid();
+      renderPlayer(reloadIframe);
+      renderPartTabs();
+      renderQuestions();
+    }
+
+    /* =====================================================================
+       TIMER
+       ===================================================================== */
+    function updateTimerUI() {
+      const m = String(Math.floor(timerSeconds / 60)).padStart(2, "0");
+      const s = String(timerSeconds % 60).padStart(2, "0");
+      const el = document.getElementById("timer-display");
+      el.textContent = `${m}:${s}`;
+      el.classList.toggle("timer-danger", timerSeconds <= 300);
+    }
+    document.getElementById("btn-timer-start").addEventListener("click", () => {
+      if (timerHandle) return;
+      timerHandle = setInterval(() => {
+        if (timerSeconds > 0) {
+          timerSeconds--;
+          updateTimerUI();
+        } else {
+          clearInterval(timerHandle);
+          timerHandle = null;
+          alert("Hết 30 phút làm bài Listening!");
+        }
+      }, 1000);
+    });
+    document.getElementById("btn-timer-pause").addEventListener("click", () => {
+      clearInterval(timerHandle);
+      timerHandle = null;
+    });
+    document.getElementById("btn-timer-reset").addEventListener("click", () => {
+      clearInterval(timerHandle);
+      timerHandle = null;
+      timerSeconds = 30 * 60;
+      updateTimerUI();
+    });
+
+    /* =====================================================================
+       GLOBAL CONTROLS
+       ===================================================================== */
+    document.getElementById("btn-theme").addEventListener("click", () => {
+      state.theme = state.theme === "dark" ? "light" : "dark";
+      saveState();
+      applyTheme();
+    });
+
+    document.querySelectorAll("#book-filters button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activeBook = btn.dataset.book;
+        saveState();
+        renderBookFiltersAndGrid();
+      });
+    });
+
+    document.querySelectorAll("#part-tabs button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.activePart = btn.dataset.part;
+        saveState();
+        renderPartTabs();
+        renderQuestions();
+      });
+    });
+
+    document.getElementById("test-notes").addEventListener("input", e => {
+      getTestProgress(getActiveTest().id).notes = e.target.value;
+      saveState();
+    });
+
+    document.getElementById("btn-check-test").addEventListener("click", () => {
+      const prog = getTestProgress(getActiveTest().id);
+      prog.checked = true;
+      showAllHints = true;
+      document.getElementById("btn-toggle-hints").textContent = "🙈 Ẩn gợi ý đáp án";
+      saveState();
+      renderQuestions();
+      renderBookFiltersAndGrid();
+    });
+
+    document.getElementById("btn-toggle-hints").addEventListener("click", e => {
+      showAllHints = !showAllHints;
+      e.target.textContent = showAllHints ? "🙈 Ẩn gợi ý đáp án" : "👁 Hiện tất cả gợi ý đáp án";
+      renderQuestions();
+    });
+
+    document.getElementById("btn-toggle-key-edit").addEventListener("click", e => {
+      editKeyMode = !editKeyMode;
+      e.target.classList.toggle("active", editKeyMode);
+      renderQuestions();
+    });
+
+    document.getElementById("btn-reset-test").addEventListener("click", () => {
+      const t = getActiveTest();
+      if (!confirm(`Xóa toàn bộ bài làm của ${t.title}? (Vẫn giữ Key chữ đã khóa? Bấm Cancel nếu muốn giữ.)`)) return;
+      const oldKeys = getTestProgress(t.id).customKeys || {};
+      state.progress[t.id] = { answers: {}, selfMark: {}, customKeys: oldKeys, notes: "", checked: false };
+      saveState();
+      renderAll(false);
+    });
+
+    document.getElementById("btn-reset-all").addEventListener("click", () => {
+      if (!confirm("Xóa toàn bộ tiến độ, ghi chú và Key đã lưu của cả 12 đề?")) return;
+      localStorage.removeItem(STORE_KEY);
+      state = defaultState();
+      showAllHints = false;
+      editKeyMode = false;
+      renderAll(true);
+    });
+
+    document.getElementById("btn-export").addEventListener("click", () => {
+      const blob = new Blob([JSON.stringify(state.progress, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "ket_5_6_7_progress.json";
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    document.getElementById("inp-import").addEventListener("change", e => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const imported = JSON.parse(reader.result);
+          if (typeof imported !== "object" || imported === null) throw new Error();
+          state.progress = imported;
+          saveState();
+          renderAll(false);
+          alert("Đã nhập tiến độ thành công!");
+        } catch {
+          alert("File JSON không hợp lệ.");
+        }
+      };
+      reader.readAsText(file);
+      e.target.value = "";
+    });
+
+    renderAll(true);
+    updateTimerUI();
+  </script>
+</body>
+</html>
